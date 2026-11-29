@@ -1,0 +1,51 @@
+
+Vehicle at max-q
+  N_alpha = q S CNa = 1.0710 MN/rad
+  mu_a = 0.17136 1/s^2  (open-loop divergence 0.4140 1/s, doubling 1.67 s)
+  mu_c = 1.8000 1/s^2, a_x = 16.40, L_a = 4.284, a_c = 18.00 m/s^2
+  trim gimbal per alpha c = mu_a/mu_c = 0.0952
+  short-term design wn 1.6, zeta 0.7: S = Kp + Ka = 1.5174, Kd = 1.2444 s
+  drift-minimum: r = (L_a + a_c c)/a_x = 0.3657 -> Kp = 1.0414, Ka = 0.4760
+
+Short-term loop margins at drift-minimum gains (servo 30 rad/s, 0.7)
+  no delay   Routh  k in [0.062738, 17.6866]
+             eig    k in [0.062738, 17.6866]
+             Bode   k in [0.062738, 17.6866], PM 56.87 deg at 2.4351 rad/s
+  lower GM closed form mu_a/(mu_c S) = 0.062738
+  40 ms delay eig (Pade 8) k in [0.062738, 7.6502]
+             Bode (exact) k in [0.062738, 7.6502]  = -24.0 / +17.7 dB
+             PM 51.29 deg at 2.4351 rad/s, delay margin 367.7 ms
+  check: delay 407.7 ms puts a pole at +2.7e-15 +2.4351j (wc 2.4351)
+
+Gain family at fixed short-term stiffness: closed-loop poles (full model, 40 ms delay as Pade 8)
+  Kp/S    Kp      Ka      attitude pair             drift pole exact  quasi-static
+  1.000  1.5174  0.0000  -1.2379 +1.2954j       -0.01670        -0.01666
+  0.850  1.2898  0.2276  -1.2490 +1.2948j       -0.00866        -0.00869
+  0.686  1.0414  0.4760  -1.2612 +1.2942j       +0.00000        -0.00000
+  0.500  0.7587  0.7587  -1.2749 +1.2935j       +0.00969        +0.00989
+  0.250  0.3794  1.1381  -1.2933 +1.2924j       +0.02245        +0.02317
+  0.000  0.0000  1.5174  -1.3116 +1.2913j       +0.03492        +0.03644
+
+Step wind 10 m/s, no limits, no delay: RK4 vs matrix exponential at t = 20 s
+  attitude hold  alpha +0.9761 deg  delta/alpha 0.0952  zddot +0.1199 m/s^2  zdot +2.821 m/s  max err 3.5e-14
+  drift-minimum  alpha +0.9214 deg  delta/alpha 0.0952  zddot +0.0000 m/s^2  zdot +0.116 m/s  max err 4.2e-16
+  load-minimum   alpha +0.0738 deg  delta/alpha 0.1170  zddot -0.6727 m/s^2  zdot -9.263 m/s  max err 2.3e-14
+  (max err: m/s on zdot, deg on theta and delta)
+
+Shear 0-20 m/s over 4 s + 9 m/s 1-cosine gust, 40 ms delay, 6 deg / 20 deg/s servo limits
+  Kp/S   peak q.alpha  peak delta  peak rate  peak theta   zdot(25s)  z(25s)
+         kPa deg        deg         deg/s      deg          m/s        m
+  1.000    126.54       0.363       0.155      +0.216      +6.286     +74.0
+  0.850    114.49       0.350       0.235      +0.311      +3.640     +42.9
+  0.700    101.68       0.393       0.466      +0.873      +0.543      +8.6
+  0.686    100.47       0.398       0.488      +0.926      +0.235      +5.3  <- drift-min
+  0.550     88.09       0.439       0.738      +1.472      -3.074     -29.1
+  0.400     73.68       0.484       1.012      +2.109      -7.286     -70.8
+  0.250     58.44       0.566       1.283      +2.946     -12.180    -116.7
+  0.100     42.34       0.747       1.550      +4.194     -17.853    -167.4
+  0.000     31.12       0.869       1.726      +5.202     -22.121    -204.0
+  free-stream alpha at 29 m/s total: 3.687 deg -> 129.1 kPa deg
+  drift-minimum cuts peak q.alpha by 20.6 % vs attitude hold
+
+Most load relief inside a 50 m drift budget at 25 s
+  Kp/S = 0.4731 (Kp 0.7179, Ka 0.7995): peak q.alpha 80.80 kPa deg (36.1 % below attitude hold), z(25 s) -50.0 m, peak delta 0.463 deg
