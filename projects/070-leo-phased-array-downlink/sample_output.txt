@@ -1,0 +1,66 @@
+1. Taylor n-bar taper, N = 32, d = lambda/2, nbar = 5
+   design SLL   measured PSL   taper loss   HPBW / uniform
+   uniform        -13.23 dB      0.000 dB      1.000
+     -20 dB       -20.23 dB      0.155 dB      1.091
+     -25 dB       -25.22 dB      0.407 dB      1.184
+     -30 dB       -30.20 dB      0.679 dB      1.266
+     -35 dB       -35.18 dB      0.926 dB      1.340
+     -40 dB       -40.05 dB      1.141 dB      1.406
+
+2. Grating-lobe onset (directivity vs spacing at fixed scan)
+   linear N = 32 isotropic, 60 deg scan: peak D at d = 0.5218 lambda (15.12 dBi)
+     bracket (1 - 1/N)/(1 + sin) = 0.5192  1/(1 + sin) = 0.5359
+   planar 16 x 16, cos^1.2 element, 65 deg scan (phi = 0):
+     d/lambda   D (dBi)   D - 4 pi N^2 d^2 cos(t) (dB)
+      0.450     24.76     +0.37
+      0.500     25.47     +0.15
+      0.520     24.81     -0.85
+      0.530     24.10     -1.72
+      0.550     23.51     -2.63
+      0.600     23.93     -2.97
+      0.700     25.05     -3.18
+     grating lobe enters visible space at d = 1/(1 + sin 65) = 0.5246
+
+3. Planar directivity scan loss, d = lambda/2, uniform, cos^1.2 element pattern
+     N      D0 / (pi N^2)   loss@30   loss@50   loss@65 (dB, phi = 0)
+      8       1.0109         -0.58    -1.81    -3.45
+     16       1.0053         -0.61    -1.86    -3.61
+     32       1.0026         -0.62    -1.89    -3.68
+   cos(t)               -0.62    -1.92    -3.74
+   cos^1.2(t)           -0.75    -2.30    -4.49
+   Directivity alone falls as the projected aperture; the extra cos^0.2 is the
+   active mismatch the realised gain must carry, so the link uses
+   G = N^2 4 pi d^2 cos^q(t) (Hannan cell gain) rather than the directivity.
+
+4. Ka-band downlink sizing: 550 km, 26 GHz, 1.5 Gbit/s, G/T 32 dB/K, 0.1 W per element
+   max nadir scan 65.04 deg, slant range 1815.7 km at 10 deg elevation
+   grating-lobe-free spacing to that scan: d <= 0.5245 lambda (using 0.5)
+     N   elements   min margin (dB)   at elev (deg)
+     6       36         -8.73            10.0
+     7       49         -6.05            10.0
+     8       64         -3.73            10.0
+     9       81         -1.68            10.0
+    10      100          0.15            10.0
+    11      121          1.80            10.0
+    12      144          3.31            10.0
+    13      169          4.70            10.0
+    14      196          5.99            10.0
+   smallest square array with >= 3 dB everywhere: 12 x 12 (144 elements, 14.4 W RF, 6.9 cm square)
+
+   12 x 12 margin over the pass:
+     elev   nadir   range km   EIRP dBW   margin dB
+       10    65.0     1815.7      33.14       3.31
+       15    62.8     1518.4      33.56       8.13
+       20    59.9     1293.8      34.04      11.41
+       30    52.9      992.9      35.01      16.06
+       45    40.6      749.1      36.20      20.58
+       60    27.4      626.9      37.02      23.33
+       90     0.0      550.0      37.64      25.32
+
+   Hannan cell gain vs. quadrature directivity x cos^(q-1) mismatch for the chosen array:
+     elev 90 phi    0:  Hannan  26.56 dBi   quadrature  26.56 dBi   diff +0.00 dB
+     elev 90 phi   45:  Hannan  26.56 dBi   quadrature  26.56 dBi   diff +0.00 dB
+     elev 30 phi    0:  Hannan  23.92 dBi   quadrature  24.01 dBi   diff +0.09 dB
+     elev 30 phi   45:  Hannan  23.92 dBi   quadrature  24.12 dBi   diff +0.19 dB
+     elev 10 phi    0:  Hannan  22.06 dBi   quadrature  22.25 dBi   diff +0.19 dB
+     elev 10 phi   45:  Hannan  22.06 dBi   quadrature  22.57 dBi   diff +0.51 dB
