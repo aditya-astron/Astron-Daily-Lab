@@ -1,0 +1,47 @@
+1. Reference cases
+   Vallado Ex 2-1  M = 235.4 deg, e = 0.4    E = 220.512074767522 deg  (book 220.512074767522)  3 iter
+   Curtis Ex 3.5   Mh = 40.69, e = 2.7696   F = 3.463089            (book 3.4631)             4 iter
+   Markley, same Vallado case               E = 220.512074767522 deg
+
+2. Starters on the textbook residual (|dE| <= 1e-12, cap 50; 2400 points per e)
+   method / e                  0.1        0.5        0.9       0.99      0.999   0.999999
+   Newton, E0 = M         3.54/ 4    4.28/ 5    5.18/ 8    7.0/29!   7.7/61!   9.6/95!
+   Newton, E0 = pi        4.70/ 5    5.35/ 7    5.80/ 9    6.23/12    6.59/14    7.27/23 
+   Newton, E0 = M+.85e    3.58/ 4    4.08/ 5    4.76/ 7    5.22/ 9    5.52/12    6.24/20 
+   Halley, E0 = M+.85e    2.99/ 3    3.39/ 4    3.84/ 5    4.03/ 6    4.27/ 8    4.64/13 
+   entries are mean/worst iterations; '!' marks mean/number of points that hit the cap
+   bracketed solver (accurate residual, Markley cubic starter):
+                          2.63/ 3    2.68/ 3    2.73/ 3    2.90/ 4    2.95/ 4    3.05/ 4 
+
+3. Accuracy against the long double reference, max |E - Eref| / Eref over the grid
+   1 - e       naive Newton   floor bound       Markley     bracketed      ratio
+   1e-1           1.58e-15      2.22e-15      1.61e-15      2.17e-16       1.01
+   1e-2           1.64e-14      2.22e-14      1.99e-14      2.32e-16       1.12
+   1e-3           1.71e-13      2.22e-13      1.66e-13      2.13e-16       1.05
+   1e-5           1.70e-11      2.22e-11      1.89e-11      2.55e-16       1.05
+   1e-7           1.53e-09      2.22e-09      1.23e-09      2.35e-16       1.09
+   1e-9           4.98e-09      1.43e-08      8.68e-09      2.04e-16       1.08
+   1e-11          5.36e-09      1.35e-08      5.61e-09      2.08e-16       1.03
+   1e-13          6.50e-09      1.34e-08      7.69e-09      2.01e-16       1.17
+   ratio = max over points of naive error / (eps / f'(E)); bracketed error is in units of
+   DBL_EPSILON = 2.22e-16, i.e. the problem itself is well conditioned (cond <= 1)
+
+4. Sungrazing comet, q = 0.0055 AU, e = 0.999999 (a = 5500 AU): position error vs reference
+     t - Tp        M (rad)     r (AU)     naive (m)   Markley (m) bracketed (m)
+     0.25 h     4.3931e-10    0.00600     2.246e-03     2.216e-02     2.052e-08
+     1.00 h     1.7572e-09    0.01050     3.861e-03     4.697e-02     7.235e-08
+     3.00 h     5.2717e-09    0.02324     1.776e-01     8.317e-04     2.685e-07
+    12.00 h     2.1087e-08    0.06427     1.503e-01     6.808e-02     1.855e-06
+    48.00 h     8.4347e-08    0.16932     9.321e-02     5.452e-02     2.794e-06
+   240.00 h     4.2173e-07    0.50521     1.056e-01     2.466e-02     3.703e-06
+
+5. RK4 cross-check, e = 0.7, t = 4.0 (period 2 pi), from perigee
+     2500 steps  |r_rk4 - r_kepler| = 2.005e-09
+     5000 steps  |r_rk4 - r_kepler| = 1.234e-10   ratio 16.25
+    10000 steps  |r_rk4 - r_kepler| = 7.681e-12   ratio 16.06
+    20000 steps  |r_rk4 - r_kepler| = 5.246e-13   ratio 14.64
+
+6. Cost per solve, M uniform on (0, pi), e uniform on [0, 0.99] (machine dependent)
+   Newton, Danby start, tol 1e-14    121.9 ns
+   Markley, non-iterative             95.3 ns
+   bracketed, accurate residual      176.4 ns
