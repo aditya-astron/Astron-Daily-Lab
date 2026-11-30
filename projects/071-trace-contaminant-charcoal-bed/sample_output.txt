@@ -1,0 +1,45 @@
+Trace contaminant control, 4 crew, 120 m^3, 180 days
+
+1. Catalytic oxidizer
+   flow for light-species T = 0.30 (DCM counted with the bed saturated): 3.52 m^3/h
+   chosen 4.0 m^3/h
+   carbon monoxide  C =   1.2500 mg/m^3   C/SMAC = 0.125
+   hydrogen         C =   1.7708 mg/m^3   C/SMAC = 0.005
+   methane          C =  15.2778 mg/m^3   C/SMAC = 0.004
+   methanol         C =   0.1250 mg/m^3   C/SMAC = 0.014
+   ethanol          C =   0.3750 mg/m^3   C/SMAC = 0.000
+   formaldehyde     C =   0.0042 mg/m^3   C/SMAC = 0.083
+   acetaldehyde     C =   0.0458 mg/m^3   C/SMAC = 0.011
+   dichloromethane  C =   0.2083 mg/m^3   C/SMAC = 0.021
+
+2. Charcoal bed (u_s = 0.15 m/s, 3 mm granules, life = 225 d to 5 % breakthrough)
+   sizing species: ammonia (others held by the oxidizer if the bed lets them through)
+   Q m3/h   NH3 C/SMAC   L m    N(NH3)  mass kg  dp Pa   fan W
+     4.0      0.298     0.235   128.7    0.84      95    0.35
+     6.0      0.198     0.165    90.4    0.88      67    0.37
+     9.0      0.132     0.119    65.0    0.95      48    0.40
+    12.0      0.099     0.096    52.4    1.02      39    0.43
+    15.0      0.079     0.082    44.9    1.09      33    0.46
+    20.0      0.060     0.069    37.6    1.22      28    0.52
+    30.0      0.040     0.056    30.6    1.49      23    0.63
+    45.0      0.026     0.048    26.4    1.93      20    0.82
+
+   design: Q_cb = 12 m^3/h, bed 168 mm dia x 0.10 m, 1.07 kg carbon
+   species        c0 mg/m^3     r      q0 g/kg    N     stoich d   life d   unused %
+   ammonia           0.6944   0.224     46.584    54.7     248.4    235.5      5.2
+   toluene           0.0391   0.865     33.784    27.3    3203.2   2076.0     35.2
+   acetone           0.0286   0.986      2.118    30.7     273.9    168.7     38.4
+                  breaks through on day 169; oxidizer alone then holds C/SMAC = 0.0022
+
+3. Dichloromethane: r = 0.9999 (linear), q0 = 0.006 g/kg, stoichiometric 17.8 h
+   outlet 5 % at 10.8 h, 95 % at 25.7 h: the bed is spent for DCM in the first day
+   cabin DCM 0.030 -> 0.208 mg/m^3 once only the oxidizer removes it (SMAC 10)
+
+   cabin T = sum C/SMAC: 0.346 (day 0), 0.364 (DCM saturated, rest of mission)
+
+4. Whole TCC system off from steady state (V = 120 m^3)
+   ammonia          reaches its SMAC in   3.8 days
+   carbon monoxide  reaches its SMAC in   8.8 days
+   formaldehyde     reaches its SMAC in  13.8 days
+   sum C/SMAC reaches 1 in 1.4 days
+   cabin time constant on restart: V/(Q_cb) = 10.0 h for ammonia, V/(Q_co) = 30.0 h for CO
