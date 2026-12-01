@@ -1,0 +1,68 @@
+SGCMG pyramid, beta = atan(4/3) = 53.13 deg (s = 0.8000, c = 0.6000), momenta in units of h0
+
+1. Kinematics
+   Jacobian g_i x h_i vs central difference, 1000 random states: max err 4.68e-11
+   minors null vector: max |A n| = 3.38e-16, max ||n|^2 - det(AA^T)| = 1.11e-15 (Cauchy-Binet)
+
+2. Momentum envelope H(u) = sum sqrt(1 - (u.g_i)^2)
+   direction                  closed      brute       hand
+   x (1,0,0)                3.200000   3.200000   3.200000
+   z (0,0,1)                3.200000   3.200000   3.200000
+   (1,1,0)/sqrt2            3.298485   3.298485          -
+   (1,1,1)/sqrt3            3.164190   3.164190          -
+   g1 (gimbal axis)         2.825905   2.825905          -
+   200k-point sphere lattice: max 3.2985, min 2.8273 near (0.001, -0.800, -0.600) = -g4;
+   the minimum is the cusp-shaped dimple exactly on each gimbal axis (2.8259 above)
+   beta = 53.13 deg is where 2 + 2c = 4s: x and z reach the same 3.2 h0
+
+3. Singular states and their type
+   d* = (-90, 0, 90, 0) deg: h = (1.2000, 0.0000, 0.0000), det(AA^T) = 9.4e-33
+   Q eigenvalues 0.158824, 0.600000   closed form c^3/(1+c^2) = 0.158824, c = 0.600000  -> ELLIPTIC
+   an internal singularity at |h| = 2c = 1.2 h0, well inside the 3.2 h0 envelope along x
+   20000 random singular directions x 16 sign patterns:
+     0 negative signs:  100.0 % elliptic
+     1 negative signs:   57.5 % elliptic
+     2 negative signs:   12.9 % elliptic
+     3 negative signs:   57.5 % elliptic
+     4 negative signs:  100.0 % elliptic
+   d = (-90, 90, -90, 90) deg, u = z: h = (-5.0e-17, 0.0e+00, 0.0e+00), Q eig -0.8000, 0.8000 -> HYPERBOLIC (singular at zero momentum, but passable)
+
+4. Null-motion fibres h(d) = h* - eps u near each point
+   elliptic d*: theory y^T Q y = 2 eps, an ellipse with semi-axes sqrt(2 eps / q_k)
+        eps  closed      semi1     theory      semi2     theory  max det/eps
+      1e-02     yes    0.38915    0.35486    0.18270    0.18257        4.128
+      1e-03     yes    0.11301    0.11222    0.05774    0.05774        4.173
+      1e-04     yes    0.03551    0.03549    0.01826    0.01826        4.177
+   -> null motion just circles d*; det(AA^T) stays O(eps). Torque error is the only way out.
+   hyperbolic (zero-momentum) point, walked for 20 rad of gimbal arc:
+     eps 1e-02: closed no, max det(AA^T) 2.370, max distance from point 8.73 rad
+     eps 1e-04: closed no, max det(AA^T) 2.370, max distance from point 8.87 rad
+
+5. Steering laws
+   PI   rates at d=(-40,0,40,0), hdot=x: (-1.08955, +0.00000, +1.08955, +0.00000)  asym |r1+r3|+|r2|+|r4| = 0.0e+00
+   SR   rates at d=(-40,0,40,0), hdot=x: (-1.08955, +0.00000, +1.08955, +0.00000)  asym |r1+r3|+|r2|+|r4| = 0.0e+00
+   GSR  rates at d=(-40,0,40,0), hdot=x: (-1.08955, -0.00000, +1.08955, -0.00000)  asym |r1+r3|+|r2|+|r4| = 6.4e-09
+   PI and SR never leave that set, which runs straight into d*.
+
+   Rest-to-rest 90 deg slew, J = diag(21400, 20100, 5000) kg m^2, h0 = 1000 N m s,
+   rate limit 0.1 rad/s (needs 2.14 h0 about x), gimbal rates <= 1 rad/s, RK4 at 2 ms
+   axis         law   |h|max  |w|max  settle s   steer err   min det  rate cmd |H| drift
+   x            PI     1.200  0.0575     34.61      0.0 Nm   1.6e-06       984 3.0e+01
+   x            SR     1.200  0.0561     39.27   1236.4 Nm   2.3e-30      5.44 7.1e-07
+   x            GSR    2.139  0.1000     24.69    940.0 Nm   5.8e-07      3.96 7.5e-07
+   x + 1.6 deg  PI     1.201  0.0574     34.62      0.0 Nm   1.5e-10  1.12e+05 2.8e+01
+   x + 1.6 deg  SR     2.140  0.1000     24.36    937.0 Nm   2.6e-05      4.01 5.4e-07
+   x + 1.6 deg  GSR    2.140  0.1000     24.33    936.8 Nm   3.5e-05      4.01 5.2e-07
+   (1,1,0)      PI     1.702  0.0825     26.48      0.0 Nm   2.6e-11       939 1.3e+01
+   (1,1,0)      SR     2.078  0.1000     23.52     91.3 Nm   1.2e-02       1.3 1.0e-09
+   (1,1,0)      GSR    2.078  0.1000     23.52     91.2 Nm   1.2e-02       1.3 1.0e-09
+   |H| drift is the inertial angular momentum (N m s), zero in exact arithmetic. For SR and
+   GSR it is RK4 truncation. PI chatters on the singular point, a sliding mode, so its
+   numbers converge only to first order in the step:
+     PI, x, dt = 4 ms: |H| drift  58.4 N m s, |w|max 0.0588, settle 34.29 s
+     PI, x, dt = 2 ms: |H| drift  29.6 N m s, |w|max 0.0575, settle 34.61 s
+     PI, x, dt = 1 ms: |H| drift  14.9 N m s, |w|max 0.0568, settle 34.77 s
+     limit |w|max -> 2c h0 / Jx = 0.0561 rad/s
+   PI has zero steering error by construction, so it can never cross the elliptic surface:
+   it saturates at 2c = 1.2 h0 with unbounded rate commands. SR crosses when the path is
+   generic but parks on d* for the exactly symmetric slew; GSR's dither gets it through.
