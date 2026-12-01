@@ -1,0 +1,40 @@
+== Reference thermistor (extended Steinhart-Hart, R25 = 10 kOhm) ==
+B25/85 from the coefficients: 3976.95 K  (datasheet 3977 K)
+alpha(25 C) = -4.377 %/K
+
+== Curve models vs the reference law, max |dT| ==
+model                               -40..85 C -40..125 C
+Beta, B25/85                         2988.7 mK  2988.7 mK
+Steinhart-Hart, -40/25/125 C          121.1 mK   121.1 mK
+Steinhart-Hart, least squares 1/T      66.3 mK   133.0 mK
+
+== Series resistor for -40..+85 C (mid 22.5 C) ==
+criterion                          Rs exact      E96   C/LSB -40   C/LSB +85    worst C/LSB  codes
+max slope at mid, Rs = R(Tm)          11165    11300      0.1158      0.0976   0.1158 @ -40   3607
+inflection at mid (exact law)          8565     8660      0.1488      0.0788   0.1488 @ -40   3541
+inflection at mid (Beta formula)       8181     8250      0.1558      0.0759   0.1558 @ -40   3526
+3-point linearising                    9681     9760      0.1329      0.0866   0.1329 @ -40   3575
+minimax degC/LSB over range           12452    12400      0.1062      0.1054   0.1062 @ -40   3623
+Selected: Rs = 12400 Ohm (minimax, E96)
+
+== Error budget, Rs = 12400 Ohm, worst case per term (degC) ==
+ T [C]   C/LSB   quant     INL      Rs     R25       B     LUT selfheat |     sum     RSS
+   -40  0.1062   0.053   0.212   0.015   0.151   0.254   0.019    0.020 |   0.725   0.389
+   -20  0.0418   0.021   0.084   0.017   0.173   0.191   0.009    0.059 |   0.553   0.332
+     0  0.0240   0.012   0.048   0.020   0.197   0.115   0.008    0.117 |   0.516   0.351
+    25  0.0226   0.011   0.045   0.023   0.228   0.000   0.008    0.145 |   0.461   0.379
+    50  0.0368   0.018   0.074   0.026   0.263   0.135   0.008    0.102 |   0.627   0.409
+    85  0.1054   0.053   0.211   0.032   0.316   0.360   0.016    0.043 |   1.030   0.570
+   125  0.3610   0.181   0.722   0.038   0.383   0.668   0.107    0.015 |   2.113   1.092
+(RSS column adds self-heating linearly: it is a bias, not a random term)
+Peak thermistor power at Rt = Rs: 0.220 mW -> 0.146 K; 10 % duty excitation -> 0.015 K
+
+== Firmware table size trade, -40..+125 C, exhaustive over in-range codes ==
+     h  nodes   bytes   max err [C]     at T [C]
+     4  > 512 nodes
+     8    481     962         0.029        123.4
+    16    241     482         0.107        122.4
+    32    121     242         0.368        119.8
+    64     61     122         1.168        116.0
+   128     31      62         3.187        109.5
+Flight table: h = 16, codes 109..3948, base 108, 241 nodes
