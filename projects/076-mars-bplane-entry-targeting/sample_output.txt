@@ -1,0 +1,51 @@
+1. Entry geometry, two-body closed forms
+---------------------------------------
+v_EI = sqrt(v_inf^2 + 2 mu / r_EI)        = 5.7729 km/s
+|B|  = r_EI v_EI cos(gamma) / v_inf       = 6529.36 km
+grazing |B| (gamma = 0)                   = 6775.80 km
+vacuum periapsis altitude                 = -75.4 km
+d|B|/dgamma = -r_EI v_EI sin(gamma)/v_inf = 31.60 km/deg
++-0.25 deg corridor  ->  +-7.90 km along B
+time of flight 500000 km -> EI       = 1.8556 d
+cos i = cos(theta) cos(dec): theta = 35.392 deg for i = 40 deg
+
+2. Conic aim through the real force field, then Newton re-targeting
+-------------------------------------------------------------------
+conic aim  B.T = 5322.786 km  B.R = 3781.605 km
+ force model          gamma_EI(conic aim)  inc_EI    dB.T [km]  dB.R [km]  Newton |err| per iteration
+ two-body                -15.5000      40.0000      0.000      0.000  2e-10 8e-14
+ J2                      -15.5534      39.9804     -0.154      3.130  9e-04 2e-06 1e-11 8e-15
+ Sun tide                -14.5169      39.7583    -43.406      9.270  2e-02 6e-04 6e-07 5e-12
+ J2 + Sun tide           -14.5734      39.7386    -43.560     12.400  2e-02 5e-04 5e-07 4e-13
+targeted: gamma -15.500000 deg, inc 40.000000 deg, v 5.7729 km/s, lat -37.004 deg, tof 1.8555 d
+
+3. Conic-aim miss vs Sun direction (J2 + Sun tide)
+--------------------------------------------------
+ Sun lon [deg]  angle S-Sun [deg]  gamma miss [deg]  re-aim |dB| [km]
+          0.0            136.0            2.5101           75.97
+         22.5            120.8            1.8253           68.85
+         45.0            103.0            0.6655           36.03
+         67.5             84.5           -0.2615           12.85
+         90.0             66.4           -0.4769           54.83
+        112.5             49.8            0.1132           73.87
+        135.0             37.6            1.2164           71.18
+        157.5             35.1            2.2303           68.96
+
+4. Corridor width vs arrival speed (gamma = -15.5 deg)
+-----------------------------------------------------
+ v_inf [km/s]  v_EI [km/s]   |B| [km]  km per deg  +-0.25 deg [km]
+         2.5       5.5296     7505.0       36.33            9.08
+         3.0       5.7729     6529.4       31.60            7.90
+         3.5       6.0478     5863.1       28.38            7.09
+         4.0       6.3503     5386.8       26.07            6.52
+         5.0       7.0233     4766.2       23.07            5.77
+         6.0       7.7670     4392.4       21.26            5.32
+
+5. Delivery dispersion -> entry angle
+------------------------------------
+full-force d gamma / d(B.T, B.R) = 25.8047, 18.3515 mdeg/km
+conic      d gamma / d(B.T, B.R) = 25.7948, 18.3260 mdeg/km
+linear sigma_gamma = 0.1262 deg  (3-sigma 0.3785)
+conic MC (200k):   mean -15.4994, sigma 0.1261 deg, P(outside +-0.25) = 0.0476 (Gaussian 0.0475)
+full-force MC (400): mean -15.4995, sigma 0.1216 deg
+3-sigma inside +-0.25 deg needs sigma along B_hat <= 2.63 km; this ellipse gives 3.98 km
