@@ -1,0 +1,95 @@
+== 1. Checks ==
+CRB(omega), eta = 1, N =   16: closed form 1.470588e-03  Fisher inverse 1.470588e-03  rel diff 0.0e+00
+CRB(omega), eta = 1, N =   64: closed form 2.289377e-05  Fisher inverse 2.289377e-05  rel diff 0.0e+00
+CRB(omega), eta = 1, N = 1024: closed form 5.587941e-09  Fisher inverse 5.587941e-09  rel diff 0.0e+00
+
+== 2. Noise-free bias (bins), N = 64 ==
+  delta  parabolic|X|      Jacobsen        Candan       Quinn-2
+   0.05    -4.868e-02    -4.007e-05     1.004e-07    -4.007e-05
+   0.10    -9.438e-02    -7.953e-05     8.032e-07    -7.953e-05
+   0.20    -1.737e-01    -1.542e-04     6.426e-06    -1.542e-04
+   0.30    -2.262e-01    -2.193e-04     2.169e-05    -2.193e-04
+   0.40    -2.182e-01    -2.700e-04     5.141e-05    -2.700e-04
+   0.45    -1.587e-01    -2.883e-04     7.321e-05    -2.883e-04
+
+max |bias| over delta in [0, 0.5] (bins):
+      N  parabolic|X|      Jacobsen        Candan       Quinn-2
+      8     2.356e-01     1.977e-02     6.487e-03     1.977e-02
+     16     2.343e-01     4.847e-03     1.603e-03     4.847e-03
+     64     2.340e-01     3.011e-04     9.982e-05     3.011e-04
+    256     2.340e-01     1.881e-05     6.237e-06     1.881e-05
+   1024     2.340e-01     1.176e-06     3.898e-07     1.176e-06
+
+== 3. Variance / CRB vs offset, N = 64, post-FFT SNR N*eta = 30 dB, 20000 trials ==
+CRB = 1.520e-04 bins^2 (sd 0.0123 bin)
+ delta estimator     lin/CRB     MC/CRB   MC/lin-1     MC bias
+  0.00 Jacobsen       1.6445     1.6743    +0.0180   -1.93e-04
+  0.00 Candan         1.6472     1.6770    +0.0180   -1.93e-04
+  0.00 Quinn-2        1.6445     1.6583    +0.0082   -1.96e-04
+  0.00 MLE            1.0000     1.0011    +0.0010   -1.15e-04
+  0.10 Jacobsen       1.7158     1.7452    +0.0171   -7.16e-05
+  0.10 Candan         1.7186     1.7480    +0.0171   +8.70e-06
+  0.10 Quinn-2        1.5718     1.5865    +0.0084   -4.73e-04
+  0.10 MLE            1.0000     1.0239    +0.0239   -3.62e-05
+  0.25 Jacobsen       2.1170     2.1228    +0.0027   -1.53e-04
+  0.25 Candan         2.1204     2.1261    +0.0027   +4.81e-05
+  0.25 Quinn-2        1.3019     1.3157    +0.0062   -9.36e-04
+  0.25 MLE            1.0000     1.0052    +0.0052   +1.02e-05
+  0.40 Jacobsen       2.9970     2.9959    -0.0007   -3.69e-04
+  0.40 Candan         3.0018     2.9998    -0.0007   -4.72e-05
+  0.40 Quinn-2        1.0727     1.0940    +0.0108   -1.21e-03
+  0.40 MLE            1.0000     1.0019    +0.0018   -1.32e-04
+  0.45 Jacobsen       3.4429     3.4367    -0.0021   -4.17e-04
+  0.45 Candan         3.4485     3.4411    -0.0021   -5.55e-05
+  0.45 Quinn-2        1.0313     1.0392    -0.0020   -1.23e-03
+  0.45 MLE            1.0000     0.9947    -0.0054   -7.40e-05
+(MC/CRB is mean-square error over the CRB; MC/lin-1 compares variance with the delta method)
+
+== 4. Threshold, N = 64, tone on bin centre, MLE, 20000 trials ==
+q = P(FFT peak not on the tone bin), the outlier rate of every 3-bin interpolator;
+qMLE = P(|MLE error| > 1 bin); model = (1-q) CRB + q N^2/12
+N*eta dB   eta dB    q exact       q MC   2-sigma    qMLE MC    MSE/CRB   model(q) model(qMLE)
+     4.0   -14.06  7.128e-01  7.135e-01   6.4e-03  7.301e-01    4195.46    4020.75    4118.34
+     6.0   -12.06  5.170e-01  5.194e-01   7.1e-03  5.490e-01    4913.31    4622.05    4907.87
+     8.0   -10.06  2.696e-01  2.680e-01   6.3e-03  3.078e-01    4483.55    3819.75    4360.62
+    10.0    -8.06  7.499e-02  7.320e-02   3.7e-03  9.350e-02    2065.34    1684.73    2100.29
+    12.0    -6.06  6.789e-03  7.950e-03   1.2e-03  1.130e-02     386.49     242.58     403.11
+    14.0    -4.06  9.421e-05  5.000e-05   1.4e-04  1.000e-04       8.42       6.31       6.64
+    16.0    -2.06  6.994e-08  0.000e+00   3.7e-06  0.000e+00       1.02       1.01       1.00
+    18.0    -0.06  6.274e-13  0.000e+00   1.1e-08  0.000e+00       1.03       1.00       1.00
+    20.0     1.94  0.000e+00  0.000e+00   0.0e+00  0.000e+00       1.03       1.00       1.00
+
+post-FFT SNR for outlier probability 1e-3:
+  N =    64: 13.03 dB
+  N =   256: 13.53 dB
+  N =  1024: 13.97 dB
+  N =  4096: 14.35 dB
+  N = 16384: 14.70 dB
+
+== 5. Linear chirp seen by the tone MLE (u = beta T^2) ==
+     u    gain dB   disc. dB pen N=4096  pen N=256     MC N=256     MC bias
+  0.00      0.000      0.000     1.0000     1.0000       1.0056    +1.4e-04
+  0.50     -0.060     -0.060     1.0219     1.0219       1.0263    -5.7e-05
+  1.00     -0.239     -0.239     1.0914     1.0914       1.0865    -1.7e-04
+  1.50     -0.541     -0.541     1.2220     1.2220       1.2354    -3.1e-05
+  2.00     -0.967     -0.967     1.4429     1.4428       1.4615    +3.8e-05
+  2.50     -1.525     -1.525     1.8145     1.8144       1.8221    +4.6e-05
+  3.00     -2.218     -2.218     2.4719     2.4715       2.5170    -1.3e-04
+  3.50     -3.054     -3.054     3.7608     3.7600       3.8609    +2.6e-04
+  4.00     -4.037     -4.037     6.7935     6.7914       6.8994    +6.6e-04
+  4.50     -5.166     -5.166    16.9192    16.9105    1097.1598    -5.0e-03
+  5.00     -6.427     -6.427   103.4114   103.2984    6339.4903    -6.8e-03
+
+periodogram main lobe splits at u = 4.723 (N = 1024); past it the MLE locks to a side hump
+variance-optimal record at fixed beta: u* = beta T*^2 = 2.624, penalty 1.943 (1.68 dB peak loss)
+
+== 6. X-band (8.45 GHz) one-way Doppler from a LEO beacon ==
+h = 550 km, v = 7585 m/s, peak range accel 104.6 m/s^2 -> Doppler rate 2948 Hz/s
+case                                beta Hz/s         T   sigma_f Hz sigma_v mm/s
+raw, at closest approach               2948.5      30ms       0.5930       21.040
+predicted rate removed, 1% left          29.5     298ms       0.0188        0.665
+predicted rate removed, 0.1% left         2.9     943ms       0.0033        0.118
+(C/N0 = 45 dB-Hz, T = sqrt(u*/beta), sigma_f includes the 1.943 chirp penalty;
+ sigma_f scales as beta^(3/4): 10x less residual rate gives 5.6x better range rate)
+raw case: N = T fs = 14916 samples at 500 kS/s, post-FFT SNR 28.1 dB, outlier probability 0.0e+00
+
