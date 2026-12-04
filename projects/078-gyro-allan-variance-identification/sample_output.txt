@@ -1,0 +1,74 @@
+Truth: N 0.00100 deg/rt-h  s 0.01000 deg/h  Tc  300.0 s  K 0.00300 deg/h/rt-h
+
+== 1. Exact discrete AVAR vs continuous forms (t0 = 0.1 s) ==
+   tau s   RRW disc/cont-1   t0^2/(2tau^2)   GM disc/cont-1
+     0.1        5.000e-01       5.000e-01        5.001e-01
+     0.2        1.250e-01       1.250e-01        1.251e-01
+     1.0        5.000e-03       5.000e-03        5.013e-03
+    10.0        5.000e-05       5.000e-05        5.125e-05
+   300.0        5.556e-08       5.556e-08        1.009e-07
+  3000.0        5.556e-10       5.556e-10        1.253e-08
+white: max |AVAR tau / N^2 - 1| = 2.2e-16
+GM ADEV peak at tau = 1.8926 Tc, ADEV = 0.6174 s
+truth ADEV minimum 0.00377 deg/h at tau = 8278 s (GM peak alone 0.00617 deg/h at 568 s)
+
+== 2. Overlapping AVAR estimator on n = 400 samples ==
+ process    m  mean/model-1  edf exact  Riley WFM  Riley RWFM  MC var/exact  90% cover exact  naive
+ white       1       4.4e-16     266.22     265.78      400.01         1.007            0.902  0.820
+ white       4       2.2e-16     137.36     137.28       97.77         1.008            0.901  0.947
+ white      16       2.2e-16      35.19      35.34       22.33         1.002            0.903  0.957
+ white      64       1.1e-15       7.25       7.38        3.92         0.974            0.927  0.961
+ GM Tc=3s    1       0.0e+00     395.83     265.78      400.01         0.985            0.902  0.901
+ GM Tc=3s    4       0.0e+00      95.38     137.28       97.77         0.975            0.903  0.897
+ GM Tc=3s   16       4.4e-16      22.72      35.34       22.33         1.013            0.900  0.890
+ GM Tc=3s   64      -2.2e-16       5.07       7.38        3.92         1.009            0.910  0.904
+ RRW         1      -3.3e-16     399.00     265.78      400.01         1.005            0.899  0.899
+ RRW         4      -5.6e-16      94.33     137.28       97.77         0.991            0.902  0.894
+ RRW        16       0.0e+00      21.75      35.34       22.33         0.984            0.903  0.885
+ RRW        64       0.0e+00       4.30       7.38        3.92         0.981            0.915  0.882
+ all         1      -1.1e-16     266.24     265.78      400.01         0.995            0.901  0.823
+ all         4      -1.1e-16     137.42     137.28       97.77         0.993            0.902  0.951
+ all        16      -3.3e-16      35.21      35.34       22.33         0.985            0.906  0.957
+ all        64      -1.1e-16       7.11       7.38        3.92         0.960            0.926  0.962
+(MC var ratio 1-sigma ~ 0.010 for Gaussian; heavier for few-edf cases; coverage 1-sigma 0.002)
+
+== 3. Identification from an 8 h record at 10 Hz, 200 records ==
+  first record (deg/h):  tau s     ADEV est   ADEV truth   ADEV fit
+                          0.1     0.18927     0.18974     0.18917
+                          0.6     0.07711     0.07746     0.07723
+                          1.9     0.04336     0.04353     0.04340
+                          6.2     0.02390     0.02412     0.02406
+                         20.0     0.01361     0.01357     0.01356
+                         64.9     0.00843     0.00824     0.00832
+                        210.6     0.00689     0.00677     0.00711
+                        683.5     0.00756     0.00660     0.00720
+                       2218.4     0.00654     0.00500     0.00544
+                       7200.0     0.00242     0.00378     0.00328
+  first-record fit: N 0.00100 deg/rt-h  s 0.01107 deg/h  Tc  323.9 s  K 0.00000 deg/h/rt-h
+  parameter         truth   fit mean  fit sd/truth  fit bias/truth   lines mean  lines bias/truth
+  N deg/rt-h      0.00100    0.00100         0.001          -0.000      0.00100            -0.000
+  s deg/h         0.01000    0.00994         0.097          -0.006
+  Tc s          300.00000  301.63724         0.272           0.005
+  K deg/h/rt-h    0.00300    0.00223         0.843          -0.256      0.00954             2.182
+  slope-line B = min ADEV / 0.664: 0.00487 deg/h (sd 0.00158), minimum at tau 7200 s median
+
+== 4. Same with a 48 h record, 40 records ==
+  parameter         truth   fit mean  fit sd/truth  fit bias/truth   lines mean  lines bias/truth
+  N deg/rt-h      0.00100    0.00100         0.001          -0.000      0.00100             0.000
+  s deg/h         0.01000    0.00995         0.039          -0.005
+  Tc s          300.00000  303.96313         0.109           0.013
+  K deg/h/rt-h    0.00300    0.00270         0.256          -0.102      0.00339             0.132
+  slope-line B = min ADEV / 0.664: 0.00509 deg/h (sd 0.00100), minimum at tau 10217 s median
+
+== 5. Attitude drift with the bias estimate frozen at outage start ==
+   T s   white(arcsec)  GM     RRW    exact 1-sig   continuous    MC 1-sig (+-1se)
+    60         0.465   0.211   0.013        0.511        0.511      0.505 (+-0.006)
+   300         1.039   2.060   0.150        2.313        2.312      2.269 (+-0.025)
+  1800         2.546  17.502   2.205       17.823       17.823     17.505 (+-0.196)
+
+  3-sigma drift predicted by each identified model (arcsec):
+   T s     truth   fit median [5%, 95%]        slope N,K only   slope N,K + GM from min
+    60     1.532      1.535 [  1.492,   1.592]          1.400            1.404
+   300     6.938      6.943 [  6.050,   7.761]          3.427            3.620
+  1800    53.470     53.341 [ 45.439,  60.381]         22.266           27.345
+
