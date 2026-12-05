@@ -1,0 +1,37 @@
+Hybrid grain: mdot_ox = 1.20 kg/s, tb = 12 s, Rout = 50 mm, rho = 920 kg/m^3, r = 5.6e-05 G^0.62
+
+1. Lumped design (oxidizer-flux law)
+   R0 = 30.046 mm, L = 445.6 mm, web = 19.95 mm, fuel = 2.057 kg
+   G_ox at ignition = 423 kg/m^2/s, r = 2.380 mm/s
+   O/F rises as R^(2n-1): final/initial = 1.1300 (closed form)
+   simulated: O/F 6.514 -> 7.361 (ratio 1.1300), mean 7.0000
+
+2. Same straight port, total-flux law
+   head end radius at tb - Rout = -2.1e-16 m (head sees pure oxidizer)
+   aft end burns through to the liner at t = 11.006 s (0.99 s early)
+   mean O/F = 7.0000 (whole web consumed, so it equals the lumped value)
+   t =  0.00 s  O/F =    6.215  liner exposed over   0.0 % of L
+   t =  6.00 s  O/F =    6.758  liner exposed over   0.0 % of L
+   t = 10.00 s  O/F =    6.989  liner exposed over   0.0 % of L
+   t = 11.50 s  O/F =   14.850  liner exposed over  51.5 % of L
+   t = 11.90 s  O/F =   77.157  liner exposed over  90.5 % of L
+   oxidizer delivered at O/F > 8.75: 6.8 % of total
+   alternative: close the valve at first burn-through -> t = 11.006 s, sliver 4.0 % of fuel, mean O/F 6.685
+
+3. Tapered port for simultaneous burnout (backward integration from R = Rout)
+   L = 425.9 mm (-4.4 %), R0 head/mid/aft = 30.046 / 28.794 / 27.442 mm
+   head R0 vs closed form: 3.0e-16 m
+   forward check without the case: max |R(x, tb) - Rout| = 6.9e-18 m; with it, first burn-through at 12.000000 s
+   O/F 6.446 -> 7.402 (ratio 1.1483), mean 7.0000, max exposed before tb 0.0 %
+
+4. Convergence of the straight-port burn-through time
+   nx =  26, dt = 4e-03 s: t_bt = 11.0064760 s
+   nx =  51, dt = 4e-03 s: t_bt = 11.0064762 s
+   nx = 101, dt = 4e-03 s: t_bt = 11.0064762 s
+   nx = 201, dt = 4e-03 s: t_bt = 11.0064762 s
+   nx = 101, dt = 1e-03 s: t_bt = 11.0064761 s
+
+5. Throttling an n = 0.5 grain at ignition (same r at G = 200 kg/m^2/s)
+   100 % flow: O/F lumped 7.1272 (sqrt rule 7.1272), total-flux 6.8857
+    70 % flow: O/F lumped 5.9631 (sqrt rule 5.9631), total-flux 5.7231
+    50 % flow: O/F lumped 5.0397 (sqrt rule 5.0397), total-flux 4.8015
