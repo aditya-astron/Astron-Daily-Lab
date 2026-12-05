@@ -1,0 +1,55 @@
+SSO frozen orbits (mean elements, J2 + J3)
+  alt km   i deg     e_f first   e_f exact   2a e_f km  w-period d
+     400   97.030  1.0923801e-03  1.0923863e-03    14.809     96.64
+     500   97.402  1.0756141e-03  1.0756201e-03    14.797    102.62
+     600   97.788  1.0592485e-03  1.0592542e-03    14.783    108.99
+     700   98.188  1.0432601e-03  1.0432655e-03    14.769    115.78
+     800   98.603  1.0276268e-03  1.0276319e-03    14.753    123.04
+    1000   99.479  9.9734077e-04  9.9734539e-04    14.717    139.18
+    1200  100.419  9.6822825e-04  9.6823240e-04    14.675    157.94
+
+Inclination sweep at 700 km
+  i deg    e_f first    e_f exact    exact/first-1   w-period d
+   30.000  5.270022e-04  5.270029e-04  +1.31e-06        37.8
+   50.000  8.074143e-04  8.074186e-04  +5.33e-06        97.6
+   63.000  9.391248e-04  9.391847e-04  +6.37e-05      3406.9
+   63.300  9.416174e-04  9.418001e-04  +1.94e-04     11023.4
+   63.400  9.424426e-04  9.431351e-04  +7.35e-04     42620.3
+   63.500  9.432648e-04  9.429008e-04  -3.86e-04     22927.8
+   70.000  9.904402e-04  9.904422e-04  +2.01e-06       250.6
+   90.000  1.054004e-03  1.054010e-03  +5.55e-06       104.0
+   98.188  1.043260e-03  1.043265e-03  +5.17e-06       115.8
+  110.000  9.904402e-04  9.904422e-04  +2.01e-06       250.6
+  (the exact root tracks first order until the J2 term that sets it vanishes at 63.43 deg)
+
+Design point: h = 700 km, a = 7078.137 km, i = 98.1880 deg
+  frozen e first order  1.043260069e-03
+  frozen e exact        1.043265467e-03   (w = 90 deg)
+  apsidal period        115.778 d
+
+Cartesian J2+J3 truth, one apsidal period, rev-averaged elements
+  frozen start (3 start iterations, 1685 revs)
+    max |e_vec - e_f|        8.619e-08  (0.0083 % of e_f)
+    apex radius swing        0.61 m
+    mean a swing             0.003 m
+  circular start (mean e = 0, 3 start iterations)
+    fitted centre            (-2.19e-11, 1.043222002e-03)
+    centre vs mean theory    -0.0042 %
+    fitted radius            1.043433514e-03  (+0.0161 % of e_f)
+    circulation period       115.817 d vs 115.778 d mean theory (+0.033 %)
+    apex radius swing        14.775 km  (2 a e_f = 14.769 km)
+    mean model vs truth      max 3.90e-06 in e (0.37 % of e_f)
+    inclination swing        truth 0.065 arcsec, mean model 0.065 arcsec
+
+Injection tolerance (linear: the vector circles the frozen point)
+  allowed apex-altitude swing   max e-vector error   
+       100 m                   7.06e-06
+       500 m                   3.53e-05
+      1000 m                   7.06e-05
+      5000 m                   3.53e-04
+
+Circular injection to frozen: paired tangential burns
+  dv per burn 1.957 m/s, total 3.914 m/s (v de / 2)
+  burns at t = 1483.4 s and 4452.5 s
+  after burns: mean e-vector (-1.52e-08, 1.042684e-03), max |e - e_f| over 116 d = 5.82e-07
+  apex radius swing 8 m (was 14.77 km uncorrected)
