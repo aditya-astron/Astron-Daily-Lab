@@ -1,0 +1,90 @@
+(3,6)-regular LDPC, rate 1/2, BPSK on AWGN
+
+Shannon limit (BI-AWGN, R = 1/2): sigma = 0.9787, Eb/N0 = 0.187 dB
+
+BEC thresholds (exact, eps* = min x / lambda(1 - rho(1 - x))):
+  (3,6) rate 0.500: eps* = 0.429440 at x = 0.2606   capacity limit 0.500   gap 0.0706
+  (4,8) rate 0.500: eps* = 0.383447 at x = 0.2636   capacity limit 0.500   gap 0.1166
+  (5,10) rate 0.500: eps* = 0.341550 at x = 0.2466   capacity limit 0.500   gap 0.1584
+  (3,4) rate 0.250: eps* = 0.647426 at x = 0.4417   capacity limit 0.750   gap 0.1026
+
+BI-AWGN thresholds:
+  Gaussian approximation         sigma* = 0.8719   1.191 dB
+  sum-product DE, grid 0.1       sigma* = 0.8805   1.105 dB   (11 s)
+  sum-product DE, grid 0.05      sigma* = 0.8809   1.102 dB   (41 s)
+  min-sum DE                     sigma* = 0.8223   1.700 dB
+  offset min-sum DE (grid 0.1), offset sweep:
+    beta = 0.1   sigma* = 0.8447   1.466 dB
+    beta = 0.2   sigma* = 0.8604   1.306 dB
+    beta = 0.3   sigma* = 0.8692   1.218 dB
+    beta = 0.4   sigma* = 0.8711   1.199 dB
+    beta = 0.5   sigma* = 0.8678   1.232 dB
+    beta = 0.6   sigma* = 0.8602   1.308 dB
+  offset min-sum, beta = 0.4, grid 0.05: sigma* = 0.8713   1.196 dB
+  gaps: BP to Shannon 0.915 dB, GA error +0.089 dB, min-sum +0.598 dB, offset MS +0.094 dB
+
+Finite length, sum-product, flooding, max 100 iterations, syndrome stop
+(all-zero word; exact symmetry with random codewords is checked in the tests)
+
+  n = 500
+    Eb/N0    FER        BER        avg iters  frames
+    1.00   6.650e-01  6.053e-02     72.6    800
+    1.25   4.688e-01  3.879e-02     55.6    800
+    1.50   2.825e-01  2.301e-02     39.1    800
+    1.75   1.363e-01  1.040e-02     23.6    800
+    2.00   5.708e-02  4.172e-03     14.9    2400
+    2.25   1.929e-02  1.252e-03      9.8    5600
+    2.50   5.875e-03  4.146e-04      7.1    16000
+    FER = 0.1 at 1.84 dB (+0.74 dB from threshold), FER = 0.01 at 2.39 dB (+1.29)
+
+  n = 2000
+    Eb/N0    FER        BER        avg iters  frames
+    1.00   7.150e-01  5.525e-02     79.8    200
+    1.25   3.700e-01  2.567e-02     51.4    400
+    1.50   9.417e-02  6.133e-03     25.7    1200
+    1.75   1.500e-02  9.465e-04     14.5    2000
+    2.00   5.000e-04  2.850e-05     10.2    2000
+    2.25   0.000e+00  0.000e+00      8.2    2000
+    2.50   0.000e+00  0.000e+00      6.9    4000
+    FER = 0.1 at 1.49 dB (+0.39 dB from threshold), FER = 0.01 at 1.78 dB (+0.68)
+
+  n = 8000
+    Eb/N0    FER        BER        avg iters  frames
+    1.00   8.200e-01  5.678e-02     91.2    150
+    1.25   1.860e-01  1.097e-02     44.5    500
+    1.50   2.000e-03  8.225e-05     18.7    500
+    1.75   0.000e+00  0.000e+00     13.0    500
+    2.00   0.000e+00  0.000e+00     10.3    500
+    2.25   0.000e+00  0.000e+00      8.7    500
+    2.50   0.000e+00  0.000e+00      7.5    1000
+    FER = 0.1 at 1.28 dB (+0.18 dB from threshold), FER = 0.01 at 1.41 dB (+0.31)
+
+Decoder comparison on the same n = 2000 code
+
+  min-sum
+    Eb/N0    FER        BER        avg iters  frames
+    1.00   9.950e-01  1.156e-01     99.6    200
+    1.25   9.400e-01  9.484e-02     95.9    200
+    1.50   6.850e-01  5.925e-02     78.2    200
+    1.75   3.550e-01  2.727e-02     51.5    400
+    2.00   9.000e-02  6.261e-03     23.3    1200
+    2.25   9.000e-03  5.305e-04     11.8    2000
+    2.50   0.000e+00  0.000e+00      8.2    2000
+    2.75   0.000e+00  0.000e+00      6.8    2000
+
+  offset MS b=0.4
+    Eb/N0    FER        BER        avg iters  frames
+    1.00   7.800e-01  6.601e-02     86.0    200
+    1.25   5.350e-01  4.056e-02     67.8    200
+    1.50   1.700e-01  1.089e-02     34.1    600
+    1.75   2.350e-02  1.415e-03     16.7    2000
+    2.00   1.500e-03  1.010e-04     11.1    2000
+    2.25   0.000e+00  0.000e+00      8.7    2000
+    2.50   0.000e+00  0.000e+00      7.2    2000
+    2.75   0.000e+00  0.000e+00      6.2    2000
+
+  Eb/N0 penalty vs sum-product at n = 2000, measured vs density evolution:
+    min-sum          FER 0.1: +0.49 dB   FER 0.01: +0.46 dB   DE: +0.60 dB
+    offset MS b=0.4  FER 0.1: +0.08 dB   FER 0.01: +0.05 dB   DE: +0.09 dB
+
+total 474 s
