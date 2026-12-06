@@ -1,0 +1,69 @@
+
+1. Circular decay from 300 km, B = 0.022 m^2/kg (m/CdA = 45.5 kg/m^2)
+---------------------------------------------------------------------
+density at 300 km          2.4180e-11 kg/m^3, H = 53.628 km
+decay per rev 2 pi B a^2 rho   149.06 m
+300 -> 250 km: hand (sqrt a at 275 km)  12.8236 d, Dawson  12.8193 d
+lifetime to 120 km:
+  Dawson closed form        17.615415 d
+  trapezoid, 2e5 pts        17.615415 d   (-4.1e-11)
+  averaged (a, e) ODE       17.615415 d   (-1.4e-08)
+  Cartesian truth           17.625777 d   (+5.9e-04, 4.5 s, e at end 2.2e-03)
+  about 280 revolutions
+
+2. King-Hele Bessel series vs exact quadrature (per-revolution Da)
+------------------------------------------------------------------
+single exponential layer, H = 60 km, perigee 350 km:
+      e     c=ae/H   Da exact [m]   KH O(e^2) rel err   KH O(1) rel err
+   0.001      0.11       -53.515        -4.24e-11        -1.13e-04
+   0.003      0.34       -44.027        -3.40e-09        -1.00e-03
+   0.010      1.13       -26.640        -3.75e-07        -9.82e-03
+   0.020      2.29       -18.175        -4.62e-06        -2.91e-02
+   0.050      5.90       -12.141        -9.46e-05        -8.62e-02
+   0.100     12.46       -10.133        -8.07e-04        -1.71e-01
+   0.200     28.03       -10.283        -6.28e-03        -3.15e-01
+table atmosphere (scale height grows with altitude), perigee 250 km:
+      e   apogee km   Da exact [m]   Da KH [m]   KH/exact
+   0.001      263.3      -383.330    -383.330    1.0000
+   0.005      316.6      -245.744    -244.394    0.9945
+   0.010      383.9      -173.308    -169.025    0.9753
+   0.020      520.5      -119.086    -115.677    0.9714
+   0.040      802.3       -87.155     -85.100    0.9764
+
+3. Eccentric orbit 250 x 800 km, B = 0.022: circularisation and lifetime
+------------------------------------------------------------------------
+  day   Cartesian hp/ha [km]    averaged-quad hp/ha     averaged-KH hp/ha
+     0     250.0 /  800.0         250.0 /  800.0         250.0 /  800.0
+    20     247.3 /  747.2         247.3 /  747.1         248.3 /  752.1
+    40     244.0 /  688.2         244.0 /  688.2         246.3 /  701.9
+    60     239.5 /  620.1         239.5 /  620.2         243.8 /  645.5
+    80     232.5 /  536.3         232.5 /  536.2         240.4 /  580.7
+   100     217.8 /  413.8         217.8 /  413.8         235.0 /  501.9
+   110     191.4 /  291.1         191.4 /  290.9         230.6 /  453.1
+  lifetime: Cartesian 112.697 d (28 s), averaged-quad 112.684 d (-1.2e-04), averaged-KH 133.188 d (+18.2%)
+  circular at 250 km lasts 4.80 d; circular at the 525 km mean altitude 3.53 yr
+
+4. Co-rotating atmosphere, circular 300 km at 51.6 deg
+------------------------------------------------------
+  F = (1 - r w cos i / v)^2 = 0.92323
+  static lifetime / F       19.0803 d
+  Cartesian, rotating atm.  19.0655 d  (-7.74e-04)
+  ignoring rotation underestimates lifetime by 8.3%; at i = 97.8 deg (SSO) F = 1.0172
+
+5. Circular lifetime map (static mean-activity atmosphere, rotation ignored)
+----------------------------------------------------------------------------
+   h [km]   beta= 20  beta= 50  beta=100  beta=200   (years)
+      300       0.021      0.053      0.106      0.212
+      350       0.063      0.158      0.315      0.631
+      400       0.169      0.424      0.847      1.694
+      450       0.428      1.069      2.138      4.275
+      500       1.021      2.552      5.103     10.207
+      550       2.336      5.841     11.682     23.363
+      600       5.206     13.014     26.029     52.058
+      650      11.165     27.913     55.826    111.652
+      700      23.076     57.690    115.380    230.761
+  highest circular altitude meeting a disposal rule:
+   beta  20 kg/m^2    5 yr:  597.5 km   25 yr:  705.6 km
+   beta  50 kg/m^2    5 yr:  540.4 km   25 yr:  642.6 km
+   beta 100 kg/m^2    5 yr:  498.8 km   25 yr:  597.5 km
+   beta 200 kg/m^2    5 yr:  458.8 km   25 yr:  554.2 km
