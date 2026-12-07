@@ -1,0 +1,52 @@
+Photodiode Cd 4.0 pF + pcb 0.5 pF, R 0.95 A/W, Id 1 nA, T 300 K
+Target: 25 Mbit/s NRZ, f3 = 17.50 MHz, BER 1e-9 (Q = 5.9978)
+
+1. Butterworth design per input stage (A = wt/s model)
+------------------------------------------------------
+stage                 GBW     Cin        Rf       Cf   zeta      f3 Cf>=0.1p?
+bipolar low-en      400M  8.50p   22.99k  542.1f 0.7071 17.500M       yes
+JFET wideband      1600M 11.00p   74.43k  171.5f 0.7071 17.500M       yes
+CMOS general        100M  9.50p    4.28k 2630.7f 0.7071 17.500M       yes
+
+2. Noise budget at 25 Mbit/s (input-referred, nA rms), Cf >= 0.10 pF enforced
+-----------------------------------------------------------------------------
+stage                  Rf      Cf   zeta  op-amp in Rf thermal  dark shot    en / Rf    en w CT      total  sens dBm
+bipolar low-en    22.99k   542f  0.707     11.022      3.743      0.079      0.211      4.822     12.601    -40.99
+JFET wideband     74.43k   171f  0.707      0.009      2.080      0.079      0.267     24.370     24.461    -38.11
+CMOS general       4.28k  2631f  0.707      0.018      8.670      0.079      7.204     41.165     42.680    -35.70
+
+3. Cross-checks of the closed forms
+-----------------------------------
+bipolar low-en   nodal Zt err 5.6e-16, en-path identity err 5.7e-16, noise closed 12.6013 nA, Lyapunov +2.2e-16, quadrature -3.4e-09
+JFET wideband    nodal Zt err 6.7e-16, en-path identity err 9.0e-16, noise closed 24.4606 nA, Lyapunov +0.0e+00, quadrature +3.6e-10
+CMOS general     nodal Zt err 7.0e-16, en-path identity err 6.7e-16, noise closed 42.6801 nA, Lyapunov +2.2e-16, quadrature +8.4e-11
+Butterworth step overshoot (JFET design): 4.3214 % vs exp(-pi) = 4.3214 %
+
+4. Realistic op-amp (A0 = 1e5, second pole) vs the A = wt/s design
+------------------------------------------------------------------
+stage                 f2  f3 ideal  f3 nodal peak ideal peak nodal
+bipolar low-en     900M   17.500M   17.744M     0.000dB     0.000dB
+JFET wideband     3500M   17.500M   17.551M     0.000dB     0.000dB
+CMOS general       250M   17.500M   18.446M     0.000dB     0.001dB
+
+5. What the Cf floor costs: JFET stage, Butterworth Cf vs 0.10 pF resistor
+--------------------------------------------------------------------------
+   1 Mbit/s: ideal Rf 47215.29k Cf   6.8f  -59.13 dBm | floored Rf 2382.75k zeta 2.324  -51.99 dBm (+7.14 dB)
+   3 Mbit/s: ideal Rf 5239.66k Cf  20.4f  -51.98 dBm | floored Rf  864.72k zeta 1.401  -47.59 dBm (+4.39 dB)
+  10 Mbit/s: ideal Rf  469.53k Cf  68.3f  -44.12 dBm | floored Rf  311.40k zeta 0.842  -43.16 dBm (+0.96 dB)
+
+6. Sensitivity (dBm, BER 1e-9) vs bit rate, Cf >= 0.10 pF
+---------------------------------------------------------
+* = design not realisable: with A0 and the second pole the nodal f3 misses
+    the target by > 5 % or peaks > 1 dB
+  Mbit/s   bipolar low-en    JFET wideband     CMOS general   best (valid)
+       1          -48.10           -51.99           -57.59    CMOS general
+       3          -46.08           -47.59           -50.48    CMOS general
+      10          -43.47           -43.16           -42.33    bipolar low-en
+      25          -40.99           -38.11           -35.70*   bipolar low-en
+      50          -38.20           -33.53           -30.06*   bipolar low-en
+     100          -34.11*          -28.88           -23.97*   JFET wideband
+     200          -28.90*          -24.08           -20.88*   JFET wideband
+signal shot noise on a '1' at sensitivity is at most 10.4 % of the circuit noise (rms): a 0.023 dB penalty, so the thermal-limited formula holds
+bipolar/JFET crossover: 7.99 Mbit/s
+bipolar/CMOS crossover: 7.81 Mbit/s
