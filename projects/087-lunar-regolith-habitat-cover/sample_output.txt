@@ -1,0 +1,50 @@
+1. Equatorial regolith, periodic state (q_geo = 18 mW/m^2, 86 nodes to 2.5 m)
+   noon 385.19 K (radiative equilibrium 386.15 K), pre-dawn 93.74 K
+   surface: absorbed 354.121 W/m^2, emitted 354.139 W/m^2
+      z [m]      Tmin      Tmax     swing     Tmean
+       0.00     93.74    385.19   291.449    210.86
+       0.02    159.41    338.46   179.058    238.93
+       0.05    201.29    302.36   101.068    248.14
+       0.10    230.30    273.52    43.222    251.28
+       0.20    247.56    256.30     8.731    252.17
+       0.30    251.45    253.37     1.913    252.47
+       0.50    252.95    253.04     0.097    252.99
+       1.00    254.30    254.30     0.000    254.30
+       2.50    258.16    258.16     0.000    258.16
+   swing below 10 K at 0.191 m, 1 K at 0.343 m, 0.1 K at 0.497 m
+   mean surface 210.86 K; Ginv(<G(Ts)>) = 251.44 K -> pumping offset +40.58 K
+   T(2.5 m) 258.156 K vs identity 258.156 K; geothermal rise over 2.5 m 6.72 K
+   same column with chi = 0: mean surface 205.84 K, T(2.5 m) 219.56 K (offset +13.72 K)
+
+2. Latitude sweep (zero obliquity)
+      lat      Tmax      Tmin      <Ts>    T(1 m)   1 K depth
+        0    385.19     93.74    210.86    254.30     0.343 m
+       30    369.62     91.37    202.31    241.22     0.335 m
+       60    308.54     82.52    171.08    195.01     0.312 m
+       75    242.83     73.18    138.88    151.89     0.302 m
+       85    160.45     61.08     99.56    106.46     0.301 m
+
+3. Buried habitat shell at 293.15 K, equator: heat loss through the cover
+   estimate = (G(T_hab) - <G(Ts)>_natural) / integral(dz/kc), no habitat solve
+   R = (T_hab - <Ts>_natural) / q, the cover's effective thermal resistance
+   natural regolith (Hayne density profile) (natural <Ts> = 210.86 K)
+     d [m]    q [W/m^2]       estimate  swing [W/m^2]   R [m^2K/W]     <Ts> [K]
+      0.10       1.7187         1.7775        10.3769         47.9       213.51
+      0.25       0.9277         0.9487         1.3146         88.7       212.70
+      0.50       0.5395         0.5465         0.0349        152.5       211.93
+      1.00       0.2941         0.2961         0.0000        279.8       211.44
+      2.00       0.1540         0.1545         0.0000        534.3       211.15
+   compacted cover, uniform 1800 kg/m^3, kc = 3.4 mW/m/K (natural <Ts> = 218.13 K)
+     d [m]    q [W/m^2]       estimate  swing [W/m^2]   R [m^2K/W]     <Ts> [K]
+      0.10       2.8527         2.9849        19.6937         26.3       221.19
+      0.25       1.1672         1.1940         2.5008         64.3       219.76
+      0.50       0.5903         0.5970         0.0656        127.1       218.94
+      1.00       0.2969         0.2985         0.0000        252.7       218.53
+      2.00       0.1489         0.1492         0.0000        504.0       218.32
+   10x conductive cover (bagged/sintered, kc = 34 mW/m/K) (natural <Ts> = 235.73 K)
+     d [m]    q [W/m^2]       estimate  swing [W/m^2]   R [m^2K/W]     <Ts> [K]
+      0.10      15.7252        23.8657       166.6707          3.7       255.08
+      0.25       8.4612         9.5463        73.4553          6.8       241.24
+      0.50       4.5102         4.7731        27.1383         12.7       238.28
+      1.00       2.3116         2.3866         2.7425         24.8       237.26
+      2.00       1.1742         1.1933         0.0293         48.9       236.51
