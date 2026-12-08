@@ -1,0 +1,62 @@
+
+1. Problem in physical units (heliocentric, mu = 1, r0 = 1 AU)
+--------------------------------------------------------------
+time unit               58.132 days   tf = 3.32 TU = 193.0 days
+m0                      4535.9 kg
+thrust                   3.779 N      (0.1405 m0 mu/AU^2)
+propellant flow          5.844 kg/day
+exhaust velocity         55.87 km/s  Isp = 5697 s
+propellant used         1127.9 kg   (24.9 % of m0)
+ideal delta-v           15.974 km/s
+
+2. Indirect solution (Pontryagin, single shooting on lambda(0))
+---------------------------------------------------------------
+lambda(0)            [1.8773359790, 0.9289336558, 2.0251562175]
+final state          r = 1.525277700649  u = 8.80e-16  v - r^-1/2 = -4.44e-16
+transversality       lr - 1 - lv/(2 r^1.5) = -8.88e-16
+r_f = 1.52527770 AU   (Bryson & Ho quote 1.525)
+
+3. Direct solution (Hermite-Simpson collocation, SLSQP)
+-------------------------------------------------------
+   N   vars   r_f            r_f - r_f(indirect)   ratio
+   8     68   1.5259249315   +6.472e-04                -
+  16    132   1.5253422177   +6.452e-05             10.0
+  32    260   1.5252759264   -1.774e-06            -36.4
+  64    516   1.5252776430   -5.768e-08             30.8
+error changes sign between N = 16 and 32; observed order 32 -> 64: 4.94 (Hermite-Simpson is 4th order)
+N = 64 vs indirect:  max |state diff| = 5.34e-05   max |phi diff| = 0.223 deg
+  largest control error at t = 1.608 TU, on the run-up to the fast swing through 180 deg
+
+4. Costates recovered from the direct solution (no NLP multipliers)
+-------------------------------------------------------------------
+backward-swept lambda(0)  [1.877256, 0.928945, 2.025038]
+converged lambda(0)       [1.877336, 0.928934, 2.025156]
+max relative difference   5.85e-05
+fitted (nu1, nu2)         (-1.424725, 1.264411)
+indirect (lu_f, lv_f)     (-1.424668, 1.264394)
+
+5. Hamiltonian along the optimum (non-autonomous: m(t) varies)
+--------------------------------------------------------------
+H(0) = 0.3130400362   H(tf) = 0.3562052605
+H(tf) - H(0) = 0.0431652243   integral of explicit dH/dt = 0.0431652243
+difference 2.4e-13
+phi(0) = 24.64 deg, phi(tf) = 311.59 deg (unwrapped, monotonic: True)
+radial thrust flips inward (phi = 180) at t = 1.692 TU; peak turn rate 1127 deg/TU at t = 1.691 TU
+
+6. Final radius vs transfer time (indirect continuation)
+--------------------------------------------------------
+  tf [TU]  tf [days]   r_f [AU]    propellant [kg]
+   2.000     116.3   1.168603       679.5
+   2.500     145.3   1.277437       849.4
+   3.000     174.4   1.418082      1019.2
+   3.320     193.0   1.525278      1127.9
+   3.500     203.5   1.591558      1189.1
+   4.000     232.5   1.798614      1359.0
+
+7. Minimum time to a circular orbit at Mars' radius
+---------------------------------------------------
+r_target = 1.523679 AU
+tf* = 3.315508 TU = 192.74 days, propellant 1126.4 kg
+direct N = 64 check at tf*: r_f = 1.52367894 AU
+
+runtime 51.6 s
