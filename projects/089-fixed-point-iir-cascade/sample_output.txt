@@ -1,0 +1,43 @@
+== Design: elliptic low-pass, fs 1000 Hz, pass 40 Hz / 0.1 dB, stop 50 Hz / 60 dB
+order 8 (4 biquads, scipy pairing)
+ sec   pole r    f0 [Hz]    Q
+ 0    0.898014   12.130     0.37
+ 1    0.936969   29.796     1.49
+ 2    0.971980   37.896     4.25
+ 3    0.992491   40.699    17.03
+
+== ||1/A||^2 of section 3: closed form 525.8162261551, Lyapunov 525.8162261548, impulse sum 525.8162261551
+
+== Section ordering (Linf scaling, Q14 coefficients): output noise re q^2/12
+best    (1, 3, 0, 2)  +30.51 dB
+scipy   (0, 1, 2, 3)  +33.34 dB
+worst   (3, 2, 1, 0)  +35.18 dB
+spread over all 24 orders: 4.67 dB
+linf scaling: coef Q14, overall peak gain 0.9810, noise +30.51 dB, full-scale sine SNR 67.41 dB
+l1   scaling: coef Q14, overall peak gain 0.3477, noise +27.18 dB, full-scale sine SNR 61.73 dB
+L1 scaling costs 5.68 dB of SNR for guaranteed no-overflow
+
+== Bit-exact DF1 cascade, 200000 samples of Gaussian input
+predicted noise var 8.7365e-08, measured 8.7093e-08 (ratio 0.997), mean 3.95e-02 LSB, saturations 0
+  floor     quantizer: mean -80.92 LSB, var 0.98 x the rounding prediction
+  magnitude quantizer: mean -1.41 LSB, var 59.08 x the rounding prediction
+
+== Overflow checks (section-output target 0.98)
+0.999 FS tone at the peak 39.619 Hz: ramped on 0 saturations, switched on abruptly 0
+linf scaling: worst section L1 gain 2.784; sign-matched worst-case inputs -> 839 saturations
+l1   scaling: worst section L1 gain 0.984; sign-matched worst-case inputs -> 0 saturations
+
+== Coefficient sensitivity
+direct form |a_k| max 54.32 -> 6 integer bits; first-order dp vs exact for da_4 = 1e-9: 6.4363e-05 vs 6.4117e-05
+max |dp/da| direct form 1.377e+05, max over biquads 7.313e+00
+min fractional bits to keep spec (ripple <= 0.15 dB, atten >= 59.5 dB):
+  biquad cascade: F = 12 -> 14-bit words
+  direct form   : F = 29 -> 36-bit words
+  direct form in 16 bits (Q9): max pole radius 1.3667 -> UNSTABLE
+  shipped Q14 cascade: ripple 0.1106 dB, atten 60.00 dB, max pole radius 0.992495
+
+== Zero-input limit cycles, section 3 (a1 = -31464, a2 = 16139 in Q14)
+Jackson effective-value estimate 0.5/(1-a2) = 33.4 LSB
+round    : L1 bound 168.2 LSB, exhaustive max 58 LSB over 27 nonzero cycles, periods [1, 22, 24, 26, 34]
+floor    : L1 bound 336.5 LSB, exhaustive max 66 LSB over 28 nonzero cycles, periods [1, 22, 24, 26]
+magnitude: L1 bound 336.5 LSB, exhaustive max 0 LSB over 0 nonzero cycles, periods []
