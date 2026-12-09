@@ -1,0 +1,81 @@
+1. Lag weights from exact series matching (rational arithmetic)
+   N+P    lag weights K_l                       drift error eps
+   2+0  2/3                                        -1/60 a^2 W lam^4  = a^2 W (W T)^4 / 960
+   3+0  27/20, 9/20                               -1/280 a^2 W lam^6  = a^2 W (W T)^6 / 204120
+   4+0  214/105, 92/105, 18/35                   -1/1260 a^2 W lam^8  = a^2 W (W T)^8 / 82575360
+   5+0  1375/504, 325/252, 25/24, 125/252        -1/5544 a^2 W lam^10  = a^2 W (W T)^10 / 54140625000
+   1+1  1/12                                       -1/60 a^2 W lam^4  = a^2 W (W T)^4 / 60
+   1+2  7/60, -1/60                               -1/280 a^2 W lam^6  = a^2 W (W T)^6 / 280
+   1+3  113/840, -13/420, 1/280                  -1/1260 a^2 W lam^8  = a^2 W (W T)^8 / 1260
+   2+1  11/15, -1/30                              -1/280 a^2 W lam^6  = a^2 W (W T)^6 / 17920
+   Published pair forms reduced to lag sums:
+   Miller 2-sample: K = 2/3                          leading error -1/30 lam^5
+   Miller 3-sample: K = 57/40, 33/80                 leading error 3/80 lam^5
+   Miller 4-sample: K = 2126/945, 668/945, 526/945   leading error 8/189 lam^7
+
+2. Analytic drift vs 40-digit chained quaternion simulation
+   (alpha = 1e-4 rad, W = 2 pi rad/s, 4 cone periods, slope at whole periods)
+   algorithm                       lam    simulated     exact-in-lam   sim/theory     leading term
+   1+1 (Ignagni, prev. sample)     0.524 -7.61806e-11  -7.61806e-11  0.999999995  -7.8709e-11
+   1+1 (Ignagni, prev. sample)     0.262 -4.87932e-12  -4.87932e-12  0.999999995  -4.9193e-12
+   2-sample (Miller)               0.524 -7.61806e-11  -7.61806e-11  0.999999992  -7.8709e-11
+   2-sample (Miller)               0.262 -4.87932e-12  -4.87932e-12  0.999999989  -4.9193e-12
+   3-sample (Miller 1983)          0.524  4.94638e-11   4.94638e-11  0.999999950   5.9032e-11
+   3-sample (Miller 1983)          0.262  3.53473e-12   3.53473e-12  0.999999983   3.6895e-12
+   3-sample (optimal)              0.524 -4.38381e-12  -4.38380e-12  1.000000467  -4.6240e-12
+   3-sample (optimal)              0.262 -7.12927e-14  -7.12927e-14  1.000000338  -7.2249e-14
+   4-sample (Miller 1983)          0.524  1.19531e-11   1.19531e-11  0.999999077   1.3701e-11
+   4-sample (Miller 1983)          0.262  2.06957e-13   2.06957e-13  0.999998903   2.1407e-13
+   4-sample (optimal)              0.524 -2.61412e-13  -2.61400e-13  1.000044909  -2.8171e-13
+   4-sample (optimal)              0.262 -1.08035e-15  -1.08004e-15  1.000291170  -1.1004e-15
+   1+3 (3 prev. samples)           0.524 -2.61400e-13  -2.61400e-13  0.999999888  -2.8171e-13
+   1+3 (3 prev. samples)           0.262 -1.08004e-15  -1.08004e-15  0.999998169  -1.1004e-15
+   increments from trapezoid-integrated rate samples instead:
+   first order (no coning term)    0.524 -2.77721e-09  -2.77721e-09  0.999999995  -1.4355e-09
+   first order (no coning term)    0.262 -7.11815e-10  -7.11815e-10  0.999999995  -3.5887e-10
+   1+1 (Ignagni, prev. sample)     0.524 -1.49825e-09  -1.49825e-09  0.999999995  -1.4355e-09
+   1+1 (Ignagni, prev. sample)     0.262 -3.63076e-10  -3.63076e-10  0.999999995  -3.5887e-10
+   2-sample (Miller)               0.524 -1.49825e-09  -1.49825e-09  0.999999995  -1.4355e-09
+   2-sample (Miller)               0.262 -3.63076e-10  -3.63076e-10  0.999999995  -3.5887e-10
+   3-sample (Miller 1983)          0.524 -1.37831e-09  -1.37831e-09  0.999999997  -1.4355e-09
+   3-sample (Miller 1983)          0.262 -3.54758e-10  -3.54758e-10  0.999999995  -3.5887e-10
+   3-sample (optimal)              0.524 -1.42971e-09  -1.42971e-09  0.999999997  -1.4355e-09
+   3-sample (optimal)              0.262 -3.58323e-10  -3.58323e-10  0.999999995  -3.5887e-10
+   4-sample (Miller 1983)          0.524 -1.41412e-09  -1.41412e-09  1.000000003  -1.4355e-09
+   4-sample (Miller 1983)          0.262 -3.58048e-10  -3.58048e-10  0.999999996  -3.5887e-10
+   4-sample (optimal)              0.524 -1.42578e-09  -1.42578e-09  1.000000004  -1.4355e-09
+   4-sample (optimal)              0.262 -3.58253e-10  -3.58253e-10  0.999999996  -3.5887e-10
+   1+3 (3 prev. samples)           0.524 -1.42578e-09  -1.42578e-09  0.999999995  -1.4355e-09
+   1+3 (3 prev. samples)           0.262 -3.58253e-10  -3.58253e-10  0.999999995  -3.5887e-10
+
+3. O(alpha^4) residual left after the alpha^2 theory: (sim - theory) / (alpha^4 W)
+   2-sample (Miller)        lam 0.524:  9.3150e-04 (a=0.02)   9.3095e-04 (a=0.04)
+   2-sample (Miller)        lam 0.262:  8.2470e-05 (a=0.02)   8.2404e-05 (a=0.04)
+   2-sample (Miller)        lam 0.131:  5.5667e-06 (a=0.02)   5.5621e-06 (a=0.04)
+   3-sample (optimal)       lam 0.524: -3.2590e-03 (a=0.02)  -3.2548e-03 (a=0.04)
+   3-sample (optimal)       lam 0.262: -3.8384e-05 (a=0.02)  -3.8326e-05 (a=0.04)
+   3-sample (optimal)       lam 0.131:  7.3546e-07 (a=0.02)   7.3492e-07 (a=0.04)
+   4-sample (optimal)       lam 0.524: -1.8676e-02 (a=0.02)  -1.8654e-02 (a=0.04)
+   4-sample (optimal)       lam 0.262: -5.0030e-04 (a=0.02)  -4.9968e-04 (a=0.04)
+   4-sample (optimal)       lam 0.131: -1.5980e-05 (a=0.02)  -1.5961e-05 (a=0.04)
+   design case: alpha^4 W = A^4 / W^3 is largest at 10 Hz; with |coef| <= 0.019 the residual is < 1.4e-09 deg/h
+
+4. Launcher IMU sizing: A = 1 deg/s coherent, 10-500 Hz, budget 1e-4 deg/h
+   true coning drift 0.500 deg/h at 10 Hz, 0.0100 deg/h at 500 Hz
+   algorithm                       gyro          min fs [Hz]  updates/s  cross/s   err@fs=2kHz [deg/h]
+   first order (no coning term)    integrating         12806      12806        0   3.634e-03
+   1+1 (Ignagni, prev. sample)     integrating          4174       4174     4174   1.512e-03
+   2-sample (Miller)               integrating          4174       2087     2087   1.512e-03
+   3-sample (Miller 1983)          integrating          3383       1128     3383   2.049e-04
+   3-sample (optimal)              integrating          2856        952     1904   6.629e-04
+   4-sample (Miller 1983)          integrating          3293        823     4939   7.787e-04
+   4-sample (optimal)              integrating          2348        587     1761   2.991e-04
+   1+3 (3 prev. samples)           integrating          2348       2348     7043   2.991e-04
+   first order (no coning term)    trapezoid           18105      18105        0   6.073e-03
+   1+1 (Ignagni, prev. sample)     trapezoid           12891      12891    12891   4.764e-03
+   2-sample (Miller)               trapezoid           12891       6445     6445   4.764e-03
+   3-sample (Miller 1983)          trapezoid           12760       4253    12760   3.848e-03
+   3-sample (optimal)              trapezoid           12817       4272     8545   4.240e-03
+   4-sample (Miller 1983)          trapezoid           12813       3203    19220   3.351e-03
+   4-sample (optimal)              trapezoid           12816       3204     9612   4.016e-03
+   1+3 (3 prev. samples)           trapezoid           12816      12816    38448   4.016e-03
