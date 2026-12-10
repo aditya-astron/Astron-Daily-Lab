@@ -1,0 +1,63 @@
+1. CEA RP-1311 Example 8: LOX/LH2, O/F 5.55157, Pc 53.3172 bar, shifting
+                                             CEA          TM-4513 data  OH moved to 37.28 kJ
+   Tc [K]                               3383.845              3389.456              3384.027
+   M chamber [kg/kmol]                    12.716                12.722                12.715
+   x_H2O chamber                         0.63456               0.63634               0.63447
+   x_H2 chamber                          0.29479               0.29415               0.29485
+   x_OH chamber                         0.033341              0.031672              0.033397
+   x_H chamber                          0.033498              0.033868              0.033466
+   x_O chamber                         0.0020678             0.0021456             0.0020733
+   x_O2 chamber                        0.0017218             0.0017966             0.0017273
+   P throat [bar]                         30.655                30.653                30.656
+   T throat [K]                         3185.673              3190.496              3185.956
+   sonic velocity throat [m/s]           1537.92               1538.89               1537.96
+   c* [m/s]                              2332.34               2333.54               2332.48
+   T exit eps 25 [K]                    1468.163              1466.092              1467.210
+   Ivac eps 25 [m/s]                     4348.51               4349.09               4348.43
+   T exit eps 50 [K]                    1219.613              1218.330              1219.312
+   Ivac eps 50 [m/s]                     4487.30               4487.68               4487.15
+   T exit eps 75 [K]                    1088.640              1087.834              1088.743
+   Ivac eps 75 [m/s]                     4554.91               4555.22               4554.76
+   worst Ivac error: 0.0133 % with TM-4513 data, 0.0034 % with the revised OH value
+
+2. Throat consistency (O/F 6, 206.4 bar)
+   shifting  Pt/Pc 0.57457  u_t 1534.018 m/s  a_process 1534.018  a_frozen 1562.174  G(+-0.1 %)/G_t - 1 = -8.12e-07, -8.13e-07
+   frozen    Pt/Pc 0.56544  u_t 1548.120 m/s  a_process 1548.120  a_frozen 1548.120  G(+-0.1 %)/G_t - 1 = -7.67e-07, -7.67e-07
+   equilibrium isentropic exponent at the throat 1.1489 vs frozen 1.1914; the frozen sound speed overstates a_eq by 1.84 %
+   frozen_throat: frozen Mach at the freeze point 0.9820, so G keeps rising to 0.030 % above G_t at P = 0.9807 Pt
+
+3. Operating points: vacuum Isp by flow model
+   booster: O/F 6.0, Pc 206.4 bar, eps 69
+     shifting       Tc  3604.4 K  c*  2323.9 m/s  Te  1231.6 K  Pe  21357.6 Pa  Ivac  462.9 s (+0.00 %)  x_H2O exit 0.7560
+     frozen         Tc  3604.4 K  c*  2291.8 m/s  Te   985.9 K  Pe  18570.5 Pa  Ivac  445.8 s (-3.69 %)  x_H2O exit 0.6882
+     frozen_throat  Tc  3604.4 K  c*  2323.9 m/s  Te  1039.5 K  Pe  18923.7 Pa  Ivac  451.1 s (-2.56 %)  x_H2O exit 0.7067
+   upper stage: O/F 5.88, Pc 44.1 bar, eps 280
+     shifting       Tc  3423.2 K  c*  2306.2 m/s  Te   816.7 K  Pe    724.8 Pa  Ivac  481.2 s (+0.00 %)  x_H2O exit 0.7409
+     frozen         Tc  3423.2 K  c*  2263.2 m/s  Te   557.4 K  Pe    559.8 Pa  Ivac  452.7 s (-5.92 %)  x_H2O exit 0.6532
+     frozen_throat  Tc  3423.2 K  c*  2306.2 m/s  Te   604.5 K  Pe    579.8 Pa  Ivac  460.4 s (-4.33 %)  x_H2O exit 0.6746
+
+4. Mixture ratio sweep, vacuum Isp [s]
+   booster (Pc 206.4 bar, eps 69)
+     O/F       4.0    4.5    5.0    5.5    6.0    6.5    7.0    7.5    8.0
+     shifting    461.6  463.6  464.4  464.1  462.9  460.9  458.1  454.1  447.9
+     frozen      457.9  457.3  454.9  450.9  445.8  439.7  432.8  425.4  417.8
+     frozen_thr  459.8  460.2  458.7  455.6  451.1  445.4  438.7  431.4  423.7
+     Tc [K]       2977   3185   3358   3497   3604   3680   3725   3746   3747
+     optimum shifting       O/F 5.100  Ivac 464.37 s
+     optimum frozen         O/F 4.113  Ivac 457.96 s
+     optimum frozen_throat  O/F 4.340  Ivac 460.30 s
+   upper stage (Pc 44.1 bar, eps 280)
+     O/F       4.0    4.5    5.0    5.5    6.0    6.5    7.0    7.5    8.0
+     shifting    475.3  478.6  480.5  481.3  481.1  480.1  478.1  475.1  469.6
+     frozen      467.7  466.1  462.5  457.4  451.2  444.2  436.7  429.1  421.5
+     frozen_thr  471.4  471.2  468.8  464.5  458.9  452.3  444.9  437.3  429.5
+     Tc [K]       2933   3112   3254   3362   3439   3491   3521   3534   3534
+     optimum shifting       O/F 5.660  Ivac 481.33 s
+     optimum frozen         O/F 3.930  Ivac 467.77 s
+     optimum frozen_throat  O/F 4.207  Ivac 471.65 s
+
+5. Dissociation and recombination at 206.4 bar
+   O/F 4: Tc  2977.1 K vs  3027.3 K undissociated (- 50.2 K), radicals H+O+OH  0.96 %, recombination worth   3.7 s of Ivac at eps 69
+   O/F 6: Tc  3604.4 K vs  3952.9 K undissociated (-348.5 K), radicals H+O+OH  6.27 %, recombination worth  17.1 s of Ivac at eps 69
+   O/F 8: Tc  3747.3 K vs  4663.0 K undissociated (-915.6 K), radicals H+O+OH 11.91 %, recombination worth  30.1 s of Ivac at eps 69
+
