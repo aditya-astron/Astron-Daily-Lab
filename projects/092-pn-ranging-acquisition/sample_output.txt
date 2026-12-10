@@ -1,0 +1,66 @@
+Component lengths (2, 7, 11, 15, 19, 23), period 1009470 chips
+
+1. Components
+   L =  2  sum = +0  off-peak autocorrelation {Fraction(-1, 1)}
+   L =  7  sum = +1  off-peak autocorrelation {Fraction(-1, 7)}
+   L = 11  sum = +1  off-peak autocorrelation {Fraction(-1, 11)}
+   L = 15  sum = -1  off-peak autocorrelation {Fraction(-1, 15)}
+   L = 19  sum = +1  off-peak autocorrelation {Fraction(-1, 19)}
+   L = 23  sum = +1  off-peak autocorrelation {Fraction(-1, 23)}
+
+2. Composite-to-component correlation (exact, one period)
+   v = 2 (T2B); P(s = +1) = 0.532901
+     k   L   R_k(0)      R_k(off)     fair-coin R   direct sum
+     1   2  0.6230200  -0.6230200   0.6250        exact
+     2   7  0.2543018  -0.0314165   0.2500        exact
+     3  11  0.2539214  -0.0188119   0.2500        exact
+     4  15  0.2444946  -0.0221641   0.2500        exact
+     5  19  0.2527802  -0.0103876   0.2500        exact
+     6  23  0.2523998  -0.0084817   0.2500        exact
+   v = 4 (T4B); P(s = +1) = 0.508202
+     k   L   R_k(0)      R_k(off)     fair-coin R   direct sum
+     1   2  0.9365211  -0.9365211   0.9375        exact
+     2   7  0.0634789  -0.0078457   0.0625        exact
+     3  11  0.0634789  -0.0047074   0.0625        exact
+     4  15  0.0634789  -0.0057060   0.0625        exact
+     5  19  0.0634789  -0.0026152   0.0625        exact
+     6  23  0.0634789  -0.0021397   0.0625        exact
+   C1 tracking power, T4B over T2B: +3.540 dB
+
+3. Acquisition error, analytic vs chip-level Monte Carlo (2000 trials, one period each)
+   v = 2, Pr T/N0 = 19.0 dB  (81 s)
+     C1 (L= 2): analytic 0.0000   MC 0.0000   z = -0.00
+     C2 (L= 7): analytic 0.0402   MC 0.0400   z = -0.05
+     C3 (L=11): analytic 0.0666   MC 0.0595   z = -1.27
+     C4 (L=15): analytic 0.0884   MC 0.0970   z = +1.35
+     C5 (L=19): analytic 0.1068   MC 0.1125   z = +0.83
+     C6 (L=23): analytic 0.1227   MC 0.1135   z = -1.26
+     full range (CRT): analytic 0.3601   MC 0.3550   z = -0.47
+   v = 4, Pr T/N0 = 31.0 dB  (85 s)
+     C1 (L= 2): analytic 0.0000   MC 0.0000   z = +0.00
+     C2 (L= 7): analytic 0.0417   MC 0.0390   z = -0.61
+     C3 (L=11): analytic 0.0683   MC 0.0605   z = -1.38
+     C4 (L=15): analytic 0.0747   MC 0.0740   z = -0.11
+     C5 (L=19): analytic 0.1069   MC 0.1085   z = +0.24
+     C6 (L=23): analytic 0.1220   MC 0.1310   z = +1.24
+     full range (CRT): analytic 0.3521   MC 0.3450   z = -0.67
+
+4. Energy for P(acquisition failure) = 1e-3
+   v = 2: Pr T/N0 = 24.173 dB; per-component Pe 2.4e-46, 4.6e-05, 1.2e-04, 2.0e-04, 2.8e-04, 3.6e-04 (C6 dominates)
+   v = 4: Pr T/N0 = 36.133 dB; per-component Pe 0.0e+00, 5.6e-05, 1.4e-04, 1.2e-04, 3.0e-04, 3.8e-04 (C6 dominates)
+   T4B needs 11.959 dB more (15.70x the time)
+   acquisition time [s] at Pr/N0:
+     20 dB-Hz:  T2B    2.6143   T4B   41.0477
+     30 dB-Hz:  T2B    0.2614   T4B    4.1048
+     40 dB-Hz:  T2B    0.0261   T4B    0.4105
+     50 dB-Hz:  T2B    0.0026   T4B    0.0410
+   T4B is faster overall once the tracking needs Pr T R1^2/N0 > 34.28 dB
+   (T2B tracking time at crossover = 26.37x its acquisition time)
+
+5. Unambiguous two-way range c P / (2 fc)
+   fc = 0.5 Mcps: period 2.0189 s, 302,631.5 km
+   fc = 1.0 Mcps: period 1.0095 s, 151,315.7 km
+   fc = 2.0 Mcps: period 0.5047 s, 75,657.9 km
+   fc = 4.0 Mcps: period 0.2524 s, 37,828.9 km
+
+   CRT spot check: True
