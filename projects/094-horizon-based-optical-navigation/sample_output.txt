@@ -1,0 +1,44 @@
+1. Noise-free recovery, WGS84 ellipsoid, arbitrary roll
+   range km   lat deg  arc deg   points   |r err| km      rel err
+       42164      0.0      360     2789     1.135e-09    2.692e-14
+      100000     37.0      120      388     6.695e-09    6.695e-14
+      250000    -62.0       60       78     2.127e-07    8.507e-13
+      384400     80.0      360      302     2.096e-07    5.451e-13
+
+2. Linearised covariance vs Monte Carlo (4000 trials, sigma = 0.25 px)
+   case                       N   sig_rng lin  sig_rng MC   sig_lat lin  sig_lat MC   mean NEES
+   GEO, full limb            2789       0.440       0.443       0.0950      0.0941     2.979
+   100 Mm, full limb         1165       3.937       3.893       0.3553      0.3584     3.017
+   100 Mm, 120 deg arc        388      37.747      38.146       2.1071      2.1515     3.017
+   lunar dist, full limb      302     114.922     111.764       2.6926      2.6906     2.952
+   lunar dist, 90 deg arc      76    2290.575    2307.597      30.4141     33.3836     3.234
+   (km; NEES should be 3 for a consistent covariance; MC mean range bias reported in 2b)
+
+2b. Full-limb sphere (R = 6371 km): closed form vs linearised vs Monte Carlo
+   range km     N   closed rng  lin rng   MC rng   MC bias   closed lat  lin lat   MC lat
+       42164  2789      0.439     0.439    0.435    -0.008      0.0950    0.0950   0.0953
+      100000  1165      3.935     3.935    3.900    -0.141      0.3553    0.3553   0.3594
+      384400   302    114.859   114.859  112.107   -10.266      2.6926    2.6926   2.6787
+
+3. 1-sigma range / lateral error (km) vs distance and lit-arc span, linearised
+   range km                360             180             120              90              60              30   (arc deg)
+       42164      0.44/0.095      1.43/0.238      4.23/0.565      9.01/1.100     25.55/2.918    146.82/16.099 
+      100000      3.94/0.355     12.76/0.889     37.75/2.107     80.39/4.101    227.53/10.857  1298.51/59.476 
+      200000     22.40/1.009     72.26/2.517    213.33/5.951    454.29/11.581  1279.51/30.500  7265.26/166.184
+      384400    114.92/2.693    368.47/6.690   1082.31/15.733  2290.53/30.414  6463.57/80.219 35880.64/427.095
+
+4. Bias from a spherical Earth (R = 6371.0088 km) vs WGS84 truth, noise-free
+   range km  sub-lat deg   range err km   lateral err km   range 1-sigma km
+       42164           0          21.93            0.000             0.44
+       42164          30           5.44            2.799             0.44
+       42164          60         -27.47            2.795             0.44
+       42164          90         -43.90            0.000             0.44
+      100000           0          55.15            0.000             3.94
+      100000          30          13.69            1.180             3.94
+      100000          60         -69.09            1.179             3.93
+      100000          90        -110.40            0.000             3.93
+      384400           0         214.45            0.000           114.92
+      384400          30          53.22            0.307           114.88
+      384400          60        -268.63            0.307           114.78
+      384400          90        -429.25            0.000           114.73
+
