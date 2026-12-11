@@ -1,0 +1,44 @@
+Load: 5 W + 100 W for 900 s every 5700 s (orbit average 20.79 W)
+Base limit 32.0 C, PCM n-octadecane Tm 28.2 C, L 243.5 kJ/kg
+
+Neumann two-phase melt, Tw = Tm+20, Ti = Tm-10: lambda = 0.253785, s(1 h) = 8.8806 mm
+  N =  200  melted thickness 9.0471 mm  error +1.67e-01 mm
+  N =  400  melted thickness 8.9788 mm  error +9.82e-02 mm
+  N =  800  melted thickness 8.9255 mm  error +4.50e-02 mm
+  N = 1600  melted thickness 8.9022 mm  error +2.16e-02 mm
+
+Aluminium block only (phi = 1):
+  thickness   mass    Tb max   Tb min   Trad max  Trad min
+    3.0 mm   0.324 kg   64.51    -4.29    34.61    -11.54
+    6.0 mm   0.648 kg   55.50     0.36    29.17     -7.86
+   12.0 mm   1.296 kg   45.75     6.30    23.16     -3.26
+   24.0 mm   2.592 kg   37.57    12.23    17.95      1.22
+  needed for 32 C: 48.95 mm, 5.286 kg
+
+Finned PCM module, thinnest slab meeting 32 C and melt <= 0.85:
+  phi    k_eff   thickness   mass    PCM     melt swing   Tb min   latent swing
+  0.010   2.02   conduction-limited: no thickness up to 40 mm works
+  0.020   3.69   conduction-limited: no thickness up to 40 mm works
+  0.030   5.36   conduction-limited: no thickness up to 40 mm works
+  0.040   7.02     7.34 mm   0.261 kg  0.230 kg  0.00-0.85     7.34    47.5 kJ
+  0.050   8.69     7.42 mm   0.270 kg  0.229 kg  0.00-0.85     7.25    47.4 kJ
+  0.075  12.86     7.57 mm   0.289 kg  0.228 kg  0.00-0.85     7.16    47.2 kJ
+  0.100  17.02     7.75 mm   0.311 kg  0.227 kg  0.00-0.85     7.19    46.9 kJ
+  0.150  25.35     8.12 mm   0.356 kg  0.225 kg  0.00-0.85     7.35    46.4 kJ
+  0.200  33.69     8.53 mm   0.406 kg  0.222 kg  0.00-0.85     7.57    45.9 kJ
+  0.300  50.35     9.50 mm   0.524 kg  0.216 kg  0.00-0.85     8.14    44.8 kJ
+  lightest: phi = 0.040, 7.34 mm, 0.261 kg (20.2x lighter than the 5.286 kg block)
+
+Chosen design checks:
+  cells 10  Tb max 31.7682 C  Tb min 7.3434 C  melt 0.0000-0.8496  orbits 29  energy closure 2.5e-12
+  cells 20  Tb max 31.7560 C  Tb min 7.3447 C  melt 0.0000-0.8500  orbits 29  energy closure -4.0e-12
+  cells 40  Tb max 31.7455 C  Tb min 7.3445 C  melt 0.0000-0.8499  orbits 29  energy closure 5.3e-11
+  hand estimate of latent duty (P_peak - P_avg) t_pulse = 75.8 kJ -> 0.311 kg PCM
+
+Lateral melt lag across a half-gap b (fin dT above Tm, PCM at Tm):
+  dT     lambda    b melted in 60 s
+    1 K  0.06705    0.303 mm
+    2 K  0.09468    0.428 mm
+    4 K  0.13351    0.603 mm
+  at dT = 2 K and phi = 0.040: pitch <= 0.891 mm, fin/foil 36 um
+  a 3.2 mm honeycomb cell (half-gap 1.6 mm) lags 840 s at dT = 2 K
