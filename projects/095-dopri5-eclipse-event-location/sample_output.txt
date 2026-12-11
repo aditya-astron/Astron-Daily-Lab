@@ -1,0 +1,73 @@
+A. Event timing on a 550 km circular orbit, beta = 20 deg, one orbit
+   events: penumbra in/out, umbra in/out; reference = Brent on the
+   exact trajectory to 1e-12 s
+
+   method                                   max |dt| (s)    RHS calls
+   exact samples every 60 s, linear g          3.157e-02      (exact)
+   exact samples every 10 s, linear g          6.496e-04      (exact)
+   exact samples every 1 s, linear g           8.410e-06      (exact)
+   DOPRI5 rtol 1e-06, dense + Brent            1.507e-02          199
+   DOPRI5 rtol 1e-08, dense + Brent            9.444e-05          475
+   DOPRI5 rtol 1e-10, dense + Brent            6.132e-07         1135
+   DOPRI5 rtol 1e-12, dense + Brent            4.866e-09         2821
+   umbra 2077.598 s, penumbra ramps 9.150 s / 9.150 s
+
+B. Grazing shadows near the critical beta = asin(Re/r) = 67.0159 deg (550 km)
+   cylindrical shadow, DOPRI5 rtol 1e-9, one orbit
+
+     beta deg     shadow s   mean h s  found 1 probe  found 4 probe    dur err s
+      65.6363        600.0       55.7              1              1      8.4e-06
+      66.6841        300.0       55.7              1              1      2.4e-05
+      66.9634        120.0       55.7              1              1      6.5e-05
+      67.0028         60.0       55.7              1              1      1.3e-04
+      67.0127         30.0       55.7              0              1      2.6e-04
+      67.0156         10.0       55.7              0              1      8.0e-04
+      67.0159          2.0       55.7              0              1      4.0e-03
+
+C. 550 km SSO, i = 97.593 deg, LTAN 22:30 (LTDN 10:30), J2 + moving Sun
+   start 2026-12-11 00:00 UTC at the ascending node, 24 h, rtol 1e-11
+   beta at epoch 23.629 deg; closed-form cylindrical shadow 2065.17 s
+
+   penumbra entry (UTC)       umbra s   ramp in  ramp out
+   2026-12-11 01:24:04.2      2058.38      9.60      9.59
+   2026-12-11 02:59:39.0      2058.34      9.60      9.59
+   2026-12-11 04:35:13.9      2058.29      9.60      9.59
+   2026-12-11 06:10:48.7      2058.25      9.60      9.59
+   2026-12-11 07:46:23.6      2058.20      9.60      9.59
+   2026-12-11 09:21:58.4      2058.16      9.61      9.59
+   2026-12-11 10:57:33.2      2058.11      9.61      9.59
+   2026-12-11 12:33:08.1      2058.07      9.61      9.60
+   2026-12-11 14:08:42.9      2058.02      9.61      9.60
+   2026-12-11 15:44:17.8      2057.97      9.61      9.60
+   2026-12-11 17:19:52.6      2057.93      9.61      9.60
+   2026-12-11 18:55:27.4      2057.88      9.61      9.60
+   2026-12-11 20:31:02.3      2057.84      9.61      9.60
+   2026-12-11 22:06:37.1      2057.79      9.61      9.60
+   14 complete eclipses, mean umbra 2058.09 s, 4449 steps, 26695 RHS calls
+
+D. 700 km dawn-dusk SSO (LTAN 18:00), i = 98.188 deg, J2 + moving Sun,
+   2026-01-01 to 2027-01-01, rtol 1e-10; eclipses counted by penumbra entry
+
+   penumbra days   2026-05-08 .. 2026-08-04
+   umbra days      2026-05-10 .. 2026-08-02
+   longest umbra   1110.8 s on 2026-06-21 (penumbra 1162.9 s)
+   weekly max umbra / penumbra (s), season only:
+     week of 2026-05-07    488.4    609.0
+     week of 2026-05-14    769.1    848.1
+     week of 2026-05-21    925.2    990.0
+     week of 2026-05-28   1022.2   1079.9
+     week of 2026-06-04   1080.4   1134.5
+     week of 2026-06-11   1107.5   1159.8
+     week of 2026-06-18   1110.8   1162.9
+     week of 2026-06-25   1107.3   1159.6
+     week of 2026-07-02   1079.8   1133.7
+     week of 2026-07-09   1021.7   1079.2
+     week of 2026-07-16    924.3    988.8
+     week of 2026-07-23    767.3    845.9
+     week of 2026-07-30    484.0    604.8
+   shortest penumbra pass 32.0 s, shortest umbra pass 13.4 s, mean step 31.9 s
+   eclipses found        penumbra  umbra   steps     RHS calls
+   4 dense probes/step       1293   1236   987561      6016693
+   end-of-step check         1293   1236   987561      6016693
+   LTAN after one year: 18:00 +6.4 min (osculating-vs-mean a sets the
+   node rate; the station-keeping a real mission does is not modelled)
