@@ -1,0 +1,78 @@
+A. S-curve and detector gain (per rail, T = 1)
+   alpha   4I closed     4I quadrature  max|sum - sinusoid|  K/rail   xi closed   xi quad
+   0.20  0.099356731625 0.099356731625    9.85e-16       0.6243   0.08522764 0.08522764
+   0.35  0.171570814871 0.171570814871    1.19e-15       1.0780   0.08913464 0.08913464
+   0.50  0.240084350975 0.240084350975    8.60e-16       1.5085   0.09517274 0.09517274
+   1.00  0.424413181578 0.424413181578    9.71e-16       2.6667   0.13069097 0.13069097
+   Gain/alpha at 0.2, 0.35, 0.5: 3.121, 3.080, 3.017  (-> pi as alpha -> 0)
+
+B. Self-noise (noise free, QPSK = 2 rails)
+   alpha  E[e^2] closed   exact ACF lag0   open-loop sim   S_self(0) = sum_l R(l)
+   0.20   0.417852       0.417852         0.417555        5.6e-17
+   0.35   0.238829       0.238829         0.238339        5.6e-17
+   0.50   0.117975       0.117975         0.117570        1.1e-16
+   The self-noise spectrum has a null at DC, so a narrow loop sees only its
+   high-frequency tail and the jitter floor scales as B_L T, not sqrt(B_L T).
+
+   alpha = 0.35, closed loop with no noise, 100 ppm clock offset, cubic Farrow at 4 sps
+   B_L T  (actual)   sigma sim   sigma pred   ratio   bias sim    bias exact
+   0.0200 (0.02036)  0.013623    0.012122    1.124   0.006958   0.007460
+   0.0100 (0.01009)  0.006408    0.006045    1.060   0.003585   0.003717
+   0.0050 (0.00502)  0.003114    0.003018    1.032   0.001817   0.001856
+   0.0025 (0.00251)  0.001559    0.001508    1.034   0.000915   0.000927
+   log-log slope of sigma vs B_L T: 1.042 (white-noise TED would give 0.5)
+
+C. Interpolator error on the noise-free matched-filter output (alpha = 0.35)
+   (TED columns: open loop, strobes fixed at tau0 = 0.37 T: mu = 0.48 at 4 sps, 0.74 at 2 sps)
+   sps  interpolator        SNR_interp (dB)   TED bias (T)    TED var / exact
+   2    linear               21.12           -1.44e-02      0.5475
+   2    parabolic a=0.5      27.48           +1.34e-02      1.4059
+   2    cubic Farrow         31.49           -8.33e-03      0.8781
+   4    linear               32.88           +2.44e-04      0.8046
+   4    parabolic a=0.5      34.34           -4.52e-04      1.2184
+   4    cubic Farrow         54.30           +3.93e-05      0.9902
+
+D. Jitter vs Es/N0, B_L T = 0.01 (sigma in units of T)
+   alpha  Es/N0  sigma sim   sigma lin   sigma MCRB   var/MCRB (dB)   bias
+   0.20     0   --         0.14991     0.03855          --      cycle slips: 32180
+   0.20     3   --         0.09328     0.02729          --      cycle slips: 32294
+   0.20     6   --         0.06156     0.01932          --      cycle slips: 41
+   0.20    10   0.04239    0.03836     0.01219       10.83      +0.0243
+   0.20    15   0.02742    0.02427     0.00686       12.04      +0.0196
+   0.20    20   0.02150    0.01828     0.00385       14.93      +0.0182
+   0.20    30   0.01858    0.01528     0.00122       23.66      +0.0176
+
+   0.35     0   --         0.10911     0.03769          --      cycle slips: 18413
+   0.35     3   --         0.06749     0.02669          --      cycle slips: 1
+   0.35     6   0.04600    0.04400     0.01889        7.73      +0.0103
+   0.35    10   0.02732    0.02646     0.01192        7.20      +0.0063
+   0.35    15   0.01577    0.01513     0.00670        7.43      +0.0046
+   0.35    20   0.01024    0.00960     0.00377        8.68      +0.0040
+   0.35    30   0.00683    0.00613     0.00119       15.17      +0.0037
+
+   0.50     0   --         0.08923     0.03648          --      cycle slips: 88
+   0.50     3   0.05957    0.05519     0.02583        7.26      +0.0088
+   0.50     6   0.03740    0.03593     0.01828        6.22      +0.0047
+   0.50    10   0.02200    0.02145     0.01154        5.61      +0.0027
+   0.50    15   0.01217    0.01189     0.00649        5.47      +0.0018
+   0.50    20   0.00716    0.00695     0.00365        5.86      +0.0015
+   0.50    30   0.00351    0.00329     0.00115        9.66      +0.0012
+
+   1.00     0   --         0.06262     0.03113          --      cycle slips: 1
+   1.00     3   0.04081    0.03864     0.02204        5.35      +0.0019
+   1.00     6   0.02588    0.02510     0.01560        4.40      +0.0010
+   1.00    10   0.01518    0.01492     0.00984        3.76      +0.0005
+   1.00    15   0.00824    0.00815     0.00554        3.45      +0.0003
+   1.00    20   0.00458    0.00454     0.00311        3.35      +0.0002
+   1.00    30   0.00144    0.00143     0.00098        3.31      +0.0001
+
+   alpha = 1 high-SNR limit: S_e(0) = 1.5 sigma^2 per rail, var/MCRB = 3.378 dB
+   (the Gardner detector reads two samples of the matched-filter output per symbol,
+   not the derivative-matched filter, so it sits above the MCRB even with no self-noise)
+
+E. Loop bandwidth for a rate-1/2 coded link near threshold (alpha = 0.35, Es/N0 = 2 dB)
+   largest B_L T for sigma <= 0.02 T: 0.00072 (MCRB at that bandwidth 0.0080 T)
+   TED noise PSD at DC 1.277 vs R(0) = 6.348: treating the TED output as white
+   would cap the loop at B_L T = 0.00015, 4.9x narrower than needed
+   closed loop at 4 sps, 100 ppm clock offset: sigma = 0.0197 T, bias +0.0024 T, slips 0
+   closed loop at 2 sps, 100 ppm clock offset: sigma = 0.0208 T, bias +0.0007 T, slips 0
