@@ -1,0 +1,84 @@
+A. Verification
+   J'_1 zero 1: 1.8411837813  table 1.8411837813
+   J'_2 zero 1: 3.0542369282  table 3.0542369282
+   J'_0 zero 1: 3.8317059702  table 3.8317059702
+   J'_3 zero 1: 4.2011889412  table 4.2011889412
+   J'_1 zero 2: 5.3314427735  table 5.3314427735
+   J'_1.5 zero 1 (120 deg sector): 2.4605355722
+   2-D FV vs analytic (R = 1, L = 2), error in kR for 1T, 1T1L, 1R:
+     Nr =   8:  8.367e-05 -1.572e-03 -3.655e-02
+     Nr =  16:  1.814e-05 -3.955e-04 -9.152e-03
+     Nr =  32:  4.360e-06 -9.903e-05 -2.289e-03
+     Nr =  64:  1.079e-06 -2.477e-05 -5.723e-04
+     observed order (last pair): [2.01 2.   2.  ]
+   3-D vs 2-D-per-m eigenvalues, max |diff| = 8.2e-14
+   full-length blades, lowest non-constant kR (theta-r plane):
+     N = 3: exact 2.460536, errors -1.16e-02 -2.90e-03 -7.25e-04, order 2.00  (N-fold zero mode = sealed sectors)
+     N = 4: exact 3.054237, errors -1.49e-02 -3.74e-03 -9.35e-04, order 2.00  (N-fold zero mode = sealed sectors)
+     N = 6: exact 3.831706, errors -9.15e-03 -2.29e-03 -5.72e-04, order 2.00  (N-fold zero mode = sealed sectors)
+
+B. Stratified chamber checks (c0 = 625 m/s at the face, 1250 m/s hot)
+   Lc = 0.35 m, longitudinal: exact [1362.7266 2691.0044 4026.2499] Hz, shooting - exact max 9.0e-11 Hz
+     FV relative error 1L/2L/3L at Nz = 175..1400:
+         175: -1.45e-05 -5.97e-05 -1.35e-04
+         350: -3.63e-06 -1.49e-05 -3.38e-05
+         700: -9.08e-07 -3.73e-06 -8.45e-06
+        1400: -2.27e-07 -9.34e-07 -2.11e-06
+       order: [2. 2. 2.]
+   Lc = 0.10 m, longitudinal: exact [1748.7837 3344.3393 4919.0287] Hz, shooting - exact max 3.9e-10 Hz
+     FV relative error 1L/2L/3L at Nz = 175..1400:
+         175: -9.40e-06 -5.40e-05 -1.33e-04
+         350: -2.35e-06 -1.35e-05 -3.32e-05
+         700: -5.88e-07 -3.37e-06 -8.29e-06
+        1400: -1.47e-07 -8.44e-07 -2.07e-06
+       order: [2. 2. 2.]
+   1T and 1T1L, Lc = 0.10 m: shooting [2215.485 2817.735] Hz, FV rel. error at 1400:  6.7e-09 -4.6e-08, order [2.01 2.  ]
+
+C. Cold injector zone: c^2 (temperature) linear from c0 at the face to 1250 m/s at Lc
+   c0     Lc                1L              1T              2T              1R   1T(c_avg)  2T(c_avg)
+    1250  0.00   1785.7 (1.00)   2441.9 (1.00)   4050.8 (1.00)   5082.0 (1.00)     2441.9    4050.8
+     900  0.05   1783.2 (0.98)   2390.8 (0.72)   3931.7 (0.36)   4885.4 (0.18)     2395.8    3974.2
+     900  0.10   1766.5 (0.93)   2325.7 (0.54)   3750.2 (0.16)   4603.5 (0.06)     2349.6    3897.6
+     900  0.15   1729.4 (0.87)   2257.8 (0.43)   3596.8 (0.10)   4406.1 (0.04)     2303.4    3820.9
+     625  0.05   1780.9 (0.96)   2351.3 (0.57)   3794.7 (0.17)   4632.4 (0.05)     2364.4    3922.2
+     625  0.10   1748.8 (0.86)   2215.5 (0.33)   3393.3 (0.04)   4054.4 (0.01)     2286.9    3793.6
+     625  0.15   1678.0 (0.76)   2072.7 (0.22)   3106.1 (0.03)   3711.6 (0.01)     2209.4    3665.0
+   (number in brackets: |p| at the nozzle end / peak |p|; peak is at the face)
+
+D. Radial blade baffles from the injector face, grid 20x48x56
+   uniform: 1L 1785.7, 1T 2441.9, 1T1L 3025.2, 2T 4050.8, 1R 5082.0 Hz
+   3-D unbaffled: 1T 2440.8, 1T1L 3024.1 Hz (face u_T ratio 1.000)
+   N  Lb/R  c/4Lb |  m=1 branch 1: f, Ez, u_face | m=1 branch 2: f, Ez, u_face | compartment 2<=|m|<=N/2: f, m
+   3  0.17  12500 |    2415.8  0.09  0.83       |    2986.4  0.14  1.05       |   -
+   3  0.33   6250 |    2324.9  0.27  0.72       |    2889.8  0.23  0.55       |   -
+   3  0.50   4167 |    2136.5  0.55  0.55       |    2796.2  0.19  0.09       |   -
+   3  0.67   3125 |    1899.9  0.75  0.37       |    2751.9  0.13  0.18       |   -
+   3  1.00   2083 |    1492.4  0.90  0.15       |    2735.9  0.12  0.26       |   -
+   3  1.33   1562 |    1207.9  0.95  0.06       |    2721.3  0.22  0.24       |   -
+   4  0.17  12500 |    2408.3  0.09  0.78       |    2977.1  0.14  0.96       |   -
+   4  0.33   6250 |    2296.8  0.30  0.62       |    2877.0  0.22  0.46       |   -
+   4  0.50   4167 |    2092.1  0.57  0.44       |    2799.6  0.17  0.10       |    2766.5  2
+   4  0.67   3125 |    1856.8  0.75  0.28       |    2767.6  0.12  0.04       |    2294.2  2
+   4  1.00   2083 |    1463.3  0.90  0.10       |    2758.8  0.10  0.08       |    1690.5  2
+   4  1.33   1562 |    1187.6  0.94  0.03       |    2733.8  0.22  0.06       |    1333.0  2
+   6  0.17  12500 |    2395.5  0.10  0.68       |    2962.2  0.14  0.80       |   -
+   6  0.33   6250 |    2255.2  0.33  0.48       |    2857.8  0.19  0.31       |    3978.9  3
+   6  0.50   4167 |    2032.6  0.58  0.29       |    2794.2  0.15  0.06       |    2825.8  2
+   6  0.67   3125 |    1799.7  0.75  0.16       |    2771.7  0.11  0.01       |    2335.0  2
+   6  1.00   2083 |    1423.3  0.89  0.04       |    2766.7  0.11  0.02       |    1712.0  2
+   6  1.33   1562 |    1159.3  0.94  0.01       |    2729.2  0.23  0.01       |    1346.2  2
+   end correction from c/(4 (Lb + d)) on the compartment-dominated modes:
+     N = 3, Lb = 0.15 m: d(m=1) =  59.4 mm (0.40 R)
+     N = 3, Lb = 0.20 m: d(m=1) =  58.7 mm (0.39 R)
+     N = 4, Lb = 0.15 m: d(m=1) =  63.6 mm (0.42 R), d(m>=2) =  34.9 mm (0.23 R)
+     N = 4, Lb = 0.20 m: d(m=1) =  63.1 mm (0.42 R), d(m>=2) =  34.4 mm (0.23 R)
+     N = 6, Lb = 0.15 m: d(m=1) =  69.6 mm (0.46 R), d(m>=2) =  32.5 mm (0.22 R)
+     N = 6, Lb = 0.20 m: d(m=1) =  69.6 mm (0.46 R), d(m>=2) =  32.1 mm (0.21 R)
+   (3-D solves took 201 s)
+
+E. Grid convergence, N = 4 blades
+   Lb = 0.05 m=1 branch 1: 2275.3 2289.9 2296.8 Hz  order 1.17, extrapolated 2314.0 Hz, fine-grid error -17.2 Hz
+   Lb = 0.05 m=1 branch 2: 2862.9 2872.5 2877.0 Hz  order 1.14, extrapolated 2888.8 Hz, fine-grid error -11.8 Hz
+   Lb = 0.15 m=1 branch 1: 1443.8 1456.7 1463.3 Hz  order 0.98, extrapolated 1483.2 Hz, fine-grid error -20.0 Hz
+   Lb = 0.15 m=1 branch 2: 2755.3 2757.8 2758.8 Hz  order 1.97, extrapolated 2760.0 Hz, fine-grid error -1.2 Hz
+   Lb = 0.15 m=2 compartment: 1660.3 1680.4 1690.5 Hz  order 0.99, extrapolated 1720.9 Hz, fine-grid error -30.4 Hz
