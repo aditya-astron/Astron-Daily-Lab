@@ -1,0 +1,56 @@
+A. Orbit-averaged unloading matrix Abar/Bs^2 (aligned dipole)
+   closed form vs 4096-point quadrature, 12 cases: max diff 6.0e-15
+   polar orbit, node on x: [1.375 2.5   1.125]  (hand: 11/8, 5/2, 9/8)
+   inc [deg]   eigenvalues of Abar/Bs^2      <|B|^2>/Bs^2   slowest axis . w
+      0.0     0.00000  1.00000  1.00000       1.00000       1.0000
+     28.5     0.48788  1.08538  1.10978       1.34152       0.9323
+     51.6     0.97169  1.23032  1.64052       1.92126       0.3964
+     75.0     1.10391  1.34988  2.34525       2.39952       0.1012
+     90.0     1.12500  1.37500  2.50000       2.50000       0.0000
+     97.8     1.11931  1.36809  2.45734       2.47237       0.0503
+   equatorial: the orbit normal (along B) is never unloaded, eigenvalue 0
+
+B. Floquet decay rates per radian, i = 97.79 deg
+   averaging limit  eps * lambda_min = 1.11933 eps
+   high-gain limit  G / eps,  G = 2.64946  (polar closed form 171/64 = 2.671875, computed 2.671875)
+       eps     slowest    eps*lmin    G/eps     slow pair
+      0.01    0.01119    0.01119   264.94618     real
+      0.03    0.03361    0.03358   88.31539     real
+      0.10    0.11321    0.11193   26.49462     real
+      0.30    0.37311    0.33580    8.83154     complex
+      0.60    0.74622    0.67160    4.41577     complex
+      0.90    1.11933    1.00739    2.94385     complex
+      1.00    0.96225    1.11933    2.64946     real
+      2.00    0.69181    2.23865    1.32473     real
+      5.00    0.62432    5.59663    0.52989     real
+     20.00    0.13353   22.38651    0.13247     real
+     50.00    0.05306   55.96628    0.05299     real
+   fastest slowest-mode decay: eps* = 0.963, rate 1.1979/rad = e-fold in 0.133 orbit
+   the peak is the point where the slow complex pair splits; 10 % more gain drops the rate to 0.8559/rad (0.71x)
+
+C. Periodic steady state, constant inertial torque tau (scaled), i = 97.79 deg
+       eps   |mean err| / |avg pred|   ripple pk/|mean|   max|h|/|avg pred|
+      0.01        4.73e-03            0.0077            1.0073
+      0.03        1.42e-02            0.0230            1.0218
+      0.10        4.73e-02            0.0765            1.0725
+      0.30        1.42e-01            0.2239            1.2159
+      1.00        4.58e-01            0.6231            1.7348
+      3.00        1.32e+00            1.3478            4.0283
+   (mean error from averaging is O(eps); ripple tau/n is independent of eps)
+
+D. 600 km SSO design: n = 1.084695e-03 rad/s, period 96.54 min, Bs = 22901 nT, m_max = 5.0 A m^2
+   mean GG torque [ 1.08203 -0.08507  0.62187] uN m (quadrature diff 3.0e-21), peak 5.9 uN m
+   secular torque [ 4.08203 -2.08507  1.62187] uN m -> uncontrolled build-up 0.4201 N m s/day
+   simulated without control, 1 day: |h| = 0.4199 N m s
+
+   gain sweep, h0 = 0.08 N m s; steady state = mean |h| over day 2
+   avg: Abar^-1 tau_mean / k   floq: exact periodic mean, aligned dipole   sim: tilted dipole rotating with Earth
+      eps     k [1/(T^2 s)]     avg      floq      sim     max|h| d2  max|m| d1  max|m| d2  1 % dump  Floquet est [orbits]
+     0.200     4.1363e+05   0.01632  0.01667  0.01676   0.01866     0.904      0.275      3.06       3.09
+     0.400     8.2726e+05   0.00816  0.00857  0.00861   0.01021     1.292      0.269      1.61       1.47
+     0.800     1.6545e+06   0.00408  0.00454  0.00457   0.00609     2.469      0.254      0.75       0.74
+     0.963     1.9920e+06   0.00339  0.00387  0.00388   0.00534     2.937      0.248      0.88       0.61
+     2.000     4.1363e+06   0.00163  0.00216  0.00217   0.00350     5.000      0.263      1.00       1.06
+     5.000     1.0341e+07   0.00065  0.00127  0.00127   0.00272     5.000      0.333      1.03       1.17
+   (1 % dump: disturbances off, from h0 down to 0.0008 N m s; Floquet estimate ln(100)/(2 pi rate) assumes a pure exponential tail)
+   steady dipole is set by the torque, |m| >= |tau|/|B| = 0.106 A m^2 at the poles, whatever the gain
