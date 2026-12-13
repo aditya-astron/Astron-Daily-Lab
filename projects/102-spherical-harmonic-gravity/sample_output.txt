@@ -1,0 +1,43 @@
+1. Normalized associated Legendre functions
+   vs scipy lpmv (n <= 30, 41 latitudes): max error 1.0e-14
+   orthonormality on 101-point Gauss grid, nmax  100: max |Gram - I| 7.4e-13
+   orthonormality on 361-point Gauss grid, nmax  360: max |Gram - I| 1.9e-12
+
+2. Acceleration: two recursions, finite differences, Laplace
+   degree 120 Kaula field, 200 points at 300 km
+   Cunningham vs spherical: |da| max 1.7e-13 m/s^2 (perturbation max 2.65e-02), dU/U 1.8e-14
+   vectorized time: spherical 111 ms, Cunningham 154 ms
+   central-difference grad U (h = 2 m) vs a: max 1.9e-07 m/s^2
+   trace of gravity gradient / (GM/r^3): max 5.1e-10
+
+3. Approaching the north pole (degree 120, r = 7000 km, along +x)
+   V/W recursion exactly on the axis: a = [1.241671e-04, -5.340534e-05, -8.112900e+00]
+     offset   naive cos(phi)   exact cos(phi)        V/W   (|a - a_VW(offset)| / |a_h|)
+      1e+04          1.1e-11          4.7e-13     finite
+      1e+02          1.1e-06          3.3e-11     finite
+      1e+00          4.2e-06          4.0e-15     finite
+      1e-02              nan          3.2e-15     finite
+      1e-04              nan          1.3e-11     finite
+      1e-06              nan          2.6e-11     finite
+      0e+00              nan              nan     finite
+   nan: the exact variant divides by cos(phi) = 0 on the axis; the naive
+   variant rebuilds cos(phi) = sqrt(1 - sin^2 phi), which carries a relative
+   error ~1e-16 / cos^2(phi) and rounds to zero below ~1e-8 rad (~0.1 m here).
+
+4. Omission error: closed form vs exact quadrature (degree 120 field)
+   r = R + 400 km, 29768 grid points
+   degrees  21..120: grid RMS 2.817347e-05, formula 2.817347e-05, ratio - 1 = -5.6e-16, max |a| 8.76e-05
+   degrees  41..120: grid RMS 6.373782e-06, formula 6.373782e-06, ratio - 1 = +0.0e+00, max |a| 1.79e-05
+   degrees  71..120: grid RMS 7.832049e-07, formula 7.832049e-07, ratio - 1 = +2.2e-16, max |a| 2.20e-06
+
+5. Degree needed for an RMS omission below a target (ideal Kaula field)
+   altitude km    1e-05    1e-06    1e-07    1e-08   J2 peak    RMS n>=3
+           300       46       89      135      182   2.65e-02   2.26e-04
+           400       34       67      102      137   2.50e-02   1.99e-04
+           800       17       34       51       70   1.98e-02   1.31e-04
+          1500        9       18       28       38   1.37e-02   7.26e-05
+         20200        2        2        3        4   1.06e-04   1.24e-07
+         35786        2        2        2        3   1.67e-05   1.22e-08
+   (table entries are the truncation degree N; J2 accel is the peak J2
+    term, 3 sqrt(5)|C20| GM R^2/r^4, for scale)
+
