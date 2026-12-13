@@ -1,0 +1,72 @@
+
+1. Chord distributions: covariogram vs identities and ray tracing
+-----------------------------------------------------------------
+charge per unit LET in Si: 0.01033 pC/um per MeV cm^2/mg (1 pC/um = 96.8 MeV cm^2/mg)
+ box (um)            <s> err     <s^4> err   Fbar(0+)-1  max|Fbar - MC|  (2e6 chords)
+ (1, 1, 1)           -4.9e-15     4.4e-15  -8.5e-13     5.40e-04
+ (3, 2, 0.5)         -9.1e-15    -8.3e-15  -5.5e-13     4.14e-04
+ (1.41, 1.41, 0.3)   -8.3e-15    -8.1e-15  -9.4e-13     9.58e-04
+ (10, 10, 0.2)        2.2e-15     1.8e-15  -1.7e-13     7.92e-04
+ thin plate 10x10x0.2: Fbar(r)/(t/r)^2 at r = 0.4, 1, 2 um: 0.963, 0.959, 0.950 (-> 1 as t/r and r/a -> 0)
+
+2. Rate integral: closed forms and Monte Carlo
+----------------------------------------------
+ pure L^-1.8, box, L0 =  5.0: rel err vs A <s^g> (c L0)^-g = -8.5e-12
+ pure L^-1.8, box, L0 = 20.0: rel err vs A <s^g> (c L0)^-g = -4.2e-11
+ pure L^-1.8, sphere R = 0.8 um: rel err vs 2/(g+2) closed form = -1.3e-11
+ model spectrum, L0 =  3.0: quadrature 1.8784e-12/s, MC 1.8739e-12 +- 2.5e-15 (-1.82 sigma)
+ model spectrum, L0 = 15.0: quadrature 7.4432e-14/s, MC 7.4412e-14 +- 1.0e-16 (-0.20 sigma)
+ model spectrum, L0 = 40.0: quadrature 7.8108e-15/s, MC 7.8135e-15 +- 1.2e-17 (+0.22 sigma)
+ IRPP Weibull quadrature 32/64/128 nodes: rel change -6.3e-07, 2.4e-08
+
+3. Model environment and reference cell
+---------------------------------------
+ Spectrum: I(>L) = A L^-g1 to the iron knee Lk = 28, then (L/Lk)^-10 to 100;
+ A set so the thin-plate constant 2 pi M2 is 200 per day, the size of Petersen's
+ GEO solar-minimum constant. Absolute rates belong to this model spectrum.
+  g1   I(>1)     I(>10)    I(>28)   omnidirectional, per cm^2 day
+  1.5   18.570    0.5872   0.12534
+  2.0   31.950    0.3195   0.04075
+  2.5   26.485    0.0838   0.00638
+
+ Cell: Weibull Lth = 1.0, W = 15.0, s = 1.5, sigma_sat = 2e-08 cm^2 (1.41 x 1.41 um), L_0.25 = 7.54
+ depth 1 um, Qcrit at L_0.25 = 77.9 fC
+  IRPP (Weibull)          1.766e-08 upsets/bit-day
+  RPP step at Lth         7.146e-07  (40.45 x IRPP)
+  RPP step at L_0.25      1.254e-08  (0.71 x IRPP)
+  Petersen FOM, C = 200   7.042e-08  (3.99 x IRPP)
+  4 Gbit memory: 76 upsets/day (IRPP) vs 302 (FOM)
+
+4. Sensitive depth: same Weibull, depth unknown
+-----------------------------------------------
+  depth um   t/a    IRPP /bit-day   vs 1 um   C_eff = R L25^2/sigma
+     0.10  0.071   4.858e-08       2.75     138.0
+     0.25  0.177   3.539e-08       2.00     100.5
+     0.50  0.354   2.594e-08       1.47      73.7
+     1.00  0.707   1.766e-08       1.00      50.2
+     2.00  1.414   1.100e-08       0.62      31.3
+     4.00  2.828   6.143e-09       0.35      17.4
+
+5. Thin plate vs finite cell: where the 1/L^2 law comes from and fails
+----------------------------------------------------------------------
+ Step threshold, square 1.41 um cell; ratio of RPP to the thin-plate formula
+  L0    plate/FOM   t=0.01  0.03   0.1    0.3    1.0 um
+     5     0.705    0.997  0.959  0.699  0.469  0.253
+    15     0.880    0.966  0.772  0.559  0.374  0.198
+    31     0.991    0.856  0.680  0.489  0.319  0.143
+    50     1.000    0.781  0.606  0.415  0.243  0.034
+ L0 = 31.0, t = 0.3: chords beyond the face diagonal would be needed below L = 4.65, which carries 61% of M2
+
+ IRPP effective constant C_eff = R L25^2 / sigma (FOM assumes 200)
+  g1 = 1.5:  L25 ->    2.68    7.54   13.72   31.09   51.45
+     t = 0.1 um           44.3    83.2    86.6   119.1   117.6
+     t = 0.3 um           38.7    71.1    73.4    95.8    84.9
+     t = 1.0 um           29.1    52.8    52.1    51.2    18.5
+  g1 = 2.0:  L25 ->    2.68    7.54   13.72   31.09   51.45
+     t = 0.1 um          106.5   138.0    82.8    74.0    63.1
+     t = 0.3 um           77.2    93.2    55.3    47.4    36.1
+     t = 1.0 um           41.7    50.2    29.0    19.5     6.3
+  g1 = 2.5:  L25 ->    2.68    7.54   13.72   31.09   51.45
+     t = 0.1 um          155.7   150.9    48.4    26.5    18.5
+     t = 0.3 um           89.7    73.2    22.9    12.2     7.7
+     t = 1.0 um           33.1    27.0     8.3     3.7     1.0
