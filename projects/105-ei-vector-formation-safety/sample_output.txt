@@ -1,0 +1,59 @@
+1. Closed form vs brute-force minimum of the linear RN ellipse
+   |de|a  |di|a  angle   closed [m]   search [m]
+     331    454  -161.8    301.1267    301.1267
+     185    443    66.3     69.5026     69.5026
+     409    261     8.9    255.4497    255.4497
+     165    250   -17.6    152.2420    152.2420
+     498    407  -132.0    225.2083    225.2083
+     147    122  -155.3    100.2023    100.2023
+   max difference 2.13e-07 m (search grid limited)
+
+2. Closed form vs exact two-body motion (one orbit, 7200 samples)
+   angle   closed [m]   Kepler [m]   error
+       0     300.000     299.876   -0.124 m
+      30     212.132     212.075   -0.057 m
+      60     109.808     109.788   -0.020 m
+      80      36.977      36.972   -0.005 m
+      90       0.000       0.028   +0.028 m
+
+3. Point-mass + J2 propagation, 45 days
+   SSO check: RAAN rate 360.088 deg/yr (360 for sun-synchronous)
+   predicted de rotation -3.1092 deg/day
+   300 m -> 100 m allows |angle| <= 62.73 deg: 20.18 days from parallel, 40.35 days if pre-rotated
+
+   parallel: osculating a*da trimmed to -1.550 m for zero mean drift
+   pre-rotated: osculating a*da trimmed to -0.710 m for zero mean drift
+   propagation time 15.8 s
+
+   parallel: measured de rotation -3.0943 deg/day (-0.48 %)
+     per-orbit RN minimum vs prediction: max |error| 2.24 m
+     a*dix drift -0.000 m, a*diy drift +2.298 m, max |T| 603 m
+     first orbit below 100 m: day 20.34
+     day   RN min [m]   predicted [m]
+       0.0      300.4        299.7
+       5.0      257.9        256.9
+      10.0      209.9        208.8
+      15.0      158.0        156.9
+      20.0      103.1        102.0
+      25.0       46.8         45.3
+      30.0       10.8         12.2
+      35.0       67.8         69.6
+      40.0      124.2        125.6
+      44.0      167.4        168.5
+
+   pre-rotated: measured de rotation -3.0953 deg/day (-0.45 %)
+     per-orbit RN minimum vs prediction: max |error| 1.71 m
+     a*dix drift -0.000 m, a*diy drift +1.063 m, max |T| 601 m
+     first orbit below 100 m: day 40.50
+     day   RN min [m]   predicted [m]
+       0.0      101.1        100.4
+       5.0      154.5        154.6
+      10.0      206.5        206.6
+      15.0      254.7        254.9
+      20.0      298.3        298.5
+      25.0      258.7        258.3
+      30.0      210.8        210.3
+      35.0      159.8        158.5
+      40.0      105.1        103.7
+      44.0       60.5         58.8
+
