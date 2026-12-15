@@ -1,0 +1,48 @@
+Rail 0.85 V, budget 25.5 mV, step 5.0 A, Zt = 5.10 mOhm
+Z(0) = R_vrm + R_pkg = 1.30 mOhm
+
+1. Cheapest design with |Z_die| <= Zt, 1 kHz - 1 GHz
+   1418067 combinations, 553043 pass the coarse grid, 1 re-checked on 40000 points
+   3 x 470u + 2 x 22u + 0 x 4.7u + 44 x 1u (49 parts)
+   max |Z| = 5.086 mOhm at 22.262 MHz
+     peak  4.457 mOhm at    0.0373 MHz
+     peak  4.842 mOhm at    0.5465 MHz
+     peak  3.831 mOhm at    1.7587 MHz
+     peak  5.086 mOhm at   22.2617 MHz
+   hand estimates, f = 1/(2 pi sqrt(L C)), |Z| ~ (L/C)/R_loop:
+     VRM L vs bulk C      Q  3.0    0.0375 MHz   8.45 mOhm   (found   0.0373 MHz   4.46 mOhm)
+     bulk ESL vs MLCC C   Q  1.7    0.5877 MHz   5.18 mOhm   (found   0.5465 MHz   4.84 mOhm)
+     board+pkg L vs Cdie  Q  2.8   21.2890 MHz   5.28 mOhm   (found  22.2617 MHz   5.09 mOhm)
+
+2. Time domain, same design, loads 0 .. 5 A
+   single 0 -> 5 A step:     16.69 mV peak droop at 681 ns (0.65 of budget)
+   worst case (RPT):         34.69 mV droop (1.36 of budget), 28.19 mV overshoot, 62.89 mV p-p
+   identity (Z(0) dI + p2p)/2 = 34.693073 mV
+   sinusoid lower bound dI (Z(0) + max|Z|)/2 = 15.96 mV
+   worst-case load replayed by exact matrix-exponential stepping: 34.693073 mV (42 switching edges over 441 us)
+     lobe   0:        0.0 -       13.5 ns  area  +10.18 mV
+     lobe   1:       13.5 -       34.2 ns  area   -7.49 mV
+     lobe   2:       34.2 -       60.6 ns  area   +7.66 mV
+     lobe  13:     4240.7 -    19276.9 ns  area   -9.62 mV
+
+3a. Worst-case droop among designs that pass |Z| <= Zt
+    parts  designs  worst droop min / max (mV)
+       49        1    34.69 /   34.69
+       50        8    33.04 /   34.75
+       51       23    31.51 /   34.49
+       52       47    31.04 /   34.75
+       53       88    29.67 /   34.61
+       54      131    29.32 /   34.47
+       55      190    28.98 /   34.41
+       56      263    28.53 /   36.19
+       57      349    28.36 /   36.00
+    every one of the 1100 exceeds 25.5 mV: True
+
+3b. Design meeting the budget against every load pattern
+    greedy from the screened design: 6 x 470u + 4 x 22u + 4 x 4.7u + 71 x 1u (85 parts)
+    after local search (126 worst cases evaluated):
+    6 x 470u + 4 x 22u + 4 x 4.7u + 71 x 1u (85 parts)
+    worst case 25.44 mV (screen 25.44), step 11.48 mV, max |Z| = 4.205 mOhm = 0.82 Zt at 25.93 MHz
+    sinusoid bound only asks max |Z| <= 8.90 mOhm; cost of the guarantee +36 parts
+
+(run time 29 s)
