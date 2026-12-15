@@ -1,0 +1,59 @@
+
+1. Spectrum
+-----------
+points 71, sweep time 4.07 h (last decade 90 % of it)
+  f=1000.000 Hz  Z =  20.101   +2.135j mOhm
+  f= 100.000 Hz  Z =  21.041   -2.167j mOhm
+  f=  10.000 Hz  Z =  29.105   -5.817j mOhm
+  f=   1.000 Hz  Z =  34.839   -2.014j mOhm
+  f=   0.100 Hz  Z =  36.427   -1.796j mOhm
+  f=   0.010 Hz  Z =  39.870   -4.949j mOhm
+  f=   0.001 Hz  Z =  44.764  -17.133j mOhm
+double-layer arc apex 13.8 Hz, diffusion corner 1/(2 pi tau) = 0.53 mHz, C_int = tau/Rd = 10000 F
+
+2. CNLS recovery from a poor start
+----------------------------------
+start : L=1.2000 uH R0=30.0000 Rct=7.5000 mOhm Q=4.5000 n=0.9500 Rd=60.0000 mOhm tau=90.00 s
+fit   : L=0.3996 uH R0=19.9897 Rct=15.0077 mOhm Q=1.4904 n=0.8522 Rd=29.9898 mOhm tau=299.36 s
+residual rms 0.177 % (noise 0.2 %)
+param err/sigma  Jacobian %   CRB %    MC %  MC bias %
+    L     -0.86       0.115   0.130   0.129     -0.002
+   R0     -1.00       0.045   0.051   0.055     -0.001
+  Rct      0.37       0.122   0.138   0.150     -0.003
+    Q     -0.77       0.730   0.826   0.833     -0.029
+    n      1.24       0.181   0.205   0.210      0.006
+   Rd     -0.07       0.441   0.499   0.491     -0.004
+  tau     -0.26       0.734   0.831   0.846     -0.033
+
+3. Sweep floor vs diffusion uncertainty (CRB, 1-sigma %)
+--------------------------------------------------------
+ fmin Hz  sweep h     Rct         Rd        tau  sigma_W
+  0.1000     0.05   0.221   1.84e+07   3.68e+07    2.392
+  0.0300     0.15   0.186   2.83e+03   5.66e+03    1.248
+  0.0100     0.42   0.158       30.8       61.1    0.686
+  0.0030     1.36   0.146       1.92       4.32    0.456
+  0.0010     4.07   0.138      0.499      0.831    0.231
+  0.0003    13.49   0.137      0.365      0.421    0.180
+
+4. Lin-KK against drift during the sweep
+----------------------------------------
+stationary: M=22, mu=0.845, chi2/dof=0.819, p=0.92
+ drift % flagged %  mean chi2/dof Rct bias %  Rd bias % tau bias %
+       0         0          1.003      -0.00      -0.00      -0.00
+       1         2          1.038      -0.03       2.51       2.88
+       2        10          1.175      -0.06       5.08       5.88
+       3        65          1.406      -0.08       7.72       9.04
+       5       100          2.161      -0.13      13.20      15.89
+      10       100          5.676      -0.22      28.80      37.77
+CRB 1-sigma for comparison: Rct 0.14 %, Rd 0.50 %, tau 0.83 %
+
+5. Pulse resistance: exact step response vs n-RC ECMs
+-----------------------------------------------------
+ACIR (Re Z at 1 kHz) 20.10 mOhm; DCIR 10 s 41.14 mOhm = 2.05 x ACIR
+step response dV/I [mOhm]; ECM rows give the error vs exact
+     model    0.01s     0.1s       1s      10s      30s      60s     300s     Cs F fit rms %
+     exact   28.713   34.973   36.837   41.141   45.677   50.131   74.970
+       1RC   +0.173   +2.185   +0.452   -2.708   -4.703   -5.344   +0.319     7868     5.372
+       2RC   +0.114   +0.259   -0.889   -0.092   +0.452   -0.181   +0.797     9314     2.162
+       3RC   +0.169   +0.323   -0.192   -0.215   +0.392   +0.064   +0.627     9508     1.168
+true C_int 10000 F (the ECM series C is what turns charge into SOC)
