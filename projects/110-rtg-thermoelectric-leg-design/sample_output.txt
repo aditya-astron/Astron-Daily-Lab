@@ -1,0 +1,45 @@
+1. Leg efficiency: exact vs constant-property estimates (Th 811 K, Tc 483 K)
+   leg          exact   zT(Tm)  avg props   avg zT   u_h [1/V]
+   TAGS-p      6.986%    7.125%    7.104%    7.172%   3.113   (+2.0%  +1.7%  +2.7%)
+   PbTe-n      6.090%    6.198%    6.112%    6.355%   3.038   (+1.8%  +0.4%  +4.4%)
+
+2. Unicouple at maximum efficiency
+   eta = 6.546 %  (p leg alone 6.986 %, n leg alone 6.090 %)
+   An/Ap = 0.8978  (constant-property sqrt(rho_n k_p / rho_p k_n) = 0.9023)
+   425 couples in series for 28 V at max efficiency, 65.91 mV each
+   L = 5.0 mm legs: Ap = 20.59 mm^2, An = 18.48 mm^2, I = 4.674 A
+   x-domain check on that geometry: eta = 6.5457 %, P = 130.91 W, Qh = 2000.00 W
+   load ratio R_L/R_int = 1.3403  (constant-property sqrt(1 + Z Tm) = 1.3120)
+
+3. Bi2Te3 cold segments vs cold-side temperature
+   zT crossover: p 490.3 K, n 513.8 K
+      Tc    Ts_p    Ts_n s ratio p s ratio n eta single  eta seg     P_e   A_rad   W/m^2
+     300   485.9   497.4     0.722     0.756     9.029%  12.009%   240.2   4.508    53.3
+     325   487.7   499.2     0.715     0.746     8.751%  11.132%   222.6   3.305    67.4
+     350   489.5   500.9     0.709     0.737     8.453%  10.277%   205.5   2.481    82.8
+     375   491.1   502.5     0.703     0.729     8.134%   9.456%   189.1   1.900    99.5
+     400   492.6   503.8     0.697     0.722     7.797%   8.679%   173.6   1.480   117.3
+     425   493.8   504.9     0.693     0.717     7.441%   7.959%   159.2   1.171   136.0
+     450   494.6   505.4     0.690     0.714     7.067%   7.307%   146.1   0.938   155.8
+     475   494.8   505.3     0.689     0.715     6.675%   6.737%   134.7   0.760   177.2
+     483     -       -         nan       nan     6.546%   6.546%   130.9   0.713   183.7
+     500     -       -         nan       nan     6.266%   6.266%   125.3   0.622   201.4
+     525     -       -         nan       nan     5.840%   5.840%   116.8   0.514   227.1
+     550     -       -         nan       nan     5.399%   5.399%   108.0   0.429   251.7
+     575     -       -         nan       nan     4.943%   4.943%    98.9   0.361   274.0
+     600     -       -         nan       nan     4.472%   4.472%    89.4   0.306   292.4
+     625     -       -         nan       nan     3.987%   3.987%    79.7   0.261   305.4
+     650     -       -         nan       nan     3.488%   3.488%    69.8   0.224   311.0
+     675     -       -         nan       nan     2.977%   2.977%    59.5   0.194   307.0
+     700     -       -         nan       nan     2.454%   2.454%    49.1   0.169   291.1
+   (Q_th 2000 W, ideal radiator at Tc, emissivity 0.85, 0 K sink)
+4. Heat source (5.7 kg/kWt) + radiator (4 kg/m^2) mass per W_e
+   Tc   300 K: eta 12.009 %,   53.3 W_e/m^2,  122.5 g/W_e
+   Tc   400 K: eta  8.679 %,  117.3 W_e/m^2,   99.8 g/W_e
+   Tc   483 K: eta  6.546 %,  183.7 W_e/m^2,  108.9 g/W_e
+   Tc   550 K: eta  5.399 %,  251.7 W_e/m^2,  121.5 g/W_e
+   Tc   600 K: eta  4.472 %,  292.4 W_e/m^2,  141.1 g/W_e
+   Tc   650 K: eta  3.488 %,  311.0 W_e/m^2,  176.3 g/W_e
+   Tc   700 K: eta  2.454 %,  291.1 W_e/m^2,  246.0 g/W_e
+   minimum 99.7 g/W_e at Tc = 394 K (eta 8.88 %, 113 W_e/m^2)
+
