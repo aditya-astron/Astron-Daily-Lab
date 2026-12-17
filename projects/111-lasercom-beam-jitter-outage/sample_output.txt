@@ -1,0 +1,40 @@
+Terminal: lambda 1550 nm, D 40 mm, gamma 0.2, lambda/D 38.75 urad, 4piA/lambda^2 98.18 dB
+Klein-Degnan optimum: gamma 0   alpha 1.1209  g 0.8145
+                      gamma 0.2 alpha 1.0745  g 0.7088 (96.68 dBi peak, 1/e^2 half-width 34.5 urad)
+  on-axis curvature c = 0.2166: pointing loss ~ 0.940 X^2 dB
+
+A. Zero bias, p = 0.001. Penalties are dB below the waist-only optimum;
+   'defocus' is the joint (alpha, psi) optimum and its gain over it.
+ sigma X_sig | a_opt G_p dBi | KD   ideal  mean | alpha  psi  G_p dBi  +dB | no-obsc
+    2 0.162 | 1.085  96.34 |  0.00  4.13  0.00 | 1.085  0.00  96.34  0.00 |  96.97
+    4 0.324 | 1.121  95.29 |  0.01  0.46  0.01 | 1.121  0.00  95.29  0.00 |  96.02
+    6 0.486 | 1.203  93.50 |  0.08  0.02  0.07 | 1.203  0.00  93.50  0.00 |  94.45
+    8 0.649 | 1.396  90.95 |  0.41  0.27  0.35 | 1.396  0.00  90.95  0.00 |  92.38
+   10 0.811 | 1.791  87.98 |  1.80  0.27  1.62 | 1.791  0.00  87.98  0.00 |  90.33
+   15 1.216 | 2.762  81.11 | 22.73  0.41 21.42 | 1.134  4.66  84.63  3.52 |  86.75
+   20 1.621 | 3.626  73.88 | 33.06  0.77 32.31 | 1.141  5.83  81.34  7.47 |  84.25
+
+B. Bias = sigma, p = 0.001 (waist only)
+ sigma  bias | a_opt G_p dBi | KD pen  ideal a  pen
+    2     2 | 1.089  96.22 |   0.00   0.495  3.12
+    4     4 | 1.141  94.80 |   0.02   0.990  0.13
+    6     6 | 1.276  92.35 |   0.18   1.485  0.16
+    8     8 | 1.633  89.03 |   1.09   1.980  0.29
+   10    10 | 2.147  85.67 |   5.10   2.476  0.26
+
+C. Small-jitter check at KD alpha (zero bias, p = 1e-3):
+  sigma 0.5 urad: Xp 0.1507  exact 0.02136 dB  c Xp^2 0.02135 dB
+  sigma 1.0 urad: Xp 0.3013  exact 0.08553 dB  c Xp^2 0.08540 dB
+  sigma 2.0 urad: Xp 0.6027  exact 0.34370 dB  c Xp^2 0.34161 dB
+
+D. Design point: sigma 8 urad/axis, bias 4 urad (mean-power optimum alpha 1.099)
+    p     a_opt  hw urad G_p dBi | alpha  psi  hw urad G_p dBi | KD pen  mean pen
+   1e-02  1.270    36.0  92.44 | 1.270  0.00   36.0  92.44 |   0.17    0.13
+   1e-03  1.463    37.9  90.33 | 1.463  0.00   37.9  90.33 |   0.57    0.49
+   1e-04  1.725    41.0  88.41 | 1.725  0.00   41.0  88.41 |   1.47    1.35
+   1e-05  1.980    44.5  86.77 | 1.584  3.61   54.9  87.05 |   3.42    3.23
+
+E. Monte Carlo, 4000000 pointing draws, design point p = 1e-3 (alpha 1.4634, psi 0.000):
+  P(g < g_p) = 0.001007 (target 0.001, z = +0.46)
+  empirical 1e-3 quantile 90.325 dBi vs 90.329 predicted; KD beam 89.757 vs 89.763
+  mean gain: designed 95.240 dBi, KD 95.852 dBi
