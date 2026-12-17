@@ -1,0 +1,25 @@
+Target a = 6778.1 km, n = 1.131367e-03 rad/s, period 92.56 min, dt = 10 s
+x0 = [20.0, 250.0, -15.0, 0.05, -0.3, 0.02]  (m, m/s; x radial, y V-bar, z normal)
+
+cone / gate columns: worst excursion outside the constraint, <= 0 means satisfied
+
+1. Same weights, linear CW plant
+                         t [s]  dv m/s   vc mm/s   lat mm   cone m gate mm/s
+   LQR gain from DARE, closed-loop |eig| max 0.79597
+LQR, saturated             297   2.322    1064.9     57.7   -0.298   1131.13
+MPC N=40 (400 s)          1639   2.039      20.0      8.2   -0.344      0.00
+   MPC: 164 QPs, ADMM iters mean 214 / max 620, polished 100 % (<= 4 active-set passes), worst KKT residual 8.8e-12, max slack 4.0e-12 m, 133 ms/step, inputs saturated 4 % of samples
+   initial QP (560 vars, 760 rows): cold 630 iters to 1e-4; ADMM iterate violates rows by 1.5e-03 with cost -1.8e-03 rel. to the polished optimum (violation 6.1e-12)
+
+2. Horizon length (linear plant)
+                         t [s]  dv m/s   vc mm/s   lat mm   cone m gate mm/s   slack m  iters
+MPC N=8 (80 s)            1639   1.988      20.0      8.6   -0.344      0.00   1.8e-12    143
+MPC N=15 (150 s)          1639   1.997      20.0      8.3   -0.344      0.00   3.3e-12    113
+MPC N=25 (250 s)          1639   1.993      20.0      8.2   -0.344      0.00   3.2e-12    134
+MPC N=40 (400 s)          1639   2.039      20.0      8.2   -0.344      0.00   4.0e-12    214
+
+3. Nonlinear relative motion, nav noise 0.05 m / 0.5 mm/s (1 sigma),
+   thrust scale error 3 %, 1 deg misalignment, 8 runs per controller
+                               cone m      gate mm/s        vc mm/s       lat mm       dv m/s contact
+MPC N=20               -0.345..-0.327   1.17..  1.64   19.1..  20.8   9.7.. 27.8 2.029..2.162     8/8
+MPC N=20, tightened    -0.341..-0.307  -1.02.. -0.30   17.5..  18.9  14.6.. 46.0 1.976..2.147     8/8
