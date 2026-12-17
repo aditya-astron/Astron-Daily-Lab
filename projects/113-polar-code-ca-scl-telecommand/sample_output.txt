@@ -1,0 +1,36 @@
+1. Unpruned list vs brute-force ML, (16, 8) code, sigma 0.9
+   SCL(L=256) == ML in 300/300 frames; max relative |PM gap - correlation gap| = 4.8e-16
+
+2. GA construction at Eb/N0 = 2.0 dB, (128, 64), 20000 frames
+   info channels with p > 2e-03: 18; GA vs genie MC rel. error median 9.5 %, max 29.7 %
+   worst info channel p = 2.763e-02 (MC 2.600e-02), best frozen channel p = 2.790e-02
+   SC BLER: 1 - prod(1 - p_i) = 0.1666 (GA), 0.1561 (genie MC), simulated 0.1361 +- 0.0024
+
+3. BLER, payload k = 64, n = 128 (Eb/N0 per payload bit)
+   Eb/N0  NA(128,64)               SC            SCL-8    CA-SCL-8 CRC8   CA-SCL-8 CRC11
+    1.0    1.03e-01     3.93e-01 (200)   2.78e-01 (200)   3.04e-01 (200)   4.37e-01 (200)
+    1.5    3.24e-02     2.61e-01 (200)   1.67e-01 (200)   1.48e-01 (200)   2.31e-01 (200)
+    2.0    6.90e-03     1.48e-01 (200)   7.14e-02 (200)   6.83e-02 (200)   1.01e-01 (200)
+    2.5    8.95e-04     5.81e-02 (200)   2.55e-02 (200)   1.68e-02 (200)   3.18e-02 (200)
+    3.0    6.17e-05     2.52e-02 (200)   1.32e-02 (200)   3.86e-03 (200)   7.44e-03 (200)
+
+4. CRC-aided list decoding vs list size at Eb/N0 = 2.5 dB
+   CRC    L      BLER   errors   frames   ML lower bound
+     8    1   1.68e-01     150       893    0.00e+00 (0)
+     8    2   7.46e-02     150      2012    0.00e+00 (0)
+     8    4   3.47e-02     150      4328    6.93e-04 (3)
+     8    8   1.80e-02     150      8313    8.42e-04 (7)
+     8   16   1.00e-02     150     15000    1.47e-03 (22)
+     8   32   5.70e-03     150     26329    1.98e-03 (52)
+     8   64   4.93e-03     146     29603    2.84e-03 (84)
+    11    1   2.38e-01     150       629    0.00e+00 (0)
+    11    2   1.19e-01     150      1264    0.00e+00 (0)
+    11    4   5.48e-02     150      2739    0.00e+00 (0)
+    11    8   3.47e-02     150      4319    0.00e+00 (0)
+    11   16   1.91e-02     150      7836    3.83e-04 (3)
+    11   32   1.12e-02     150     13421    2.98e-04 (4)
+    11   64   6.77e-03     150     22170    4.06e-04 (9)
+
+   normal approximation (128, 64) at 2.5 dB: 8.95e-04
+
+run time 653 s on 2 workers
