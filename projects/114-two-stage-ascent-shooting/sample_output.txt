@@ -1,0 +1,27 @@
+Vehicle: GLOM 535.5 t, payload 18.0 t, T/W at liftoff 1.438
+Stage 1 burn 146.9 s, stage 2 full burn 336.2 s, ideal dv (both full) 9633.4 m/s
+Target: 200 km circular, v = 7784.26 m/s; launch site rotation 408.7 m/s
+
+ kick  h_sep    max-q  t_qmax  tb2     ideal  grav  steer  drag  press  left_prop
+  deg     km      kPa      s     s       m/s   m/s    m/s   m/s   m/s        kg
+ 3.00   84.5     40.5   61.0  321.3   9065.7   935    672  18.9   64.8      4072
+ 3.25   79.6     41.6   61.2  317.6   8940.3   894    586  20.1   65.1      5067
+ 3.50   74.6     42.8   61.4  315.1   8855.2   857    536  21.6   65.5      5762
+ 3.75   69.6     44.2   61.7  313.8   8812.3   823    525  23.3   65.9      6120
+ 4.00   64.7     45.7   62.0  313.8   8813.1   791    555  25.3   66.3      6113
+ 4.25   59.8     47.4   62.4  315.2   8859.7   763    627  27.9   66.8      5726
+ 4.50   55.0     49.2   62.7  318.1   8954.2   736    744  31.3   67.4      4954
+ 4.75   50.2     51.2   63.2  322.2   9099.8   710    910  36.0   68.0      3808
+ 5.00   45.6     53.5   65.5  327.7   9300.6   686   1127  43.4   68.7      2305
+ 5.25   41.0     56.2   67.1  334.4   9562.9   663   1398  56.6   69.6       469
+
+Best pitch-over 3.872 deg  (shooting 6 trajectory evaluations)
+  stage-2 law: tan(theta) = 0.51068 - 0.001815 t,  burn 313.63 s
+  cutoff t = 464.5 s, perigee 200.0000 km, apogee 200.0000 km, e = 2.26e-16
+  staging at 67.2 km, max-q 44.9 kPa at 62 s
+  loss budget: ideal 8807.1 = (v_f - v_0) 7375.5 + grav 807.0 + steer 534.3 + drag 24.2 + press 66.1   (closure 4.7e-09 m/s)
+  steering loss split: stage 1 501.2 m/s (thrust vertical while the inertial velocity starts horizontal), stage 2 33.2 m/s
+  Tsiolkovsky check: 8807.124997 vs integrated 8807.124997 m/s
+  leftover stage-2 propellant 6164 kg
+  stage-2-only estimate of extra payload (upper bound): 8222 kg
+  re-shot maximum payload at this pitch-over: 23480 kg (+5480 kg)
