@@ -1,0 +1,30 @@
+long run: 300000 ops, 31 remounts, 6347 erases, erase count per sector 793..794
+power cut (24 hot + 0 cold keys): 1500 ops, 55480 scenarios (2245 with a second cut in recovery, 8468 random torn erases)
+  key under write showed old value 30424, new value 25056 times
+  bad states 0, failed continuations 0, writes by clean mount 0, mount failures 0
+power cut (16 hot + 14 cold keys): 1500 ops, 90115 scenarios (12354 with a second cut in recovery, 13862 random torn erases)
+  key under write showed old value 30627, new value 59488 times
+  bad states 0, failed continuations 0, writes by clean mount 0, mount failures 0
+soak: 200000 ops, 1414 power cuts, 0 mismatches
+all tests passed
+Write amplification, 1 KiB sectors (63 record slots each)
+  K  keys   fill    model      sim   err %    80/20  spread
+  4    31   0.49    1.084    1.084   +0.00    1.208       1
+  4    59   0.94    1.456    1.455   +0.09    1.591       1
+  6    94   0.50    1.167    1.165   +0.13    1.359       1
+  8    78   0.25    1.030    1.030   -0.01    1.134       1
+  8   157   0.50    1.203    1.202   +0.01    1.415       1
+  8   236   0.75    1.739    1.737   +0.11    1.980       1
+  8   283   0.90    2.560    2.557   +0.12    2.795       1
+  8   315   1.00    3.903    3.895   +0.20    4.120       1
+ 12   283   0.50    1.235    1.234   +0.08    1.470       1
+ 16   409   0.50    1.250    1.249   +0.08    1.494       1
+worst model error 0.20 %
+
+Endurance, 4 KiB sectors, 120 keys at 0.2 writes/s, 1e+05 cycles
+  K       WA  erases/sec/yr    life yr
+  4    1.063         6576.5       15.2
+  6    1.005         4144.4       24.1
+  8    1.004         3106.1       32.2
+ 10    1.004         2484.9       40.2
+ 12    1.004         2070.7       48.3
