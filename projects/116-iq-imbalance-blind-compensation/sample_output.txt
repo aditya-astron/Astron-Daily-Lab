@@ -1,0 +1,39 @@
+Front end: gain 0.5 dB, phase 3.0 deg
+  IRR closed form 28.200 dB, tone test 28.200 dB
+  w = -nu/conj(mu) = 0.028794+0.026164j
+
+Block estimator residual IRR, Gaussian input (2000 trials each)
+  width  centre  floor     N     2N/gamma   finite-N pred   Monte Carlo
+   1.00   0.00   0e+00   1000     33.01 dB     33.01 dB        32.97 dB
+   0.25   0.00   0e+00   4000     33.00 dB     33.01 dB        33.05 dB
+   0.25   0.00   0e+00  16000     39.02 dB     39.03 dB        38.99 dB
+   0.25   0.10   0e+00   4000     40.11 dB     40.11 dB        40.11 dB
+   0.25   0.20   1e-03   4000     66.03 dB     65.69 dB        65.59 dB
+
+BPSK + noise, CFO 0.00000 cyc/sample: |w| = 0.8607, residual IRR 1.2 dB
+
+BPSK + noise, CFO 0.01234 cyc/sample: |w| = 0.0377, residual IRR 56.3 dB
+
+LMS steady state, white input, P = 1 (linearised floor vs block of 2 tau)
+  QPSK     step 1e-03: tau    473, floor 35.77 dB, block 2*tau 35.78 dB
+  QPSK     step 1e-04: tau   4727, floor 45.78 dB, block 2*tau 45.78 dB
+  Gaussian step 1e-03: tau    473, floor 32.76 dB, block 2*tau 32.77 dB
+  Gaussian step 1e-04: tau   4727, floor 42.77 dB, block 2*tau 42.77 dB
+
+Low-IF QPSK RRC 0.35, 8 sps, IF = 2 Rs, blocker at the image +40 dB, Es/N0 20 dB
+  analog SIR -11.8 dB, so 15 dB SIR needs 55 dB of image rejection
+  symmetric-spectrum law (one channel at DC, 1/gamma = 0.1370): N = 1.15e+06 samples
+  actual composite spectrum: gamma = 0.00148, N = 233 samples
+  block estimator on the composite (QPSK + QPSK + noise), 500 records each:
+         N   2N/gamma   Gaussian finite-N   Monte Carlo
+       256    55.4 dB       51.7 dB         52.2 dB
+      2048    64.4 dB       63.8 dB         63.6 dB
+     16384    73.5 dB       73.4 dB         73.0 dB
+  LMS step 2e-08: tau 2363 samples, block-equivalent floor 2(2 tau)/gamma 68.1 dB
+  end-to-end, matched filter SINR (one record each):
+    none   160000 samples: SINR -11.59 dB
+    ideal  160000 samples: SINR  19.92 dB
+    block    2000 samples: SINR  17.10 dB, residual IRR 61.1 dB
+    block   20000 samples: SINR  19.84 dB, residual IRR 72.3 dB
+    block  160000 samples: SINR  19.91 dB, residual IRR 80.4 dB
+    lms    160000 samples: SINR  19.35 dB, residual IRR 66.1 dB
