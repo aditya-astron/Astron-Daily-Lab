@@ -1,0 +1,44 @@
+Saleh TWT: input sat amplitude 0.9318, output sat amplitude 1.0058, AM/PM at saturation 22.37 deg
+
+Gaussian-input transfer (IBO from single-carrier saturation)
+  IBO dB   model     OBO dB   |K|^2 gain dB   arg K deg   C/I Bussgang   C/I centre   C/I edge   terms
+    0.0   saleh       1.13           -1.21       21.90           7.32         8.88      10.48     155
+    0.0   amam        1.13           -1.20        0.00           7.38         8.92      10.53      36
+    0.0   limiter     0.53           -0.57        0.00           7.54         9.29      10.81     161
+    3.0   saleh       1.72            1.54       20.13          10.17        11.62      13.28      86
+    3.0   amam        1.72            1.56        0.00          10.36        11.76      13.44      20
+    3.0   limiter     1.04            2.13        0.00           9.15        10.71      12.31     161
+    6.0   saleh       2.93            3.53       17.66          13.36        14.77      16.45      49
+    6.0   amam        2.93            3.56        0.00          13.89        15.22      16.93      12
+    6.0   limiter     1.98            4.42        0.00          12.05        13.47      15.16     161
+   10.0   saleh       5.41            5.18       13.32          17.68        19.07      20.76      24
+   10.0   amam        5.41            5.21        0.00          19.55        20.82      22.57       7
+   10.0   limiter     4.35            6.27        0.00          20.10        21.63      23.27     161
+
+Noise power ratio, Saleh: ideal (zero-width notch), predicted for the 2 % notch,
+and measured on 2000 periodic blocks of 8192 samples
+  IBO  2.0 dB   ideal  11.02 dB   2% notch  11.19 dB   simulated  11.20 dB
+  IBO  6.0 dB   ideal  14.91 dB   2% notch  15.09 dB   simulated  15.11 dB
+  IBO 10.0 dB   ideal  19.12 dB   2% notch  19.31 dB   simulated  19.33 dB
+
+Centre-carrier C/I, QPSK carriers vs Gaussian model (Saleh)
+  IBO dB   Gaussian   N=5     N=9     N=33    N=129
+    3.0      11.62   14.38   12.60   12.08   11.79
+    8.0      16.95   20.19   18.15   17.40   17.09
+
+Optimum input backoff for the centre carrier, C/(N+I) in dB
+  C/N_sat   model     IBO opt   OBO opt   C/(N+I)   edge C/(N+I) at same IBO
+    12.0   saleh        5.05      2.49      7.94      8.32
+    12.0   amam         5.14      2.53      8.04      8.40
+    12.0   limiter      7.06      2.47      8.30      8.61
+    18.0   saleh        7.77      3.92     12.10     12.62
+    18.0   amam         7.87      3.98     12.40     12.85
+    18.0   limiter      9.43      3.93     13.03     13.32
+    24.0   saleh       10.49      5.77     15.80     16.43
+    24.0   amam        10.46      5.75     16.56     17.04
+    24.0   limiter     11.08      5.24     17.90     18.13
+
+Backoff picked with the band-average Bussgang C/I instead (Saleh)
+  C/N_sat 12.0: IBO  5.70 dB, predicts   7.56 dB, actual centre   7.91 dB (optimum   7.94)
+  C/N_sat 18.0: IBO  8.41 dB, predicts  11.61 dB, actual centre  12.07 dB (optimum  12.10)
+  C/N_sat 24.0: IBO 11.16 dB, predicts  15.21 dB, actual centre  15.76 dB (optimum  15.80)
