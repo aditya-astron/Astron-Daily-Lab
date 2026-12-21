@@ -1,0 +1,31 @@
+LEO 300 km circular -> GEO, impulsive, burns on the node line
+
+Coplanar bi-elliptic crossovers: R_inf = 11.938765, R_any = 15.58172   (LEO->GEO ratio 6.314)
+Coplanar Hohmann: 2.4257 + 1.4668 = 3.8926 km/s, 5.28 h
+
+ site        di  | apogee-only | optimum split (a1)        | 3-imp rb<=100Mm: rb[Mm] a1/a2/a3 deg       dv    t[h]
+ Kourou       5.2 |   3.9064    |   3.9051 ( 0.49 deg, -  1 m/s) |   42.16 0.49/ 4.71/0.00   3.9051    5.3
+ Canaveral   28.5 |   4.2560    |   4.2313 ( 2.20 deg, - 25 m/s) |   42.16 2.20/26.30/0.00   4.2313    5.3
+ Baikonur    45.6 |   4.6887    |   4.6513 ( 2.76 deg, - 37 m/s) |  100.00 1.31/42.35/1.95   4.5649   43.2
+ Plesetsk    62.8 |   5.1679    |   5.1277 ( 2.90 deg, - 40 m/s) |  100.00 1.41/59.28/2.11   4.7708   43.2
+
+Crossover inclination where three-impulse wins, vs apogee cap:
+  rb <=    50 Mm :  38.06 deg
+  rb <=   400 Mm :  38.06 deg
+  slope at rb = r2 turns negative:  38.06 deg
+  rb -> inf      :  38.80 deg  (limit 4.4737 km/s)
+
+Between the two, e.g. di = 38.5 deg: best rb = 43.8 Mm, 4.4660 km/s vs two-impulse 4.4662 and rb->inf 4.4737
+
+Canaveral: dv vs supersynchronous apogee (angles re-optimised)
+  rb   42.2 Mm : 4.2313 km/s (   +0 m/s vs 2-imp), a2 = 26.30 deg, t =   5.3 h
+  rb   50.0 Mm : 4.2722 km/s (  +41 m/s vs 2-imp), a2 = 25.82 deg, t =  20.3 h
+  rb   60.0 Mm : 4.3115 km/s (  +80 m/s vs 2-imp), a2 = 25.66 deg, t =  24.4 h
+  rb   80.0 Mm : 4.3614 km/s ( +130 m/s vs 2-imp), a2 = 25.78 deg, t =  33.3 h
+  rb  120.0 Mm : 4.4083 km/s ( +177 m/s vs 2-imp), a2 = 26.26 deg, t =  53.9 h
+  rb  200.0 Mm : 4.4408 km/s ( +209 m/s vs 2-imp), a2 = 26.93 deg, t = 104.2 h
+
+3D flight check, Canaveral optimum (two-impulse):
+  |dv| sum 4.2313071468 vs analytic 4.2313071468; arrive r = 42164.170000 km; final a = 42164.170000, e = 3.87e-12, i = 0.00e+00 deg
+3D flight check, Plesetsk three-impulse with rb = 100 Mm:
+  |dv| sum 4.7708336740 vs analytic 4.7708336740; arrivals 100000.0000, 42164.170000 km; final a = 42164.170001, e = 6.27e-11, i = 0.00e+00 deg
