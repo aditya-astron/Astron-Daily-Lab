@@ -1,0 +1,55 @@
+=== Contour integration vs closed forms vs Monte Carlo (1e6 rays) ===
+case                            closed form      contour    |diff|        MC      z
+parallel 1x1, gap 1             0.199824896  0.199824896   0.0e+00   0.19952  -0.76
+parallel 2x0.5, gap 0.3         0.506458929  0.506458929   1.1e-16   0.50688   0.84
+perpendicular l=1 w=2 h=3       0.161694014  0.161694014   0.0e+00   0.16090  -2.15
+perpendicular l=4 w=0.5 h=1     0.357280572  0.357280572   1.1e-16   0.35745   0.35
+
+Coaxial disks r1 = r2 = 1, gap 1 (exact 0.381966) approximated by n-gons:
+  n =   8: inscribed 0.363711, equal-area 0.381563  (exact 0.381966)
+  n =  32: inscribed 0.380866, equal-area 0.381965  (exact 0.381966)
+  n = 128: inscribed 0.381897, equal-area 0.381966  (exact 0.381966)
+
+=== Finite hinge length vs the 2D crossed-strings result (th = 90 deg, equal widths) ===
+  2D: 1 - sin(45 deg) = 0.292893
+  L/W =   0.5: contour 0.149300, closed form 0.149300, 49.03 % below 2D
+  L/W =     1: contour 0.200044, closed form 0.200044, 31.70 % below 2D
+  L/W =     2: contour 0.240636, closed form 0.240636, 17.84 % below 2D
+  L/W =     5: contour 0.271037, closed form 0.271037,  7.46 % below 2D
+  L/W =    20: contour 0.287381, closed form 0.287381,  1.88 % below 2D
+  L/W =   100: contour 0.291790, closed form 0.291790,  0.38 % below 2D
+
+=== Deployable radiator: L = 1.0 m hinge, W = 0.8 m, wall 1.2 m, bottom 1.0 m ===
+    eps = 0.85, T_rad = 290 K, space 3 K, wall/bottom adiabatic MLI
+ th deg F front-wall  F back-bot  Q front W  Q back W  Q total W  vs free  T wall K  T bot K
+     90      0.24085     0.00000     263.70    272.72     536.42   98.35%     176.5      3.0
+    105      0.16533     0.00618     268.48    272.71     541.19   99.22%     160.6     73.8
+    120      0.10484     0.02477     271.02    272.60     543.62   99.67%     143.2    104.5
+    135      0.05856     0.05600     272.19    272.14     544.32   99.80%     123.8    128.1
+    150      0.02590     0.10025     272.61    270.85     543.46   99.64%     100.9    148.2
+    165      0.00646     0.15808     272.71    268.07     540.78   99.15%      71.3    166.2
+    180      0.00000     0.23032     272.72    262.82     535.53   98.18%       3.0    182.7
+  free-space two-sided rejection: 545.43 W  (0.03 s for 7 angles)
+
+  optimum deployment angle 134.32 deg: 544.32 W (99.80 % of free space)
+  symmetric check (wall = bottom = 1.0 m): optimum 135.0000 deg (expect 135)
+
+=== Hot case: wall is a sunlit MLI outer layer held at 330 K (eps 0.8), radiator shaded ===
+ th deg  Q front W  Q back W  Q total W  vs free
+     90     182.71    272.72     455.43   83.50%
+    105     211.36    272.71     484.07   88.75%
+    120     234.02    272.60     506.62   92.88%
+    135     251.19    272.14     523.32   95.95%
+    150     263.22    270.85     534.07   97.92%
+    165     270.35    268.07     538.42   98.71%
+    180     272.72    262.82     535.53   98.18%
+  hot-case optimum 166.87 deg: 538.48 W; at the cold-case optimum 134.32 deg: 522.69 W
+
+=== Radiator width to reject 300 W at 290 K (hinge 1.0 m) ===
+ th deg  cold W m   hot W m
+  90.00    0.4470    0.5484
+ 134.32    0.4409    0.4656
+ 150.00    0.4417    0.4523
+ 166.87    0.4443    0.4463
+ 180.00    0.4480    0.4480
+  free space: 0.4400 m
