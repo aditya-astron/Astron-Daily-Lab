@@ -1,0 +1,54 @@
+L1 C/A: lambda = 19.029 cm, sigma code 0.5 m, sigma phase 2 mm (undifferenced), epochs every 10 s, 10 deg mask
+
+== 1. Geometry survey: 96 windows, one every 15 min over 24 h ==
+satellites in view at window start: min 6, median 8, max 10
+ nsat  windows  single-epoch P_B (L1)      P_B (L1+L2)    epochs to 99.9% (L1)
+    6      1    median 0.1497 min 0.1497   min 0.999994    median   17  max   17
+    7     13    median 0.6245 min 0.5196   min 1.000000    median    5  max   12
+    8     45    median 0.9113 min 0.3984   min 1.000000    median    3  max   17
+    9     27    median 0.9959 min 0.8949   min 1.000000    median    2  max    4
+   10     10    median 0.9996 min 0.8943   min 1.000000    median    1  max    3
+all windows: L1 instantaneous >= 0.999 in 6%; time to fix median 30 s, 95th pct 100 s, max 170 s
+L1+L2 instantaneous: min P_B 0.999994 over all windows
+
+== 2. Weakest window: t0 = 72900 s, 6 satellites, elevations [34. 60. 46. 66. 45. 35.] deg ==
+Monte Carlo, 50000 float vectors per row (binomial 1-sigma at p=0.5: 0.0022)
+  K  ADOP   max|rho| raw->Z   round  boot raw (MC/exact)  boot Z (MC/exact)   ILS MC  ILS upper
+  1  0.488  0.904 -> 0.307   0.0011  0.0011 / 0.0012     0.1503 / 0.1497    0.1517   0.1731
+  2  0.331  0.895 -> 0.431   0.0041  0.0048 / 0.0042     0.4530 / 0.4499    0.4645   0.5447
+  3  0.257  0.888 -> 0.428   0.0089  0.0104 / 0.0098     0.6911 / 0.6937    0.7040   0.8318
+  6  0.156  0.886 -> 0.432   0.0422  0.0527 / 0.0531     0.9490 / 0.9488    0.9490   0.9992
+ 12  0.088  0.949 -> 0.344   0.1989  0.2542 / 0.2541     0.9949 / 0.9951    0.9949   1.0000
+
+Ratio test (accept if second-best / best squared norm >= c):
+  K     c    P_success  P_fail  P_undecided   fail rate among accepted
+  1   1     0.1517    0.8483   0.0000       8.48e-01
+  1   2     0.0370    0.1387   0.8243       7.89e-01
+  1   3     0.0137    0.0439   0.9424       7.63e-01
+  2   1     0.4645    0.5355   0.0000       5.36e-01
+  2   2     0.1646    0.0887   0.7468       3.50e-01
+  2   3     0.0658    0.0287   0.9055       3.04e-01
+  3   1     0.7040    0.2960   0.0000       2.96e-01
+  3   2     0.3362    0.0551   0.6087       1.41e-01
+  3   3     0.1562    0.0204   0.8234       1.16e-01
+  6   1     0.9490    0.0510   0.0000       5.10e-02
+  6   2     0.7668    0.0077   0.2255       9.97e-03
+  6   3     0.5571    0.0026   0.4403       4.57e-03
+ 12   1     0.9949    0.0051   0.0000       5.08e-03
+ 12   2     0.9568    0.0003   0.0429       3.13e-04
+ 12   3     0.8707    0.0001   0.1291       1.61e-04
+
+Fixed-failure-rate threshold (P_fail <= 0.001, calibrated on the same samples):
+  K   c*       P_success  P_fail
+  1      14.79   0.0002    0.0010
+  2      11.07   0.0026    0.0010
+  3      11.59   0.0068    0.0010
+  6       4.36   0.3524    0.0010
+ 12       1.58   0.9783    0.0010
+
+== 3. End-to-end: noisy observations, float LSQ, LAMBDA, fixed baseline (weakest window, K = 6, 400 trials) ==
+float ambiguity NIS mean 4.94 (expected 5), ILS success 0.970 (bootstrap bound 0.949)
+float baseline rms   x/y/z [mm]: [480.5 190.3 276.4]
+fixed baseline rms   x/y/z [mm]: [8.05 2.08 5.89]  (predicted [7.44 1.96 5.99])
+
+(12 s)
