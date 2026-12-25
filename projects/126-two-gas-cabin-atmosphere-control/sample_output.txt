@@ -1,0 +1,38 @@
+1. Alveolar O2 and equivalent altitude in air
+   atmosphere                     ppO2 kPa  PAO2 mmHg  equiv alt m
+   sea-level air                     21.23       99.4            0
+   14.7 psia / 21 %                  21.28       99.8          -21
+   10.2 psia / 26.5 %                18.64       77.3         1239
+   8.2 psia / 34 %                   19.22       78.2         1187
+   8.2 psia / 21 % (no O2 enr.)      11.87       29.2         4642
+
+2. Two-gas control, 4 crew, 60 m^3, 0.1 %/day leak, 30 days
+   ppO2 band 18.92-19.52 kPa, P band 55.85-57.23 kPa
+   O2 cycle: decay 3.338 h + inject 37.09 min = 3.9561 h (closed form)
+   simulated: 181 full cycles, max |period - closed form| = 8.35e-09 s
+   N2 events (day): N2open 10.618, N2close 10.644
+   envelope: P 55.848-57.253 kPa, FiO2 33.40-34.59 %
+   worst corner (ppO2 low at P high): PAO2 76.4 mmHg
+   O2 used 101.25 kg (metabolic 100.80, leak 0.451), N2 used 0.555 kg (leak 0.766)
+   mass-balance residual: O2 2.8e-09 mol, N2 -5.8e-11 mol
+
+3. 30-day makeup gas vs leak rate (sim vs averaged m T + lam x n T)
+    leak %/d  O2 sim kg  O2 avg kg  N2 sim kg  N2 avg kg N2 opens
+        0.05    101.211    101.026      0.546      0.383        1
+        0.10    101.253    101.251      0.555      0.767        1
+        0.20    101.893    101.702      1.697      1.533        3
+        0.50    103.263    103.056      4.062      3.834        7
+        1.00    105.373    105.312      7.448      7.667       12
+   (sim and average differ by the inventory left inside the bands at day 30)
+
+4. Single premixed makeup gas holding total pressure
+   premix fraction for 34 % at the design leak: f = 99.142 % O2
+   x* = f - (1 - f) m / (lam n); m / (lam n) = 76.0
+    actual leak       x*   day 30  day 180  day 500
+          0.50x   -31.1%    33.0%    28.4%    19.6%
+          0.80x    17.7%    33.6%    31.8%    28.6%
+          1.00x    34.0%    34.0%    34.0%    34.0%
+          1.25x    47.0%    34.5%    36.6%    40.1%
+          2.00x    66.6%    35.9%    43.8%    54.6%
+   bang-bang check, 2x leak, day 180: x = 43.99 % (closed form 43.85 %)
+
