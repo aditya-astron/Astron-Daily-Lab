@@ -1,0 +1,41 @@
+1. PWPF static characteristics (Km 4.5, tau 0.15 s, Uon 0.45, Uoff 0.15)
+   dead zone E_d = 0.1000, saturation E_s = 1.0333
+   minimum pulse  = 10.3489 ms (tau h / Km = 10.0000 ms)
+     E     T_on ms   T_off ms   duty    E-duty   f Hz    sim T_on err  sim T_off err
+   0.101    10.360    632.189  0.0161   0.0849   1.556     6.6e-17     1.1e-16
+   0.120    10.568    219.951  0.0458   0.0742   4.338     1.9e-17     5.6e-17
+   0.200    11.544     76.624  0.1309   0.0691  11.342     6.9e-18     1.4e-17
+   0.300    13.052     43.152  0.2322   0.0678  17.792     3.5e-18     1.4e-17
+   0.500    17.667     23.123  0.4331   0.0669  24.516     6.9e-18     6.9e-18
+   0.700    27.348     15.804  0.6338   0.0662  23.174     3.5e-18     0.0e+00
+   0.900    60.820     12.006  0.8351   0.0649  13.731     6.9e-18     6.9e-18
+   1.000   164.792     10.719  0.9389   0.0611   5.698     2.8e-17     2.6e-17
+   1.030   456.678     10.385  0.9778   0.0522   2.141     0.0e+00     5.4e-17
+   duty vs E: worst |duty - E| = 0.0938 at E = 0.100; best line duty = 1.009 E -0.072, residual 0.0228
+   peak pulse frequency 24.963 Hz at E = 0.567
+
+2. Zero-disturbance two-sided limit cycle (I 500 kg m^2, F L 1 N m, kp 20, kd 140, Isp 220 s)
+                   width ms   theta_f mrad   rate urad/s   period s   fuel g/day
+   pwpf    theory  10.33362     4.929215      10.33362  1908.0511     0.4338
+           exact   10.33361     4.929215      10.33360  1908.0525     0.4338
+   schmitt theory 238.09524     3.333333     238.09524    56.4762   337.6647
+           exact  238.09524     3.333333     238.09524    56.4762   337.6647
+   (PWPF minimum open-loop pulse 10.34893 ms; 8 theta_f / dw estimate of the PWPF period 1908.03 s)
+
+3. Steady fuel rate vs constant disturbance torque (g/day)
+   one-sided above Td = 2.708e-06 N m (PWPF), 2.126e-03 N m (Schmitt)
+     Td N m     bound    PWPF   ratio  band mrad   Schmitt   ratio  band mrad
+      1e-06    0.0400   0.2768   6.91     9.929  337.6551 8431.46     6.717 
+      2e-06    0.0801   0.2762   3.45     9.893  337.6043 4215.10     6.704 
+      4e-06    0.1602   0.1603   1.00     8.623  337.4078 2106.32     6.700 
+      1e-05    0.4005   0.4019   1.00     4.416  336.0251 839.08     6.698 
+      1e-04    4.0047   4.0047   1.00     0.267  228.6160  57.09     9.452 
+      1e-03   40.0470  40.0470   1.00     0.027  197.1908   4.92     8.038 
+      3e-03  120.1411 120.1411   1.00     0.009  119.8882   1.00     4.999 
+      1e-02  400.4704 400.4704   1.00     0.003  400.4704   1.00     1.432 
+
+4. 20 deg rest-to-rest slew, 600 s
+            fuel 0-60 s g  60-600 s g  pulses  peak rate deg/s  overshoot deg  settle to 1.0 / 0.5 deg s
+   pwpf           12.058       0.014     311           1.4125         1.0885       31.80 /  38.29
+   schmitt        11.943       1.766      21           1.4794         0.2440       23.19 /  25.89
+
