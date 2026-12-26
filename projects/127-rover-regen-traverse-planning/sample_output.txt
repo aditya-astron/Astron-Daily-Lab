@@ -1,0 +1,43 @@
+Rover: 250 kg, g 1.625, crr 0.15, eta_d 0.80, eta_r 0.45, max slope 20 deg
+Grid: 201 x 201 at 25 m (5.0 km square), 297582 directed edges, 23218 blocked by slope
+Start (300, 1000) h 127.4 m   Goal (3800, 1500) h 31.6 m   straight line 3536 m
+
+Segment check (100 m horizontal): flat 7617.2 J, +10 deg 16571.3 J, -10 deg -481.3 J
+  hand: flat m g crr d / eta_d = 7617.2 J; up m g (crr d + dh)/eta_d = 16571.3 J; down eta_r m g (crr d - dh) = -481.3 J
+  regen starts below -atan(crr) = -8.53 deg
+
+route                         len m   climb    desc max deg      E Wh   noregen
+shortest distance              3792   303.0   398.8    19.8     76.57     83.11
+min energy, no regen           4421   174.6   270.3    14.1     81.56     82.78
+min energy, regen-aware        3794   305.7   401.5    19.8     76.55     83.09
+  regen-aware vs shortest: 0.0 % less energy; vs no-regen plan driven with regen: 6.1 % less
+  identity E = sum(reduced) + eta_r m g (h_t - h_s): offset -4.86 Wh
+
+Search                 energy Wh    work                 ms
+Bellman-Ford (signed)     76.5494      303234 relaxations      2.6
+Dijkstra (reduced)        76.5494       23360 pops             4.7
+A* (reduced)              76.5494       14917 pops             3.0
+  |BF - Dijkstra| = 0.00e+00 J, |Dijkstra - A*| = 0.00e+00 J
+
+Pack sizing                    net Wh   peak need Wh   min full pack Wh
+shortest distance                 76.57          81.00         81.23
+min energy, no regen              81.56          81.56         81.78
+min energy, regen-aware           76.55          80.99         81.21
+label-correcting, any route:   min start charge 80.91 Wh (large pack), min full pack 81.21 Wh
+  its route: 3794 m, net 76.57 Wh
+  B  90 Wh full: arrive 13.23 Wh, 0.22 Wh of regen clipped vs an unbounded pack
+  B 100 Wh full: arrive 23.23 Wh, 0.22 Wh of regen clipped vs an unbounded pack
+  B 150 Wh full: arrive 73.23 Wh, 0.22 Wh of regen clipped vs an unbounded pack
+
+eta_r sweep    len m   climb m   E Wh   crosses massif at y m (h m)
+  0.0          4421    174.6    82.78     2325 (160)
+  0.1          3794    306.0    81.63     1275 (329)
+  0.2          3794    306.0    80.18     1275 (329)
+  0.3          3794    305.7    78.73     1275 (329)
+  0.4          3794    306.1    77.28     1275 (329)
+  0.5          3794    305.6    75.82     1275 (329)
+  0.6          3794    305.7    74.37     1275 (329)
+  0.7          3793    305.7    72.92     1275 (329)
+  0.8          3794    306.8    71.46     1275 (329)
+  crest route wins for eta_r > 0.0261
+
