@@ -1,0 +1,43 @@
+Flight: boost 12 s at 100 m/s^2, burnout 1082.3 m/s, apogee 66.2 km at T+122.4 s (flat gravity)
+Vertical-channel time constant sqrt(Re/2g0) = 570 s; over a 63 s outage an initial altitude error grows by cosh = 1.00612
+
+Nominal: 120 s pad, GPS lost T+2 s, reacquired T+65 s (1 Hz, 8 m / 0.15 m/s)
+  filter    sigma_h just before reacquisition    70.73 m   sigma_v  0.802 m/s
+  smoother  peak sigma_h inside the outage        1.01 m   at T+4.6 s, peak sigma_v  0.035 m/s
+  sigma_bias  prior    5.10  at liftoff (filter)    2.59  after reacq (filter)    0.20  end    0.06  liftoff (smoother)    0.06 mg
+  sigma_scale prior 3000.00  at liftoff (filter) 2585.67  after reacq (filter)  162.77  end   45.73  liftoff (smoother)   45.73 ppm
+  bias/scale correlation at liftoff (filter) -0.9997: the pad sees only b + g0 s
+  Monte Carlo (500 runs): filter h RMS at reacq 68.71 m (sigma 70.73), smoother h RMS at T+4.6 s 1.01 m (sigma 1.01)
+
+Sensitivity, one error source removed at a time (outage T+2 to T+65 s):
+  case                               filter h end  smoother peak
+  nominal                                 70.73 m         1.01 m
+  no velocity random walk                 70.44 m         0.93 m
+  no bias (prior or walk)                  6.17 m         0.90 m
+  no scale-factor error                    3.84 m         0.84 m
+  scale factor calibrated to 100 ppm       6.27 m         0.98 m
+  hand estimate from sigma_s = 1420 ppm at the last fix (2586 at liftoff), acceleration error s (f - g0):
+    dv = 0.671 m/s (filter 0.802), dh = 62.9 m (filter 70.7)
+
+Lock-loss time (reacquired T+65 s):
+    lost [s]  sigma_s [ppm] filter h end  smoother peak
+           0           2586     129.70 m         1.03 m
+           1           2586     129.70 m         1.02 m
+           2           1420      70.73 m         1.01 m
+           4            463      22.43 m         0.99 m
+           8            158       7.25 m         0.95 m
+
+Pad dwell (outage T+2 to T+65 s):
+   pad [s] filter h end  smoother peak sigma_b lift [mg]
+         5      73.16 m         1.54 m            3.078
+        30      71.14 m         1.19 m            2.593
+       120      70.73 m         1.01 m            2.586
+       600      70.67 m         1.00 m            2.586
+
+Outage length (lock lost T+2 s, 120 s pad):
+   reacq [s] filter h end  smoother peak    ratio VRW bridge sqrt(qT^3/192)
+          20      20.77 m         0.82 m     25.3               0.03 m
+          40      46.42 m         0.93 m     49.8               0.08 m
+          65      70.73 m         1.01 m     70.3               0.18 m
+         100      90.40 m         1.14 m     79.1               0.35 m
+         140      92.54 m         1.91 m     48.4               0.58 m
