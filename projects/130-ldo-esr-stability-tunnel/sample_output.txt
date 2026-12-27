@@ -1,0 +1,48 @@
+LDO: 3.3 V -> 1.8 V, 300 mA, PMOS pass, EA A0 = 200 with poles at 15.9 kHz / 3.98 MHz, gate buffer pole 1.59 MHz
+
+analytic loop gain vs MNA netlist: max rel error 2.6e-11
+     10 mA: PM = 0 edges 0.026086 / 13.84091 ohm, closed-loop pole edges 0.026086 / 13.84091 ohm
+    300 mA: PM = 0 edges 0.052004 / 3.99987 ohm, closed-loop pole edges 0.052004 / 3.99987 ohm
+  300 mA, 0.3 ohm, 10 uF: crossover 631.7 kHz, PM 56.2 deg, GM 17.9 dB
+
+ESR tunnel, Cout = 2.2 uF  (ESR in ohm)
+  I_load   Rp(ohm)  f_load(Hz)  stable: min     max    approx max   PM>=45: min    max
+     0.10mA  14829.86        4.9      none  122.232   119.551      0.7757   25.764
+     0.38mA   4239.59       17.1      none   65.798    63.892      0.6642   13.730
+     1.44mA   1142.13       63.3      none   34.620    33.131      0.5482    7.078
+     5.48mA    302.58      239.1    0.0136   18.315    17.022      0.4491    3.591
+    20.80mA     79.80      906.5    0.0368    9.951     8.711      0.3759    1.786
+    79.00mA     21.02     3441.2    0.0480    5.771     4.439      0.3409    0.835
+   300.00mA      5.54    13067.2    0.0520    4.000     2.246          (none)
+
+ESR tunnel, Cout = 10.0 uF  (ESR in ohm)
+  I_load   Rp(ohm)  f_load(Hz)  stable: min     max    approx max   PM>=45: min    max
+     0.10mA  14829.86        1.1      none  122.281   119.601      0.1590   25.873
+     0.38mA   4239.59        3.8      none   65.847    63.942      0.1879   13.841
+     1.44mA   1142.13       13.9      none   34.670    33.181      0.1783    7.191
+     5.48mA    302.58       52.6      none   18.364    17.072      0.1538    3.708
+    20.80mA     79.80      199.4      none   10.001     8.761      0.1272    1.912
+    79.00mA     21.02      757.1    0.0004    5.820     4.490      0.1037    0.989
+   300.00mA      5.54     2874.8    0.0061    4.050     2.297      0.0853    0.516
+
+ESR window holding the margin at every load from 0.1 mA to 300 mA
+  Cout     PM>=0 (ohm)            PM>=30 (ohm)         PM>=45 (ohm)
+   1.0uF    0.126 -  3.920          (none at heavy load)    (none at heavy load) 
+   2.2uF    0.052 -  4.000           0.396 -  0.846          (none at heavy load) 
+   4.7uF    0.021 -  4.034           0.185 -  0.911           0.400 -  0.467       
+  10.0uF    0.006 -  4.050           0.087 -  0.938           0.188 -  0.516       
+  22.0uF        0 -  4.058           0.039 -  0.950           0.086 -  0.535       
+  10 uF, PM >= 45: low edge set at 0.45 mA, high edge at 300 mA
+
+Nonlinear load step 1 mA -> 300 mA in 1 us, Cout = 10 uF
+  ESR(ohm)  PM@300mA(deg)  undershoot(mV)  dI*ESR(mV)  settled p-p(uV)
+    0.005         -0.8           40.4         1.5        83639.08
+    0.030         16.0           32.3         9.0            0.04
+    0.100         49.9           34.9        29.9            0.00
+    0.300         56.2           49.2        89.7            0.00
+    0.500         45.7           59.1       149.5            0.00
+    1.000         28.4           81.0       299.0            0.00
+    3.000          4.8          142.8       897.0            0.13
+    8.000         -8.4          310.7      2392.0       598662.51
+  ESR 0.005 ohm: limit cycle at 175.6 kHz, 83.6 mV p-p; linear RHP pole 8.02e+03 +/- j2pi*194.6 kHz
+  ESR 8.0 ohm: limit cycle at 2516.3 kHz, 598.7 mV p-p; linear RHP pole 1.07e+06 +/- j2pi*2900.4 kHz
