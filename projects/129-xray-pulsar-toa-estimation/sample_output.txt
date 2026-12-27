@@ -1,0 +1,41 @@
+== Profiles and Cramer-Rao bound (known frequency)
+          f Hz  rate c/s       J 1/s  c/(f sqrt J) m s^.5  sig 100 s  sig 1000 s  T for 1 km
+Crab      29.6    3000.0   1.928e+06               7293.6    0.729km     0.231km      53.2 s
+MSP      641.9       1.2       240.6              30110.5    3.011km     0.952km     906.6 s
+
+== Crab-like: ML phase RMSE vs CRLB, 2000 trials each
+   T s  counts   RMSE cyc   CRLB cyc   ratio  +-2se  predicted
+  0.02      60  3.127e-02  5.092e-03   6.140  0.137  2.898e-02
+  0.03      90  1.352e-02  4.158e-03   3.253  0.073  1.060e-02
+  0.05     150  3.341e-03  3.221e-03   1.037  0.023  3.439e-03
+  0.20     600  1.629e-03  1.610e-03   1.011  0.023  1.610e-03
+  1.00    3000  7.239e-04  7.201e-04   1.005  0.022  7.201e-04
+
+== MSP-like: low-count threshold
+secondary maxima of the expected log-likelihood at offsets -0.4789, +0.4849 cycles
+   T s  counts   MC RMSE    saddle     Gauss      CRLB  MC lock pred lock
+    60      72  1.73e-01  1.67e-01  1.72e-01  8.32e-03   0.1675    0.1200
+   120     144  8.70e-02  8.04e-02  8.54e-02  5.89e-03   0.0355    0.0277
+   160     192  4.87e-02  5.07e-02  5.50e-02  5.10e-03   0.0105    0.0110
+   200     240  3.64e-02  3.25e-02  3.58e-02  4.56e-03   0.0057    0.0044
+   240     288  2.19e-02  2.10e-02  2.36e-02  4.16e-03   0.0020    0.0018
+   320     384  8.71e-03  9.33e-03  1.07e-02  3.60e-03   0.0003    0.0003
+   400     480  8.44e-03  4.86e-03  5.49e-03  3.22e-03   0.0003    0.0001
+   800     960  2.29e-03  2.28e-03  2.28e-03  2.28e-03   0.0000    0.0000
+P_lock = 1e-3 needs T = 268 s (321 counts, 54 pulsed); CRLB there 1.8 km
+
+== Epoch folding: binned Fisher information / unbinned, averaged over bin phase
+ bins    Crab     MSP
+    8  0.1455  0.1231
+   16  0.3958  0.3801
+   32  0.7386  0.7407
+   64  0.9216  0.9238
+  128  0.9794  0.9801
+  256  0.9948  0.9950
+Crab, 16 bins, T = 1 s: binned-ML RMSE 1.2566e-03 vs predicted 1.2350e-03 (unbinned CRLB 7.2013e-04)
+
+== Unknown frequency (velocity error), Crab-like, T = 1 s, 2000 trials
+start   epoch: var(delta) / (1/TJ) = 4.020 (theory 4), var(nu) / (12/T^3 J) = 1.008 (theory 1)
+centred epoch: var(delta) / (1/TJ) = 1.003 (theory 1), var(nu) / (12/T^3 J) = 1.027 (theory 1)
+Crab: T = 1000 s, velocity sigma 0.799 m/s; a 1 m/s error drifts phase by 4.34 CRLB sigmas over the dwell
+MSP: T = 1000 s, velocity sigma 3.3 m/s; a 1 m/s error drifts phase by 1.05 CRLB sigmas over the dwell
