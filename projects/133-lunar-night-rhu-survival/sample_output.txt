@@ -1,0 +1,46 @@
+Night length 354.4 h, WEB C1 = 18.0 kJ/K, radiator C2 = 2.7 kJ/K
+
+1. Night loss at T1 = 263 K (radiator 0.28 m^2, switch open)
+   MLI   9.96 W   legs/harness   8.15 W   open switch  2.73 W (radiator at 126.3 K)
+   total  20.84 W, minus 5 W keep-alive -> 15.84 W deficit, 16 RHUs to close it
+   switch stuck closed:  73.39 W loss (3.5x); with 16 RHUs the heater needs 18565 Wh
+
+2. Survival mass vs RHU count (radiator sized to reject 60 W + RHUs at 313 K noon)
+    n   A_r m^2   T1 sunset  switch opens  heater on   QS coast   E_heat Wh   mass kg
+    0   0.2136    313.00 K     2.260 h       6.92 h    4.31/  4.66    5459.8    46.780
+    1   0.2177    313.00 K     2.257 h       7.21 h    4.57/  4.95    5111.3    43.941
+    2   0.2218    313.00 K     2.254 h       7.54 h    4.87/  5.28    4762.9    41.102
+    3   0.2260    313.00 K     2.251 h       7.91 h    5.21/  5.66    4414.4    38.263
+    4   0.2302    313.00 K     2.249 h       8.34 h    5.59/  6.09    4066.0    35.424
+    5   0.2343    313.00 K     2.246 h       8.84 h    6.04/  6.59    3717.7    32.587
+    6   0.2386    313.00 K     2.243 h       9.43 h    6.57/  7.19    3369.4    29.750
+    7   0.2428    313.00 K     2.240 h      10.13 h    7.20/  7.89    3021.3    26.914
+    8   0.2471    313.00 K     2.237 h      10.98 h    7.97/  8.75    2673.4    24.080
+    9   0.2514    313.00 K     2.234 h      12.04 h    8.92/  9.80    2325.7    21.249
+   10   0.2557    313.00 K     2.232 h      13.38 h   10.14/ 11.15    1978.4    18.421
+   11   0.2600    313.00 K     2.229 h      15.15 h   11.75/ 12.93    1631.6    15.597
+   12   0.2644    313.00 K     2.226 h      17.60 h   14.00/ 15.37    1285.8    12.781
+   13   0.2688    313.00 K     2.223 h      21.22 h   17.36/ 19.00     941.4     9.978
+   14   0.2732    313.00 K     2.220 h      27.26 h   23.04/ 25.04     599.7     7.197
+   15   0.2777    313.00 K     2.217 h      40.30 h   35.58/ 38.08     264.0     4.466
+   16   0.2822    313.00 K     2.214 h      never          -             0.0     2.333
+   17   0.2867    313.00 K     2.211 h      never          -             0.0     2.400
+   QS coast = quasi-steady radiator estimate / simulated, from switch opening to 263 K
+   battery only (n=0): 5460 Wh, 46.78 kg; best n=16: 2.333 kg (20x lighter)
+   each RHU saves 348.1 Wh (2.90 kg battery) for 40 g + 42.1 cm^2 of radiator (25 g)
+   n=0 hold power x full night: 5573 Wh; the sunset coast credits 113 Wh
+
+3. Bang-bang 30 W heater vs ideal hold, n=8, from heater-on to sunrise (ideal 2673.4 Wh)
+   band 4.00 K:   2840.4 Wh  (+6.25 %)
+   band 1.00 K:   2712.6 Wh  (+1.47 %)
+   band 0.25 K:   2683.9 Wh  (+0.40 %)
+
+4. RHUs for a heater-free night and the matching radiator
+   eps_mli  G_leg W/K  G_off W/K   loss W   n_RHU   A_r m^2   mass kg
+    0.010     0.05      0.02     14.82     10    0.2508    1.905
+    0.025     0.05      0.02     20.85     16    0.2822    2.333
+    0.050     0.05      0.02     30.88     26    0.3374    3.065
+    0.025     0.02      0.02     15.92     11    0.2591    1.995
+    0.025     0.10      0.02     29.06     25    0.3253    2.952
+    0.025     0.05      0.10     28.12     24    0.3189    2.874
+    0.025     0.05      0.30     40.34     36    0.3775    3.705
