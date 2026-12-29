@@ -1,0 +1,69 @@
+
+1. Lagrange Farrow checks
+-------------------------
+N =  2: Farrow vs product-form taps, max |dh| = 0.0e+00
+N =  4: Farrow vs product-form taps, max |dh| = 1.1e-16
+N =  8: Farrow vs product-form taps, max |dh| = 3.3e-16
+N = 2: J / asymptotic at wp = 0.02 pi = 0.99988
+N = 4: J / asymptotic at wp = 0.02 pi = 0.99946
+N = 6: J / asymptotic at wp = 0.02 pi = 0.99893
+linear interpolation hand estimate wp^4/600 at wp = 0.1 pi: 47.90 dB, numeric 47.91 dB
+
+2. Interpolation SNR at wp = 0.5 pi (2x oversampled band)
+---------------------------------------------------------
+ design        mults   avg mu [dB]   worst mu [dB] at mu
+ Lagrange N=4      19       30.79         27.91   0.500
+ Lagrange N=8      71       47.76         44.82   0.500
+ Lagrange N=12    155       62.86         59.90   0.500
+ Lagrange N=16    271       77.14         74.17   0.500
+ LS N=4  M=2      14       39.81         37.85   0.500
+ LS N=6  M=3      27       57.24         54.43   0.500
+ LS N=8  M=3      35       67.10         58.58   1.000
+ LS N=8  M=4      44       73.98         71.11   0.500
+ LS N=8  M=7      71       74.07         71.11   0.500
+ LS N=10 M=5      65       90.27         87.31   0.500
+ LS N=12 M=6      90      106.34        103.37   0.500
+ LS(8,7) vs Lagrange(8): 26.31 dB better with the same structure
+
+3. Cheapest design for 60 dB interpolation SNR
+----------------------------------------------
+ wp/pi  criterion   Lagrange (N, mults, dB)    LS (N, M, mults, dB)
+ 0.2500    avg      N=6      41  73.60         N=4  M=2    14  62.31
+ 0.2500  worst      N=6      41  70.68         N=4  M=3    19  63.00
+ 0.3375    avg      N=8      71  72.64         N=6  M=3    27  77.35
+ 0.3375  worst      N=8      71  69.70         N=6  M=3    27  72.12
+ 0.5000    avg      N=12    155  62.86         N=8  M=3    35  67.10
+ 0.5000  worst      N=14    209  67.10         N=8  M=4    44  71.11
+ 0.6750    avg      N=26    701  60.12         N=10 M=4    54  60.47
+ 0.6750  worst      N=28    811  60.05         N=12 M=4    64  67.55
+
+4. Arbitrary-ratio resampling, measured vs predicted
+----------------------------------------------------
+ band wp = 0.3375 pi, 2765 tones, ratio 1.065825, 23058 outputs
+ design        predicted [dB]  measured [dB]  continuous J [dB]
+ linear                26.92          26.86          26.92
+ Lagrange 4            43.64          43.61          43.65
+ Lagrange 8            72.64          72.63          72.64
+ LS 6, 3               77.35          77.32          77.35
+ LS 8, 4              101.93         101.93         101.93
+
+5. SNR vs mu: tap-limited designs peak mid-sample, order-limited at the samples
+-------------------------------------------------------------------------------
+ design            mu=0.00   mu=0.01   mu=0.05   mu=0.25   mu=0.50    [dB]
+ LS N=6  M=3           72.12     73.95     84.81     77.72     75.04
+ LS N=8  M=3           72.11     73.95     85.72     82.82     80.56
+ LS N=12 M=3           72.11     73.95     85.72     82.86     80.61
+ M=3 bound (N->inf)     72.11     73.95     85.72     82.86     80.61
+ LS N=6  M=4           97.57     99.33     92.04     79.30     76.45
+ LS N=8  M=4           97.57    100.41    115.46    102.99    100.23
+ LS N=12 M=4           97.57    100.41    125.12    118.42    134.47
+ M=4 bound (N->inf)     97.57    100.41    125.12    118.42    134.71
+
+6. Doppler-only correction: mu dwells, so the block SNR follows SNR(mu)
+-----------------------------------------------------------------------
+ eps = 23.35 ppm, mu advances 0.0120 per 512-sample block, 96 blocks starting at mu = 0
+ design      mults  uniform avg   min block meas   min block pred   max |meas-pred|
+ LS N=6 M=3     27      77.35          72.76            72.68           1.97
+ LS N=6 M=4     34      79.37          76.02            76.45           1.41
+ LS N=8 M=3     35      81.61          72.75            72.68           1.59
+ LS N=8 M=4     44     101.93          98.66            98.42           1.76
