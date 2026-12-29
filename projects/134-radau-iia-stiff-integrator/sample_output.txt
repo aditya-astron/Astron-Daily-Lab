@@ -1,0 +1,40 @@
+== Tableau and stability ==
+C(3) residual 2.8e-17, B(5) residual 5.6e-17
+R(z) vs (2,3) Pade, max diff 4.8e-15
+  (e^z - R(z)) / z^6 at z=0.2: -1.7587e-04  (x7200 = -1.2663)
+  (e^z - R(z)) / z^6 at z=0.1: -1.5622e-04  (x7200 = -1.1248)
+  (e^z - R(z)) / z^6 at z=0.05: -1.4728e-04  (x7200 = -1.0604)
+max |R(iy)| over 1e-3..1e5: 1.000000000000
+|R(-1e8)| = 3.00e-08 (L-stable)
+poles of R: [2.681083-3.05043j 2.681083+3.05043j 3.637834+0.j     ]  real eig of A^-1: 3.637834
+
+== Fixed-step order, Prothero-Robinson y' = lam (y - sin t) + cos t ==
+lam=  -1e+00  err 3.39e-08 1.07e-09 3.34e-11 1.05e-12 3.28e-14  order 4.99 5.00 5.00 5.00
+lam=  -1e+03  err 7.65e-08 9.56e-09 1.13e-09 1.22e-10 1.10e-11  order 3.00 3.08 3.21 3.47
+lam=  -1e+06  err 7.90e-11 1.02e-11 1.30e-12 1.63e-13 2.05e-14  order 2.95 2.98 2.99 2.99
+err * |lam| / h^3 at N=20 for lam = -1e5, -1e6, -1e7: 0.0104 0.0104 0.0104
+
+== Robertson kinetics to t = 1e11 vs IVPtestset reference ==
+ rtol    rel err y1  rel err y2  rel err y3  |sum-1|   steps rej  nfev   nlu | scipy steps nfev  nlu  err y1
+1e-04  2.14e-04   2.14e-04   4.44e-12   2.2e-16    164   1   1661   164 |   163   1329   274 3.93e-05
+1e-06  4.14e-08   4.14e-08   8.44e-15   8.9e-16    473   2   5003   359 |   472   3705   478 1.87e-07
+1e-08  5.25e-10   5.25e-10   9.77e-15   4.4e-16   1555   2  19300   578 |  1445  11131   916 6.69e-10
+1e-10  1.10e-12   1.09e-12   1.62e-14   6.0e-15   4993   2  68125  1252 |  4517  34258  1924 4.14e-12
+to t = 40 only: RK45 34542 steps / 242096 f-evals (0.9 s) vs Radau IIA 103 steps / 1108
+
+== Five-node spacecraft thermal network, one day from 273.15 K ==
+Jacobian eigenvalues at start (1/s): -11.25 -10 -0.001691 -0.0005666 -0.0001229
+stiffness ratio 9.16e+04, fast time constants 0.089 / 0.100 s, slowest 2.26 h
+DOPRI5 real-axis stability limit h|lam| = 3.3066
+ rtol   Radau IIA: max err K  steps  rej  nfev   time |  RK45: max err K   steps  mean h|lam_max|  time
+1e-04  2.86e-02     356  101   3313  0.06s |  6.32e-02   342364   2.839        13.8s
+1e-06  6.37e-05     864  191   8896  0.15s |  6.81e-04   342515   2.838        13.8s
+1e-08  3.38e-07    2127  242  24284  0.37s |  6.03e-06   342537   2.838        13.7s
+reduced 3-node model (bead, heater as arithmetic nodes), RK45 rtol 1e-8: 1035 steps, max err radiator/ebox/battery 0.15 / 0.23 / 0.94 mK
+bead minus box, worst over the day: 0.706 mK
+  final orbit radiator   234.43 ..  254.54 K
+  final orbit ebox       263.26 ..  273.00 K
+  final orbit bead       263.26 ..  273.00 K
+  final orbit heater     279.45 ..  279.70 K
+  final orbit battery    277.37 ..  278.10 K
+  heater power over final orbit 8.07 .. 13.87 W, mean 11.07 W
