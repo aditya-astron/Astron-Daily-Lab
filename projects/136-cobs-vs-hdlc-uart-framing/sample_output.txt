@@ -1,0 +1,41 @@
+1. Overhead per payload byte on long iid streams (2^25 bytes, no delimiter)
+   P(0x00)    COBS sim    COBS theory   ratio     HDLC sim    HDLC theory  ratio
+   0.00000    3.9370e-03  3.9370e-03    1.0000    7.8439e-03  7.8431e-03   1.0001
+   0.00391    2.2836e-03  2.2946e-03    0.9952    7.8027e-03  7.8125e-03   0.9987
+   0.00200    3.0106e-03  3.0175e-03    0.9977    7.8384e-03  7.8275e-03   1.0014
+   0.01000    8.4108e-04  8.4439e-04    0.9961    7.7645e-03  7.7647e-03   1.0000
+   0.02000    1.1981e-04  1.1886e-04    1.0080    7.6770e-03  7.6863e-03   0.9988
+   uniform random bytes are the P = 1/256 row: COBS 0.229 %, HDLC 0.781 %
+
+2. Wire length of a 128 B payload + CRC-16 (130 B) frame, uniform random data
+   COBS: always 132 B (code + data + delimiter), any content, since 130 < 254
+   HDLC: 131 + Binomial(130, 2/256) B: mean 132.016, P(longer than COBS) 0.2700,
+         1e-5 quantile 138 B, worst case 261 B (all 0x7E/0x7D)
+   at 115200 8N1 a fixed slot must budget 11.46 ms (COBS) vs 22.66 ms (HDLC worst)
+   guaranteed rate 87.3 vs 44.1 frames/s
+
+3. Overhead on a 1024 B payload (encoded + 1 delimiter - 1024)
+   payload                   COBS   HDLC
+   uniform random               4     10
+   12-bit ADC, BE int16         2      4
+   sparse housekeeping          2      2
+   all 0x7E                     6   1025
+   ramp 1..255 (no zeros)       6      9
+   all 0x00                     2      1
+   COBS bound for 1024 B: +5 code bytes; HDLC bound: +1024
+
+4. Frame survival on a binary symmetric channel (128 B payload, 300000 frames)
+   BER     framing  delivered  expected    z      lost %   CRC fails  undetected (fails/2^16)
+   1e-05   HDLC        296867    296824.9  +0.75    1.044        3120  0 (0.05)
+   1e-05   COBS        296982    296824.9  +2.80    1.006        2909  0 (0.04)
+   1e-04   HDLC        269708    269718.4  -0.06   10.097       30150  0 (0.46)
+   1e-04   COBS        269709    269718.1  -0.05   10.097       29174  0 (0.45)
+   1e-03   HDLC        103716    103471.2  +0.94   65.428      195083  0 (2.98)
+   1e-03   COBS        102952    103466.7  -1.98   65.683      185764  0 (2.83)
+   3e-03   HDLC         12270     12271.8  -0.02   95.910      284102  3 (4.34)
+   3e-03   COBS         12259     12267.9  -0.08   95.914      254543  2 (3.88)
+   CRC-16/CCITT has Hamming distance 4 at this length, so only >= 4-bit errors and
+   framing slips (splits, merges, escape shifts) can pass; fails/2^16 is the rate for
+   random garbage, an overestimate when most failures are 1-3 bit errors
+
+all results within tolerance of theory
