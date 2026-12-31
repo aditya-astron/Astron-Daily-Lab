@@ -1,0 +1,69 @@
+
+1. Feed-line heater: exact relay cycle and cross-checks
+-------------------------------------------------------
+plant 2.4 K/W, T1 900 s, T2 150 s, L 60 s, relay +/-5.0 W
+true ultimate point: wu = 1.086830e-02 rad/s (Tu = 578.12 s), Ku = 7.8353 W/K
+eps = 0.00 K: period 598.2882 s, amplitude 0.86786 K
+   event-driven sim from rest: dh = 3.8e-16 (rel), da = 1.0e-07 (rel)
+   Tsypkin series frequency:   dw = 3.3e-16 (rel)
+   DF reading: Ku = 7.3355 (-6.38 %), wu = 1.050194e-02 (-3.37 %)
+eps = 0.10 K: period 653.7380 s, amplitude 1.01300 K
+   event-driven sim from rest: dh = 3.1e-15 (rel), da = 6.9e-09 (rel)
+   Tsypkin series frequency:   dw = 9.0e-16 (rel)
+   DF point at phase -180 + 5.67 deg: |G| 0.15912 vs true 0.15709 (+1.29 %), true phase -171.70 deg
+   reading it as the ultimate point: Ku 6.2845 (-19.79 %), wu (-11.57 %)
+
+2. Describing-function error vs normalised dead time (eps = 0)
+--------------------------------------------------------------
+FOPDT limits by hand: L/T -> 0 gives Ku_df/Ku = 8/pi^2 = 0.8106; L/T -> inf gives 4/pi = 1.2732
+   L/T1 |  FOPDT Ku      wu | T2=T1/5 Ku      wu |  T2=T1 Ku      wu   (DF error, %)
+   0.01 |    -18.87   +0.09 |     -10.23   -6.59 |    -12.00   -7.60
+   0.03 |    -18.71   +0.27 |      -7.97   -5.06 |    -10.15   -6.50
+   0.10 |    -18.17   +0.84 |      -6.08   -2.77 |     -7.55   -4.65
+   0.20 |    -17.39   +1.50 |      -6.07   -1.17 |     -6.18   -3.25
+   0.30 |    -16.60   +2.03 |      -6.47   -0.14 |     -5.64   -2.32
+   0.50 |    -15.00   +2.82 |      -6.98   +1.19 |     -5.41   -1.06
+   1.00 |    -10.95   +3.94 |      -6.20   +2.87 |     -5.65   +0.70
+   2.00 |     -3.11   +4.65 |      -1.11   +3.94 |     -4.26   +2.26
+   5.00 |    +13.23   +4.03 |     +13.46   +3.64 |     +7.41   +3.07
+  20.00 |    +25.92   +1.45 |     +25.89   +1.35 |    +24.78   +1.42
+FOPDT Ku reading is exact at L/T = 2.4342 and crosses from low to high there
+
+3. Hysteresis sweep: which Nyquist point does the relay find?
+-------------------------------------------------------------
+ eps K  eps/a |    w rad/s |   DF |G| true |G|  err % |    DF ph  true ph
+  0.00  0.000 | 1.0502e-02 |  0.13632  0.13533  +0.73 |  -180.00  -177.66
+  0.05  0.053 | 1.0017e-02 |  0.14809  0.14658  +1.03 |  -176.96  -174.46
+  0.10  0.099 | 9.6112e-03 |  0.15912  0.15709  +1.29 |  -174.33  -171.70
+  0.20  0.175 | 8.9536e-03 |  0.17966  0.17651  +1.78 |  -169.93  -167.04
+  0.40  0.290 | 8.0001e-03 |  0.21690  0.21136  +2.62 |  -163.16  -159.79
+  0.80  0.443 | 6.7712e-03 |  0.28352  0.27265  +3.99 |  -153.69  -149.40
+
+4. Tuning the heater loop from the relay test (evaluated on the true plant)
+---------------------------------------------------------------------------
+set-point 1 K at t = 0, 1 W load step at 15 Tu, derivative filter N = 10
+                rule        from |      Kp    Ti s   Td s | PM deg  GM dB    Ms |  OS % IAE load
+              ZN PID  true point |   4.701   289.1   72.3 |  27.88   9.11  2.25 |  66.0     82.6
+              ZN PID   DF, eps=0 |   4.401   299.1   74.8 |  30.14   9.58  2.10 |  61.9     87.9
+    Tyreus-Luyben PI  true point |   2.449  1271.9    0.0 |  38.39   9.12  2.12 |  30.0    518.5
+    Tyreus-Luyben PI   DF, eps=0 |   2.292  1316.2    0.0 |  41.09   9.73  2.01 |  26.3    572.8
+PM 45, ideal-PID rule  true point |   5.540   444.3  111.1 |  38.18   5.46  2.46 |  26.0     80.5
+PM 45, ideal-PID rule   DF, eps=0 |   5.187   459.8  114.9 |  40.83   5.80  2.33 |  22.8     89.1
+   PM 45, N=10 exact  true point |   4.650   514.2  128.6 |  45.00   5.96  2.26 |  19.8    111.2
+   PM 45, N=10 exact   DF, eps=0 |   4.353   532.2  133.0 |  47.67   6.28  2.16 |  19.5    123.1
+check, N=10 PM 45 rule from the true point: PM = 45.000000 deg
+
+5. PM 45 design (N = 10) from the eps = 0 relay reading across plants
+---------------------------------------------------------------------
+achieved worst-crossing PM deg / Ms on the true plant; the same design from
+the true ultimate point gives PM 45.00 by construction (its Ms in brackets)
+  L/T1 |            T2 = T1/5 |              T2 = T1
+  0.01 |  46.86 / 1.46 (1.49) |  46.53 / 1.35 (1.38)
+  0.03 |  47.14 / 1.71 (1.76) |  46.84 / 1.46 (1.49)
+  0.10 |  48.03 / 2.34 (2.47) |  47.13 / 1.75 (1.80)
+  0.20 |  50.74 / 3.07 (3.44) |  47.44 / 2.06 (2.14)
+  0.30 |  54.70 / 3.71 (4.51) |  47.98 / 2.34 (2.46)
+  0.50 |  65.32 / 4.86 (7.20) |  49.77 / 2.86 (3.13)
+FOPDT left out: at L/T = 0.1 the true-point design already has GM 0.62 dB and
+Ms 14.6: a filtered derivative on a first-order lag keeps the loop gain near
+Kp N K / (T w) well past crossover, where the delay wraps the phase
