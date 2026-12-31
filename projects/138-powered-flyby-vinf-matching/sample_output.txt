@@ -1,0 +1,29 @@
+Case 1: Venus powered flyby (closed form + integration)
+  v_inf in  = 5.6754 km/s, v_inf out = 6.2000 km/s, turn = 42.0000 deg
+  unpowered max turn at 300 km: 75.697 deg
+  periapsis radius   = 16554.106 km (altitude 10502.306 km)
+  e_in / e_out       = 2.641353 / 2.958821
+  v_p in / out       = 8.453289 / 8.814085 km/s
+  periapsis burn     = 360.796 m/s (same speed change in deep space: 524.615 m/s)
+  B-plane |B| = 24656.765 km, B.T = -8530.615 km, B.R = 23134.058 km
+  time periapsis->SOI: in 28.72 h, out 26.47 h
+  integrated in-asymptote error at SOI   = 9.40e-09 m/s
+  integrated out-asymptote error at SOI  = 1.07e-08 m/s
+  raw velocity vs v_inf at SOI (patched-conic gap): 84.50 m/s
+
+Case 2: Mars, 60 deg turn with periapsis floor at 200 km
+  unpowered max turn at 200 km, v_inf 5 km/s: 37.648 deg
+  periapsis needed for 60 deg: 1713.1 km (altitude -1683.1 km, below the surface)
+
+  |v_out|  A:far-field  B:best 1-burn  (where)                C:peri+far (dv1)   peri burn alone -> rp
+   3.50     2.2090       1.3562   (r=     3609 km nu=   5.6)    1.6881 (-1.020)   1.3068 -> 3549 km
+   4.00     2.0013       1.5004   (r=     3622 km nu=   7.8)    1.7833 (-0.710)   1.4257 -> 3505 km
+   4.50     1.9055       1.7436   (r=     3635 km nu=   9.6)    1.8679 (-0.328)   1.6621 -> 3456 km
+   5.00     1.9382       1.9411   (r=   577000 km nu= 108.3)    1.9382 (+0.000)   1.9753 -> 3407 km
+   5.20     1.9867       1.9895   (r=   577000 km nu= 108.3)    1.9867 (+0.000)   2.1150 -> 3387 km
+   6.00     2.3469       2.3487   (r=   577000 km nu= 108.3)    2.3469 (+0.000)   2.7246 -> 3312 km
+   7.00     3.0429       3.0426   (r=   179658 km nu= 107.2)    3.0429 (+0.000)   3.5539 -> 3228 km
+
+  integration check, |v_out| = 4.0 km/s, best single burn 1500.4 m/s at r = 3621.6 km:
+    incoming asymptote error 5.79e-09 m/s, outgoing 9.73e-09 m/s,
+    post-burn periapsis 3596.190 km (floor 3596.190 km)
