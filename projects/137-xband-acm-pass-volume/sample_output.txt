@@ -1,0 +1,62 @@
+
+DVB-S2 frontier (normal frames, pilots off)
+-------------------------------------------
+MODCOD         eta b/sym  Es/N0 dB  Shannon gap dB
+QPSK 1/4          0.4902     -2.35            1.58
+QPSK 1/3          0.6564     -1.24            1.15
+QPSK 2/5          0.7894     -0.30            1.08
+QPSK 1/2          0.9889      1.00            1.07
+QPSK 3/5          1.1883      2.23            1.16
+QPSK 2/3          1.3223      3.10            1.34
+QPSK 3/4          1.4875      4.03            1.47
+QPSK 4/5          1.5872      4.68            1.66
+QPSK 5/6          1.6547      5.18            1.86
+8PSK 3/5          1.7800      5.50            1.64
+QPSK 9/10         1.7886      6.42            2.52
+8PSK 2/3          1.9806      6.62            1.93
+8PSK 3/4          2.2281      7.91            2.25
+16APSK 2/3        2.6372      8.97            1.79
+16APSK 3/4        2.9667     10.21            1.87
+16APSK 4/5        3.1656     11.03            2.01
+16APSK 5/6        3.3002     11.61            2.14
+32APSK 3/4        3.7033     12.73            1.93
+32APSK 4/5        3.9516     13.64            2.03
+32APSK 5/6        4.1195     14.28            2.14
+32APSK 8/9        4.3979     15.69            2.66
+32APSK 9/10       4.4530     16.05            2.85
+22 of 28 MODCODs are on the frontier; skipped: QPSK 8/9, 8PSK 5/6, 8PSK 8/9, 8PSK 9/10, 16APSK 8/9, 16APSK 9/10
+
+Link budget vs elevation (2 W, 100 Msym/s, 3.7 m dish)
+------------------------------------------------------
+ground G = 47.83 dBi, isoflux K = -0.17 dBi at nadir
+  el  range km  nadir    FSPL  Tsys K    G/T  Gpatch   Giso  EsN0 p  EsN0 i
+   5    2329.0   65.6  178.07   113.3  27.29    0.24  10.11   -1.13    8.75
+  10    1932.3   64.2  176.45    95.1  28.05    0.58   8.49    1.94    9.85
+  20    1392.4   59.2  173.60    85.5  28.51    1.63   5.64    6.47   10.48
+  30    1075.2   52.3  171.35    82.3  28.67    2.78   3.39   10.09   10.70
+  45     814.8   40.3  168.95    80.2  28.78    4.23   0.99   14.09   10.85
+  60     683.2   27.2  167.41    79.3  28.83    5.23  -0.55   16.69   10.92
+  90     600.0    0.0  166.29    78.8  28.86    5.99  -1.67   18.62   10.95
+
+Overhead pass (beta = 0), 1 dB implementation margin
+----------------------------------------------------
+patch    pass 625.9 s | ACM 17.78 GB | best fixed 16APSK 2/3 8.25 GB (46.4%) | next 16APSK 3/4 8.14 GB | Shannon 22.60 GB (ACM at 78.7%)
+isoflux  pass 625.9 s | ACM 19.90 GB | best fixed 8PSK 3/4 17.12 GB (86.1%) | next 16APSK 2/3 16.10 GB | Shannon 25.62 GB (ACM at 77.7%)
+
+Pass ensemble: uniform cross-track offset, mean per pass
+--------------------------------------------------------
+patch: mean pass 494 s, ACM 9.25 GB | one MODCOD for all passes: QPSK 1/2 4.01 GB (43.3%) | best MODCOD chosen per pass: 4.91 GB (53.1%)
+  P(el_max > 30 deg) = 0.395, P(el_max > 60 deg) = 0.144
+  beta deg  el_max  ACM GB  best fixed
+      0.05    89.5   17.78  16APSK 2/3 8.25
+      1.75    70.4   17.38  16APSK 2/3 8.04
+      5.50    40.3   13.61  8PSK 3/5 6.66
+     10.33    21.3    8.18  QPSK 1/2 4.76
+     15.01    11.3    4.05  QPSK 1/3 2.88
+     18.32     6.4    1.45  QPSK 1/4 1.30
+isoflux: mean pass 494 s, ACM 15.24 GB | one MODCOD for all passes: 8PSK 3/4 13.27 GB (87.1%) | best MODCOD chosen per pass: 13.35 GB (87.6%)
+
+Weather: fixed MODCOD carrying a fade margin, ACM tracking clear sky
+--------------------------------------------------------------------
+patch    best fixed / clear-sky ACM, overhead pass: +0 dB 46.4%, +2 dB 37.4%, +4 dB 29.6%
+isoflux  best fixed / clear-sky ACM, overhead pass: +0 dB 86.1%, +2 dB 70.0%, +4 dB 56.6%
