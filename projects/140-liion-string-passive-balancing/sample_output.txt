@@ -1,0 +1,65 @@
+
+Reference string and orbit
+--------------------------
+8S1P, C = 4.905..5.090 Ah, R0 = 35.2..46.0 mohm, leak = 0.08..0.30 mA
+eclipse: 1510.5 mAh out, DOD 30.2%; by hand OCV(mid) 3.967 V, I = 2.588 A, 1509.9 mAh
+top of charge SOC 0.9092, OCV slope there 0.919 V/unit SOC, CV taper 1630 s from 1.99 A to 0.29 A
+ideal mean bleed = leak_max - leak_i, total 0.98 mA
+
+No balancing, one year
+----------------------
+q_i - q_0 against -(I_leak,i - I_leak,0) t after 8761 h: max error 2.7e-10 Ah
+  day  30: top SOC 0.8951..0.9220, usable 4.800 Ah, min EOD 3.706 V
+  day  90: top SOC 0.8581..0.9488, usable 4.483 Ah, min EOD 3.684 V
+  day 180: top SOC 0.7997..0.9862, usable 4.008 Ah, min EOD 3.651 V
+  day 365: top SOC 0.6736..1.0570, usable 3.031 Ah, min EOD 3.579 V
+cell 2 (leak 0.08 mA) passes 100 % SOC (OCV 4.20 V) at day 215; estimate 187 days; string voltage never exceeds 32.8 V
+
+Balancing policies, steady state after 120 days (Rb = 100 ohm)
+--------------------------------------------------------------
+policy   delta   top SOC spread  max top SOC  usable Ah   bleed mA  x ideal   bleed W
+cv         5 mV       1.15%       0.9132     4.8636     19.93    20.3   0.0797
+cv         2 mV       0.97%       0.9135     4.8679     33.34    34.0   0.1334
+charge     5 mV       2.06%       0.9178     4.8366     63.81    65.1   0.2552
+charge     2 mV       2.38%       0.9211     4.8113     89.12    90.9   0.3565
+ocv        5 mV       0.55%       0.9110     4.9050      0.98     1.0   0.0039
+ocv        2 mV       0.22%       0.9094     4.9050     58.77    60.0   0.2351
+ocv-cv     5 mV       0.54%       0.9104     4.8964      0.98     1.0   0.0039
+ocv-cv     2 mV       0.22%       0.9103     4.9050      0.98     1.0   0.0039
+(weakest cell = 4.905 Ah is the upper bound on usable capacity)
+deadband: ocv-cv 2 mV spread 0.216% vs delta / k = 0.218%; ocv 5 mV 0.546% vs 0.544%
+
+Causal controls
+---------------
+cv at 2 mV with all R0 equal:        spread 0.218%, excess bleed -0.000 mA
+ocv at 1 mV with all capacities equal: spread 0.109%, excess bleed 0.000 mA
+
+Capacity-spread threshold for IR-compensated balancing
+------------------------------------------------------
+ocv    : predicted delta* = W/2 = 4.851 mV, simulated onset of excess bleed 4.966..4.968 mV
+ocv-cv : predicted delta* = W/2 = 1.169 mV, simulated onset of excess bleed 1.265..1.266 mV
+
+R0 estimate error, ocv-cv at 2 mV
+---------------------------------
+  exact            spread 0.216%, usable 4.9050 Ah, bleed x1.0
+  +-5 %            spread 0.405%, usable 4.9050 Ah, bleed x27.8
+  +-10 %           spread 0.741%, usable 4.8909 Ah, bleed x36.1
+  +-20 %           spread 1.493%, usable 4.8540 Ah, bleed x41.9
+  nominal 40 mohm  spread 0.940%, usable 4.8693 Ah, bleed x38.6
+
+Recovery from an 8 % SOC step, ocv-cv at 2 mV
+---------------------------------------------
+  one cell high, Rb     33 ohm (123.6 mA): within 1 % after     7 orbits, estimate    5.5
+  one cell high, Rb    100 ohm ( 40.8 mA): within 1 % after    21 orbits, estimate   19.4
+  one cell high, Rb    330 ohm ( 12.4 mA): within 1 % after    67 orbits, estimate   67.0
+  one cell high, Rb   1000 ohm (  4.1 mA): within 1 % after   216 orbits, estimate  205.7
+  one cell low, Rb     33 ohm (123.6 mA): within 1 % after     7 orbits, estimate    5.3
+  one cell low, Rb    100 ohm ( 40.8 mA): within 1 % after    20 orbits, estimate   18.6
+  one cell low, Rb    330 ohm ( 12.4 mA): within 1 % after    64 orbits, estimate   64.0
+  one cell low, Rb   1000 ohm (  4.1 mA): within 1 % after   201 orbits, estimate  196.5
+
+Step size (ocv-cv 2 mV and cv 5 mV, 120 days)
+---------------------------------------------
+  dt   20 s: ocv-cv spread 0.2198% bleed 0.980 mA | cv spread 1.1408% bleed 19.09 mA
+  dt   10 s: ocv-cv spread 0.2165% bleed 0.980 mA | cv spread 1.1519% bleed 19.93 mA
+  dt    5 s: ocv-cv spread 0.2181% bleed 0.980 mA | cv spread 1.1538% bleed 19.94 mA
