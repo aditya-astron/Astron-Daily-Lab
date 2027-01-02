@@ -1,0 +1,53 @@
+Plate scale 70.31 arcsec/px, background 30 e-/px, read noise 15 e-
+Errors are per axis, RMS over uniform sub-pixel phase, in millipixels (mpx)
+
+1. S-curve bias RMS (mpx) of the centre of mass
+   s [px]   3x3      5x5      7x7      inf     first harmonic e^(-2pi^2 s^2)/(pi sqrt2)
+   0.30    38.15    38.09    38.09    38.09     38.09
+   0.35    20.55    20.05    20.05    20.05     20.05
+   0.40    11.86     9.57     9.57     9.57      9.57
+   0.45    11.44     4.14     4.13     4.13      4.13
+   0.50    17.14     1.63     1.62     1.62      1.62
+   0.60    38.44     0.57     0.18     0.18      0.18
+   0.70    65.92     2.49     0.02     0.01      0.01
+   0.80    94.01     7.78     0.14     0.00      0.00
+   1.00   142.44    30.07     2.36     0.00      0.00
+   3x3 bias is smallest at s = 0.427 px (10.68 mpx): truncation and pixel locking partly cancel there
+
+2. Total error: optimum PSF width per window
+   bright (N = 30000 e-)
+     3x3: s* = 0.427 px  total   11.16 mpx =  0.78 arcsec  (bias   10.68, noise    3.25)
+     5x5: s* = 0.527 px  total    5.27 mpx =  0.37 arcsec  (bias    0.97, noise    5.18)
+     7x7: s* = 0.528 px  total    8.34 mpx =  0.59 arcsec  (bias    0.92, noise    8.29)
+     CRLB (11x11, position only): minimum    2.52 mpx at s = 0.258 px
+       at s = 0.5 px:    3.68 mpx
+       at s = 0.7 px:    5.01 mpx
+   dim (N = 3000 e-)
+     3x3: s* = 0.423 px  total   19.80 mpx =  1.39 arcsec  (bias   10.71, noise   16.66)
+     5x5: s* = 0.468 px  total   39.80 mpx =  2.80 arcsec  (bias    2.99, noise   39.69)
+     7x7: s* = 0.467 px  total   76.00 mpx =  5.34 arcsec  (bias    3.07, noise   75.94)
+     CRLB (11x11, position only): minimum   11.28 mpx at s = 0.301 px
+       at s = 0.5 px:   15.45 mpx
+       at s = 0.7 px:   22.82 mpx
+
+3. Monte Carlo check (20000 frames, random phases)
+   bright (N = 30000 e-)  3x3 at s = 0.427: MC   11.17 vs predicted   11.16 mpx
+   bright (N = 30000 e-)  5x5 at s = 0.527: MC    5.27 vs predicted    5.27 mpx
+   dim (N = 3000 e-)      3x3 at s = 0.423: MC   19.71 vs predicted   19.80 mpx
+   dim (N = 3000 e-)      5x5 at s = 0.468: MC   39.94 vs predicted   39.80 mpx
+
+4. Maximum-likelihood Gaussian fit (9x9, fits x, y, N; width assumed)
+   s = 0.35, bright: CRLB    2.82  fit MC    2.80  | width 0.9x bias   14.06  | width 1.1x bias    9.30 mpx
+   s = 0.50, bright: CRLB    3.68  fit MC    3.62  | width 0.9x bias    3.04  | width 1.1x bias    0.29 mpx
+   s = 0.70, bright: CRLB    5.01  fit MC    5.02  | width 0.9x bias    1.20  | width 1.1x bias    0.22 mpx
+
+5. 3x3 centre of mass with S-curve correction, dim star
+   s [px]  raw     corrected (width known / 10% low / 10% high / 20% high)
+   0.35    26.07    16.29    20.18    17.92    20.10
+   0.40    20.29    16.76    18.06    17.47    19.02
+   0.50    24.39    18.71    19.15    22.52    33.67
+   0.60    42.61    21.71    25.94    31.72    53.84
+   0.70    68.76    25.94    34.16    41.44    71.98
+   width known:        best s = 0.336 px,   16.26 mpx
+   MC check s = 0.50, width 10% high:   22.74 vs predicted   22.52 mpx
+   width within 10 %:  best s = 0.415 px,   17.74 mpx worst case (raw 3x3 optimum   19.80)
